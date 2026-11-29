@@ -229,7 +229,7 @@ private:
             instance_->cam_->releaseFrame(fb);
             if (res != ESP_OK) break;
             vTaskDelay(pdMS_TO_TICKS(35)); // ~25 fps cap, reduces OV3660 thermal load
-        }
+      }
         return res;
     }
 };
