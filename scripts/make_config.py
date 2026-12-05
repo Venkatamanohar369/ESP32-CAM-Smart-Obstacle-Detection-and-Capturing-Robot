@@ -221,7 +221,11 @@ def main(argv=None) -> int:
     except OSError:
         pass
 
-    print(f"\nWrote {os.path.relpath(out, ROOT)}  (private - it is listed in .gitignore).")
+    try:
+        shown_out = os.path.relpath(out, ROOT)
+    except ValueError:
+        shown_out = out
+    print(f"\nWrote {shown_out}  (private - it is listed in .gitignore).")
     if "WIFI_SSID" not in values:
         print("No Wi-Fi given: after flashing, join the 'ESP32CAM-Robot' hotspot and open http://192.168.4.1/")
     print("Next:  build + flash with  scripts/robot.sh build  /  flash-cam  /  flash-nano")

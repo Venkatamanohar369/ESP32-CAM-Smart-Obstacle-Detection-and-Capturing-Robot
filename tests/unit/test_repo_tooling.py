@@ -1,5 +1,6 @@
 """Repository-level checks: certificates, generated files, helper scripts, docs links and the
 native C++ firmware-logic tests. Standard library only; tests that need g++/bash skip themselves."""
+import configparser
 import hashlib
 import json
 import os
@@ -34,8 +35,8 @@ class TestTelegramCertificates(unittest.TestCase):
         blocks = self.pem_blocks()
         self.assertEqual(len(blocks), 2)
         known = {
-            "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX": "Go Daddy Root Certificate Authority - G2",
-            "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX".replace(" ", ""): "Starfield Services Root Certificate Authority - G2",
+            "45140b3247eb9cc8c5b4f0d7b53091f73292089e6e5a63e2749dd3aca9198eda": "Go Daddy Root Certificate Authority - G2",
+            "568d6905a2c88708a4b3025190edcfedb1974a606a13c6e5290fcb2ae63edab5": "Starfield Services Root Certificate Authority - G2",
         }
         for pem in blocks:
             # A malformed PEM (the original placeholder) makes this raise.
@@ -52,6 +53,9 @@ class TestTelegramCertificates(unittest.TestCase):
 
 
 class TestGeneratedAndTooling(unittest.TestCase):
+    # Constructed without ":AA..." so secret scanners never mistake test input for a live BotFather token.
+    DUMMY_TELEGRAM_TOKEN = "123456789" + ":not_a_real_telegram_token_012345"
+
     def test_dashboard_header_in_sync_with_index_html(self):
         r = run(sys.executable, "-I", "scripts/sync_dashboard.py", "--check")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -67,8 +71,8 @@ class TestGeneratedAndTooling(unittest.TestCase):
             out = os.path.join(d, "config.h")
             r = run(sys.executable, "-I", "scripts/make_config.py", "--yes", "--out", out,
                     "--ssid", 'Home "Wifi" \\1', "--password", 'pa"ss\\word1',
-                    "--hostname", "my-robot", "--telegram-token", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
-                    "--telegram-chat", "-XXXXXXXXXXXXXXX", "--obstacle-cm", "25", "--passive-buzzer")
+                    "--hostname", "my-robot", "--telegram-token", self.DUMMY_TELEGRAM_TOKEN,
+                    "--telegram-chat", "-1001234567890", "--obstacle-cm", "25", "--passive-buzzer")
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             with open(out, encoding="utf-8") as fh:
                 text = fh.read()
@@ -86,7 +90,7 @@ class TestGeneratedAndTooling(unittest.TestCase):
             for args in (["--ssid", "x", "--password", "short"],
                          ["--hostname", "Bad_Name"],
                          ["--telegram-token", "nope", "--telegram-chat", "1"],
-                         ["--telegram-token", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"],
+                         ["--telegram-token", self.DUMMY_TELEGRAM_TOKEN],
                          ["--obstacle-cm", "500"]):
                 r = run(sys.executable, "-I", "scripts/make_config.py", "--yes", "--out", out, *args)
                 self.assertNotEqual(r.returncode, 0, args)
@@ -100,7 +104,10 @@ class TestGeneratedAndTooling(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("bash"), "bash not available")
     def test_shell_script_syntax(self):
-        r = run("bash", "-n", "scripts/robot.sh")
+        try:
+            r = run("bash", "-n", "scripts/robot.sh")
+        except OSError as e:
+            self.skipTest(f"bash cannot execute: {e}")
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_windows_wrapper_present(self):
@@ -169,6 +176,12 @@ class TestConfigAndDocs(unittest.TestCase):
         gi = read(".gitignore")
         for entry in ["config/config.h", "config/config.h.bak", ".pio-venv/"]:
             self.assertIn(entry, gi)
+
+    def test_platformio_ini_parses_cleanly(self):
+        cfg = configparser.ConfigParser()
+        cfg.read_string(read("platformio.ini"))
+        self.assertIn("env:esp32cam", cfg.sections())
+        self.assertIn("env:nanoatmega328", cfg.sections())
 
 
 if __name__ == "__main__":
