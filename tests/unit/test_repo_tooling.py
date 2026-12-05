@@ -1,0 +1,175 @@
+"""Repository-level checks: certificates, generated files, helper scripts, docs links and the
+native C++ firmware-logic tests. Standard library only; tests that need g++/bash skip themselves."""
+import hashlib
+import json
+import os
+import re
+import shutil
+import ssl
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+def read(*parts):
+    with open(os.path.join(ROOT, *parts), "r", encoding="utf-8") as f:
+        return f.read()
+
+
+def run(*cmd, **kw):
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, **kw)
+
+
+class TestTelegramCertificates(unittest.TestCase):
+    def pem_blocks(self):
+        src = read("firmware", "esp32cam", "include", "telegram_notifier.h")
+        block = src.split("TELEGRAM_ROOT_CA =")[1].split(";")[0]
+        text = "\n".join(re.findall(r'"(.*?)\\n"', block)) + "\n"
+        return re.findall(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", text, re.S)
+
+    def test_embedded_roots_are_real_certificates(self):
+        blocks = self.pem_blocks()
+        self.assertEqual(len(blocks), 2)
+        known = {
+            "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX": "Go Daddy Root Certificate Authority - G2",
+            "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX".replace(" ", ""): "Starfield Services Root Certificate Authority - G2",
+        }
+        for pem in blocks:
+            # A malformed PEM (the original placeholder) makes this raise.
+            der = ssl.PEM_cert_to_DER_cert(pem)
+            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+            with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as tf:
+                tf.write(pem + "\n")
+            try:
+                ctx.load_verify_locations(tf.name)
+            finally:
+                os.unlink(tf.name)
+            self.assertEqual(len(ctx.get_ca_certs()), 1)
+            self.assertIn(hashlib.sha256(der).hexdigest(), known)
+
+
+class TestGeneratedAndTooling(unittest.TestCase):
+    def test_dashboard_header_in_sync_with_index_html(self):
+        r = run(sys.executable, "-I", "scripts/sync_dashboard.py", "--check")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_dashboard_stops_robot_on_pointer_release_anywhere(self):
+        html = read("software", "web_dashboard", "index.html")
+        self.assertIn("document.addEventListener(ev, () => stopHold())", html)
+        self.assertIn("visibilitychange", html)
+        self.assertIn("'blur'", html)
+
+    def test_make_config_generates_valid_escaped_header(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "config.h")
+            r = run(sys.executable, "-I", "scripts/make_config.py", "--yes", "--out", out,
+                    "--ssid", 'Home "Wifi" \\1', "--password", 'pa"ss\\word1',
+                    "--hostname", "my-robot", "--telegram-token", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+                    "--telegram-chat", "-XXXXXXXXXXXXXXX", "--obstacle-cm", "25", "--passive-buzzer")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            with open(out, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn('#define WIFI_SSID               "Home \\"Wifi\\" \\\\1"', text)
+            self.assertIn("TELEGRAM_ENABLED        true", text)
+            self.assertIn("OBSTACLE_STOP_CM        25.0f", text)
+            self.assertIn("BUZZER_PASSIVE_MODE     true", text)
+            if shutil.which("g++"):
+                c = subprocess.run(["g++", "-fsyntax-only", "-x", "c++", out], capture_output=True, text=True)
+                self.assertEqual(c.returncode, 0, c.stderr)
+
+    def test_make_config_rejects_bad_input(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "c.h")
+            for args in (["--ssid", "x", "--password", "short"],
+                         ["--hostname", "Bad_Name"],
+                         ["--telegram-token", "nope", "--telegram-chat", "1"],
+                         ["--telegram-token", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"],
+                         ["--obstacle-cm", "500"]):
+                r = run(sys.executable, "-I", "scripts/make_config.py", "--yes", "--out", out, *args)
+                self.assertNotEqual(r.returncode, 0, args)
+                self.assertFalse(os.path.exists(out), args)
+
+    def test_python_scripts_compile(self):
+        for name in os.listdir(os.path.join(ROOT, "scripts")):
+            if name.endswith(".py"):
+                r = run(sys.executable, "-I", "-m", "py_compile", os.path.join("scripts", name))
+                self.assertEqual(r.returncode, 0, name + r.stderr)
+
+    @unittest.skipUnless(shutil.which("bash"), "bash not available")
+    def test_shell_script_syntax(self):
+        r = run("bash", "-n", "scripts/robot.sh")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_windows_wrapper_present(self):
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "scripts", "robot.ps1")))
+        self.assertIn("ExecutionPolicy Bypass", read("scripts", "robot.bat"))
+
+    @unittest.skipUnless(shutil.which("g++"), "g++ not available")
+    def test_native_firmware_logic(self):
+        with tempfile.TemporaryDirectory() as d:
+            exe = os.path.join(d, "native_tests")
+            c = run("g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+                    "-Itests/native/stubs", "-Ifirmware/shared/include", "-Ifirmware/nano/include",
+                    "tests/native/test_firmware_logic.cpp", "-o", exe)
+            self.assertEqual(c.returncode, 0, c.stderr)
+            r = subprocess.run([exe], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout)
+
+
+class TestConfigAndDocs(unittest.TestCase):
+    def test_every_config_option_is_used_by_firmware(self):
+        names = re.findall(r"^\s*#define\s+([A-Z0-9_]+)\s", read("config", "config.example.h"), re.M)
+        names = [n for n in names if n != "ROBOT_CONFIG_H"]
+        fw = ""
+        for dp, _, files in os.walk(os.path.join(ROOT, "firmware")):
+            for fn in files:
+                with open(os.path.join(dp, fn), encoding="utf-8") as fh:
+                    fw += fh.read()
+        for n in names:
+            self.assertIn(n, fw, f"{n} is in config.example.h but never used by the firmware")
+
+    def test_new_options_have_backward_compatible_defaults(self):
+        app = read("firmware", "esp32cam", "include", "app_config.h")
+        for n in ["ROBOT_HOSTNAME", "WIFI_FALLBACK_AP", "WIFI_AP_SSID", "WIFI_AP_PASSWORD",
+                  "UART_BAUD_RATE", "TELEGRAM_ALLOW_INSECURE_TLS", "DEFAULT_MOTOR_SPEED"]:
+            self.assertRegex(app, rf"#ifndef {n}\b")
+
+    def test_uart_baud_matches_on_both_sides(self):
+        self.assertIn("LINK_BAUD = 38400UL", read("firmware", "shared", "include", "uart_protocol.h"))
+        self.assertIn("UART_BAUD_RATE 38400UL", read("firmware", "esp32cam", "include", "app_config.h"))
+        self.assertIn("espSerial.begin(robot_proto::LINK_BAUD)", read("firmware", "nano", "src", "main.cpp"))
+
+    def test_markdown_relative_links_resolve(self):
+        link = re.compile(r"\]\(([^)\s]+)\)")
+        for dp, dn, files in os.walk(ROOT):
+            dn[:] = [d for d in dn if d not in (".git", ".pio", ".pio-venv", "node_modules")]
+            for fn in files:
+                if not fn.endswith(".md"):
+                    continue
+                path = os.path.join(dp, fn)
+                with open(path, encoding="utf-8") as fh:
+                    text = fh.read()
+                text = re.sub(r"```.*?```", "", text, flags=re.S)  # ignore code blocks
+                for target in link.findall(text):
+                    if re.match(r"^(https?:|mailto:|#)", target):
+                        continue
+                    t = target.split("#")[0]
+                    if not t:
+                        continue
+                    self.assertTrue(os.path.exists(os.path.normpath(os.path.join(dp, t))),
+                                    f"{os.path.relpath(path, ROOT)} -> broken link {target}")
+
+    def test_results_json_is_valid(self):
+        json.loads(read("tests", "test_results", "latest_results.json"))
+
+    def test_gitignore_covers_new_artifacts(self):
+        gi = read(".gitignore")
+        for entry in ["config/config.h", "config/config.h.bak", ".pio-venv/"]:
+            self.assertIn(entry, gi)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -114,7 +114,7 @@ void sendTelemetry() {
 
 void setup() {
     Serial.begin(115200); // Free on D0/D1 for local debug
-    espSerial.begin(38400);
+    espSerial.begin(robot_proto::LINK_BAUD);
     // Disable internal 5V pull-up enabled by AltSoftSerial on D8; 74AHCT125 drives D8 cleanly.
     digitalWrite(PIN_UART_RX, LOW);
 
@@ -123,7 +123,7 @@ void setup() {
     pir.begin();
     buzzer.begin(false);
 
-    Serial.println(F("[NANO] Safe startup complete. Motors stopped."));
+    Serial.println(F("[NANO] Safe startup complete. Motors stopped. (link 38400 bps on D8/D9)"));
 }
 
 void loop() {

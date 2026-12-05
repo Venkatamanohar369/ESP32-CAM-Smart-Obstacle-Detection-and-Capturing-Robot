@@ -4,17 +4,17 @@
 #include <Arduino.h>
 #include "nano_pins.h"
 
+// Non-blocking buzzer driver.
+//  - setAlarm(true)  : pulsed 2 Hz alarm until setAlarm(false)
+//  - triggerBeep(ms) : one short beep; does NOT cancel a running alarm
+//                      (previously a beep ended the alarm while an obstacle was still present)
 class BuzzerController {
 public:
-    enum class Mode : uint8_t {
-        OFF = 0,
-        BEEP_ONCE = 1,
-        ALARM = 2
-    };
-
     void begin(bool passiveMode = false) {
         passiveMode_ = passiveMode;
         pinMode(PIN_BUZZER, OUTPUT);
+        alarm_ = false;
+        beeping_ = false;
         silence();
     }
 
@@ -26,27 +26,28 @@ public:
     }
 
     void triggerBeep(uint32_t durationMs = 200) {
-        mode_ = Mode::BEEP_ONCE;
+        beeping_ = true;
         beepEndMs_ = millis() + durationMs;
         driveOn();
     }
 
     void setAlarm(bool on) {
-        if (on) {
-            mode_ = Mode::ALARM;
-        } else if (mode_ == Mode::ALARM) {
-            mode_ = Mode::OFF;
+        alarm_ = on;
+        if (!on && !beeping_) {
             silence();
         }
     }
 
     void update(uint32_t nowMs) {
-        if (mode_ == Mode::BEEP_ONCE) {
+        if (beeping_) {
             if (static_cast<int32_t>(nowMs - beepEndMs_) >= 0) {
-                mode_ = Mode::OFF;
-                silence();
+                beeping_ = false;
+                if (!alarm_) silence();
+            } else {
+                return; // keep the steady beep tone while it lasts
             }
-        } else if (mode_ == Mode::ALARM) {
+        }
+        if (alarm_) {
             // Non-blocking 2 Hz pulsed alert
             bool pulseOn = ((nowMs / 250UL) % 2UL) == 0;
             if (pulseOn) {
@@ -59,7 +60,8 @@ public:
 
 private:
     bool passiveMode_ = false;
-    Mode mode_ = Mode::OFF;
+    bool alarm_ = false;
+    bool beeping_ = false;
     uint32_t beepEndMs_ = 0;
 
     void driveOn() {

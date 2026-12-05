@@ -1,6 +1,7 @@
 {
-  "date": "2026-11-27",
-  "firmware_builds": {
+  "date": "2026-12-04",
+  "firmware_builds": "NOT_RUN_for_v1.1.0 (no PlatformIO/network in the authoring environment) - run: scripts/robot.sh build",
+  "previous_firmware_builds_v1.0.0_2026-11-27": {
     "esp32cam": {
       "status": "PASS",
       "ram_bytes": 50712,
@@ -17,9 +18,12 @@
     }
   },
   "software_tests": {
-    "total": 10,
-    "passed": 10,
-    "failed": 0
+    "runner": "python -B -m unittest discover -s tests -p test_*.py",
+    "status": "PASS",
+    "note": "includes native C++ tests (66 checks) compiled with g++ -Wall -Wextra -Werror"
   },
-  "physical_hardware_tests": "PASS_USER_CONFIRMED_2026-11-27"
+  "physical_hardware_tests": {
+    "v1.0.0": "PASS_USER_CONFIRMED_2026-11-27",
+    "v1.1.0": "NOT_RUN"
+  }
 }

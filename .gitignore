@@ -1,5 +1,6 @@
 # Secrets & Local Configuration (NEVER COMMIT)
 config/config.h
+config/config.h.bak
 firmware/**/include/config.h
 *.secrets.h
 .env
@@ -11,6 +12,7 @@ firmware/**/include/config.h
 .pio-core/
 .pioenvs/
 .piolibdeps/
+.venv/
 
 # Python / Test Artifacts
 __pycache__/
@@ -26,3 +28,4 @@ Thumbs.db
 .vscode/
 *.tmp
 *.log
+*.bak

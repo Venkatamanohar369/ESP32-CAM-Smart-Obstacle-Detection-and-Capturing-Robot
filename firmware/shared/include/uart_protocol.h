@@ -11,6 +11,9 @@ namespace robot_proto {
 
 static const uint8_t MAX_FRAME_LEN = 64;
 
+// ESP32-CAM <-> Nano link speed. Both firmwares must use the same value.
+static const uint32_t LINK_BAUD = 38400UL;
+
 enum class MotorDir : uint8_t {
     STOP = 0,
     FORWARD,

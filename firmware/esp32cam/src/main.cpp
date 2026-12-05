@@ -51,7 +51,7 @@ void performCaptureAndNotify(const char* reason) {
 
 void setup() {
     Serial.begin(115200);
-    Serial.println(F("\n[BOOT] ESP32-CAM Autonomous Surveillance Robot"));
+    Serial.printf("\n[BOOT] ESP32-CAM Autonomous Surveillance Robot v%s\n", FW_VERSION);
 
     pinMode(PIN_FLASH_LED, OUTPUT);
     digitalWrite(PIN_FLASH_LED, LOW); // Keep 1W Flash LED OFF at startup
@@ -77,7 +77,9 @@ void loop() {
     wifiMgr.update(nowMs);
 
     // PIR rising-edge motion capture + buzzer + Telegram alert
-    if (pirCooldown.update(uartBridge.telemetry().pirTriggered, nowMs)) {
+    // Only trust the PIR flag while the Nano is actually reporting (stale data could re-trigger forever).
+    const bool pirNow = uartBridge.isNanoOnline(nowMs) && uartBridge.telemetry().pirTriggered;
+    if (pirCooldown.update(pirNow, nowMs)) {
         Serial.println(F("[PIR] Motion rising edge detected."));
         uartBridge.sendBuzzer(1);
         performCaptureAndNotify("PIR");

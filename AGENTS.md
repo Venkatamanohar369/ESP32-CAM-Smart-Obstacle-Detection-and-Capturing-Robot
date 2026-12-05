@@ -31,3 +31,9 @@ This applies to any change involving:
 - Keep unverified physical wiring marked `PROPOSED` until bench-tested.
 - Never instruct connecting `12V` to ESP32-CAM, Arduino Nano, `74AHCT125`, or 5V sensors.
 - Do not commit `.pio/`, `.pio-venv/`, `.pio-core/`, or `__pycache__/`.
+
+## 3. Generated Files & Tests
+- `firmware/esp32cam/include/web_dashboard.h` is **generated**: edit `software/web_dashboard/index.html`, then run `python3 scripts/sync_dashboard.py`.
+- Run `python -B -m unittest discover -s tests -p "test_*.py"` before finishing; add a test for every bug fixed.
+- New `config/config.example.h` options need a backward-compatible `#ifndef` default in `app_config.h` and a use in the firmware.
+- State plainly in docs/summary which checks were actually executed (firmware compile and hardware tests are separate from the Python/native tests).

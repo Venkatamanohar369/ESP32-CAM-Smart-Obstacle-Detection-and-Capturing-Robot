@@ -1,7 +1,7 @@
 # Test Report — ESP32-CAM Autonomous Surveillance Robot
 
-> **Execution Date:** 2026-11-27  
-> **Hardware Status:** **NO PHYSICAL HARDWARE CONNECTED OR POWERED ON.** All physical hardware tests remain **`NOT RUN`**.
+> **Execution Dates:** v1.0.0 `2026-11-27`; v1.1.0 software checks `2026-12-04`  
+> **Hardware Status:** v1.0.0 was bench-tested by the owner (section 3). **v1.1.0 changes have NOT been compiled for ESP32/AVR or flashed** - run `scripts/robot.sh build` and re-test on the robot.
 
 ---
 
@@ -46,3 +46,19 @@ The project owner reported completing physical hardware testing and verified all
 | HC-SR04 ranging & emergency forward motor stop (`≤20 cm`) | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
 | PIR rising-edge capture, gallery distance tag & buzzer alert | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
 | Live Wi-Fi dashboard control & Telegram HTTPS photo delivery | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
+
+---
+
+## 4. v1.1.0 Software Checks (`2026-12-04`)
+
+Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **25 tests, all PASS**.
+
+| Area | What is verified | Status |
+| :--- | :--- | :---: |
+| Native C++ (`tests/native/`, g++ `-Wall -Wextra -Werror`) | 66 checks on the real `uart_protocol.h`, `robot_logic.h`, Nano `buzzer_controller.h` and `motor_controller.h` (Arduino stub): framing, obstacle hysteresis, dead-time, watchdog, forward block, PIR cooldown, motor pin mapping, buzzer alarm-survives-beep regression (confirmed to FAIL on the v1.0.0 buzzer) | **PASS** |
+| Telegram CA | Both embedded PEMs parse and match the published SHA-256 fingerprints (the v1.0.0 PEM was invalid) | **PASS** |
+| Config wizard | Escaping of quotes/backslashes, validation, generated header compiles | **PASS** |
+| Generated dashboard | `web_dashboard.h` equals output of `scripts/sync_dashboard.py`; stop-on-release safety code present | **PASS** |
+| Scripts / docs | Python scripts compile, `robot.sh` passes `bash -n`, all Markdown relative links resolve, every config option is used by firmware | **PASS** |
+
+**Not executed:** PlatformIO builds of `esp32cam` / `nanoatmega328` for v1.1.0, `robot.ps1`/`robot.bat` (no PowerShell available), any hardware test, live Telegram delivery with the new certificates.

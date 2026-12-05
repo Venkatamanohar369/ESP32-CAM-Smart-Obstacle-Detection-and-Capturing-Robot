@@ -4,6 +4,10 @@
 // ============================================================================
 // COPY THIS FILE TO `config/config.h` AND FILL IN YOUR REAL CREDENTIALS.
 // NEVER COMMIT `config/config.h` TO GIT.
+//
+// Easiest way:   scripts/robot.sh config        (Linux / macOS)
+//                scripts\robot.bat config       (Windows)
+// ...which asks you a few questions and writes config/config.h for you.
 // ============================================================================
 
 // --- Wi-Fi Configuration (2.4 GHz required for ESP32) ---
@@ -12,6 +16,18 @@
 #define WIFI_CONNECT_TIMEOUT_MS 15000UL
 #define WIFI_RECONNECT_MS       10000UL
 
+// Name used on your network: the dashboard is then reachable at
+// http://<ROBOT_HOSTNAME>.local/ (works on Windows 10+, macOS, iOS, Linux/Avahi;
+// some Android versions need the IP address instead).
+#define ROBOT_HOSTNAME          "esp32cam-robot"
+
+// If Wi-Fi is not configured (or cannot connect at boot) the robot opens its own
+// hotspot so you can still reach the dashboard at http://192.168.4.1/ .
+// Set WIFI_FALLBACK_AP to 0 to disable. CHANGE THE PASSWORD (8+ characters).
+#define WIFI_FALLBACK_AP        1
+#define WIFI_AP_SSID            "ESP32CAM-Robot"
+#define WIFI_AP_PASSWORD        "robot1234"
+
 // --- Telegram Bot API Configuration ---
 #define TELEGRAM_ENABLED        false
 #define TELEGRAM_BOT_TOKEN      "YOUR_TELEGRAM_BOT_TOKEN"
@@ -19,7 +35,8 @@
 #define TELEGRAM_COOLDOWN_MS    15000UL
 #define TELEGRAM_TIMEOUT_MS     10000UL
 
-// Set to false to validate api.telegram.org against the embedded root CA.
+// Set to false to validate api.telegram.org against the embedded root CAs
+// (needs working internet time: the robot syncs it via NTP automatically).
 // Set to true only for temporary local TLS troubleshooting.
 #define TELEGRAM_ALLOW_INSECURE_TLS false
 
@@ -29,11 +46,14 @@
 #define CAMERA_HMIRROR          0
 
 // --- Robot Safety & Sensor Parameters ---
-#define OBSTACLE_STOP_CM        20.0f
+#define OBSTACLE_STOP_CM        20.0f   // pushed to the Nano every 5 s (valid range 5..200)
 #define PIR_CAPTURE_COOLDOWN_MS 8000UL
-#define UART_BAUD_RATE          38400UL
-#define DEFAULT_MOTOR_SPEED     180    // 0..255 PWM
-#define MOTOR_CMD_TIMEOUT_MS    1200UL // Stop motors if no heartbeat/refresh
+#define DEFAULT_MOTOR_SPEED     180     // 0..255 PWM used when the API call gives no speed
+
+// NOTE: the ESP32 <-> Nano UART speed (38400 bps) and the motor command watchdog
+// (1200 ms) are compiled into BOTH firmwares (see firmware/shared/include/uart_protocol.h
+// and firmware/nano/src/main.cpp). Do not change them here alone; the two boards
+// would silently stop talking to each other.
 
 // --- Buzzer Mode ---
 // true  = passive buzzer driven with tone() (2 kHz)

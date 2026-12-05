@@ -255,6 +255,11 @@
     <div id="gallery" class="gallery-grid"></div>
   </div>
 
+  <footer id="footer" style="color:var(--muted);font-size:0.72rem;text-align:center;margin:14px 0 4px;">
+    Hold a button (or W/A/S/D / arrow keys) to drive &middot; Space = Stop &middot; the robot stops by itself if the link drops.
+    <br /><span id="fwInfo">Firmware: --</span>
+  </footer>
+
   <script>
     const liveImg = document.getElementById('liveImg');
     const capImg = document.getElementById('capImg');
@@ -265,9 +270,14 @@
     let holdTimer = null;
     let lastCapId = 0;
 
-    if (location.protocol.startsWith('http') && location.hostname) {
-      liveImg.src = `${location.protocol}//${location.hostname}:81/stream`;
+    function connectStream() {
+      if (location.protocol.startsWith('http') && location.hostname) {
+        liveImg.src = `${location.protocol}//${location.hostname}:81/stream?t=${Date.now()}`;
+      }
     }
+    // If the stream drops (Wi-Fi hiccup, camera restart) try again every 3 s.
+    liveImg.addEventListener('error', () => setTimeout(connectStream, 3000));
+    connectStream();
 
     speedRange.addEventListener('input', () => { speedVal.textContent = speedRange.value; });
 
@@ -298,12 +308,18 @@
     document.querySelectorAll('button[data-dir]').forEach(btn => {
       const dir = btn.dataset.dir;
       btn.addEventListener('pointerdown', (e) => { e.preventDefault(); startHold(dir); });
-      btn.addEventListener('pointerup', () => { if (dir !== 'S') stopHold(); });
-      btn.addEventListener('pointercancel', () => { if (dir !== 'S') stopHold(); });
     });
+    // SAFETY: stop when the pointer is released ANYWHERE (not only over the button),
+    // when the pointer is cancelled, or when the page loses focus / is hidden.
+    // (Otherwise releasing the mouse outside a button kept the robot driving.)
+    ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => stopHold()));
+    window.addEventListener('blur', () => stopHold());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopHold(); });
 
     document.addEventListener('keydown', (e) => {
       if (e.repeat) return;
+      // Do not hijack arrow keys while the speed slider (or any input) has focus.
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       const map = { ArrowUp:'F', w:'F', W:'F', ArrowDown:'B', s:'B', S:'B', ArrowLeft:'L', a:'L', A:'L', ArrowRight:'R', d:'R', D:'R', ' ':'S' };
       if (map[e.key]) { e.preventDefault(); startHold(map[e.key]); }
     });
@@ -383,6 +399,10 @@
         document.getElementById('vPir').style.color = st.pir ? '#fcd34d' : '#f8fafc';
         document.getElementById('vMotor').textContent = `${st.motorDir} (${st.pwm})`;
         document.getElementById('obsBanner').className = 'alert-banner' + (st.obs ? ' active' : '');
+
+        document.getElementById('fwInfo').textContent =
+          `Firmware ${st.fw || '?'} \u00b7 uptime ${formatUptime(st.uptimeMs || 0)} \u00b7 free heap ${Math.round((st.heap || 0) / 1024)} kB` +
+          (st.ap ? ' \u00b7 setup hotspot ON' : '') + (st.psram === false ? ' \u00b7 NO PSRAM (low-res mode)' : '');
 
         renderGallery(st.captures);
       } catch (e) {

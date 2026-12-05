@@ -27,6 +27,7 @@ public:
         cfg.server_port = 80;
         cfg.ctrl_port = 32768;
         cfg.max_uri_handlers = 8;
+        cfg.lru_purge_enable = true;   // evict stale sockets so phones that vanish from Wi-Fi never block new clients
 
         if (httpd_start(&httpServer_, &cfg) == ESP_OK) {
             registerUri(httpServer_, "/", HTTP_GET, handleIndex);
@@ -42,6 +43,7 @@ public:
         httpd_config_t streamCfg = HTTPD_DEFAULT_CONFIG();
         streamCfg.server_port = 81;
         streamCfg.ctrl_port = 32769;
+        streamCfg.lru_purge_enable = true;
         if (httpd_start(&streamServer_, &streamCfg) == ESP_OK) {
             registerUri(streamServer_, "/stream", HTTP_GET, handleStream);
             Serial.println(F("[HTTP] MJPEG stream server started on port 81."));
@@ -84,7 +86,16 @@ private:
     static esp_err_t handleStatus(httpd_req_t* req) {
         RobotWebServer* self = instance_;
         uint32_t nowMs = millis();
-        const auto& tel = self->uart_->telemetry();
+        const bool nanoOnline = self->uart_->isNanoOnline(nowMs);
+        // If the Nano stopped talking, do not show its last (stale) readings as if they were live.
+        robot_proto::TelemetryPacket tel = self->uart_->telemetry();
+        if (!nanoOnline) {
+            tel.distanceMm = -1;
+            tel.pirTriggered = false;
+            tel.obstacleActive = false;
+            tel.motorDir = robot_proto::MotorDir::STOP;
+            tel.currentPwm = 0;
+        }
 
         CapturedImage meta[CaptureStore::MAX_CAPTURES];
         size_t capCount = self->store_->listMetadata(meta, CaptureStore::MAX_CAPTURES);
@@ -93,7 +104,11 @@ private:
         json += "\"camOk\":" + String(self->cam_->isInitialized() ? "true" : "false") + ",";
         json += "\"psram\":" + String(self->cam_->hasPsram() ? "true" : "false") + ",";
         json += "\"wifiRssi\":" + String(WiFi.RSSI()) + ",";
-        json += "\"nanoOnline\":" + String(self->uart_->isNanoOnline(nowMs) ? "true" : "false") + ",";
+        json += "\"nanoOnline\":" + String(nanoOnline ? "true" : "false") + ",";
+        json += "\"fw\":\"" + String(FW_VERSION) + "\",";
+        json += "\"uptimeMs\":" + String(nowMs) + ",";
+        json += "\"heap\":" + String(ESP.getFreeHeap()) + ",";
+        json += "\"ap\":" + String((WiFi.getMode() & WIFI_AP) ? "true" : "false") + ",";
         json += "\"distMm\":" + String(tel.distanceMm) + ",";
         json += "\"pir\":" + String(tel.pirTriggered ? "true" : "false") + ",";
         json += "\"obs\":" + String(tel.obstacleActive ? "true" : "false") + ",";
@@ -212,12 +227,17 @@ private:
         if (res != ESP_OK) return res;
 
         char partBuf[64];
+        uint8_t missedFrames = 0;
         for (;;) {
             camera_fb_t* fb = instance_->cam_->acquireFrame(200);
             if (!fb) {
+                // Do not spin forever if the camera died: end the stream so the
+                // browser can reconnect and the HTTP task is released.
+                if (++missedFrames > 100) { res = ESP_FAIL; break; }
                 vTaskDelay(pdMS_TO_TICKS(30));
                 continue;
             }
+            missedFrames = 0;
             res = httpd_resp_send_chunk(req, STREAM_BOUNDARY, strlen(STREAM_BOUNDARY));
             if (res == ESP_OK) {
                 size_t hlen = snprintf(partBuf, sizeof(partBuf), STREAM_PART, static_cast<unsigned>(fb->len));

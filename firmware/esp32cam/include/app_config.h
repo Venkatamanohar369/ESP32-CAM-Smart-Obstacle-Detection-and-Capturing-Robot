@@ -4,7 +4,45 @@
 #if __has_include("../../../config/config.h")
 #include "../../../config/config.h"
 #else
+#warning "config/config.h not found - building with PLACEHOLDER Wi-Fi/Telegram settings from config.example.h. Run 'scripts/robot.sh config' (or scripts\\robot.ps1 config) to create it."
 #include "../../../config/config.example.h"
+#endif
+
+// ============================================================================
+// Defaults for options added after the first release. They are only applied when
+// your (older) config/config.h does not define them, so existing configs keep
+// compiling unchanged.
+// ============================================================================
+#ifndef FW_VERSION
+#define FW_VERSION "1.1.0"
+#endif
+
+#ifndef ROBOT_HOSTNAME
+#define ROBOT_HOSTNAME "esp32cam-robot"   // reachable as http://esp32cam-robot.local/
+#endif
+
+#ifndef WIFI_FALLBACK_AP
+#define WIFI_FALLBACK_AP 1                // 1 = start a setup hotspot if Wi-Fi is missing/unreachable
+#endif
+
+#ifndef WIFI_AP_SSID
+#define WIFI_AP_SSID "ESP32CAM-Robot"
+#endif
+
+#ifndef WIFI_AP_PASSWORD
+#define WIFI_AP_PASSWORD "robot1234"      // WPA2 needs >= 8 characters; change it!
+#endif
+
+#ifndef UART_BAUD_RATE
+#define UART_BAUD_RATE 38400UL            // MUST match firmware/nano (robot_proto::LINK_BAUD)
+#endif
+
+#ifndef TELEGRAM_ALLOW_INSECURE_TLS
+#define TELEGRAM_ALLOW_INSECURE_TLS false
+#endif
+
+#ifndef DEFAULT_MOTOR_SPEED
+#define DEFAULT_MOTOR_SPEED 180
 #endif
 
 // ============================================================================
@@ -30,7 +68,7 @@
 #define PCLK_GPIO_NUM     22
 
 // ============================================================================
-// PROPOSED Option A External Pins (docs/GPIO_FEASIBILITY.md)
+// Option A External Pins (docs/GPIO_FEASIBILITY.md)
 // ============================================================================
 #define PIN_UART2_RX      13  // From Nano D9 TX via 1k + 2k divider
 #define PIN_UART2_TX      14  // To Nano D8 RX via 74AHCT125/74HCT125 buffer
