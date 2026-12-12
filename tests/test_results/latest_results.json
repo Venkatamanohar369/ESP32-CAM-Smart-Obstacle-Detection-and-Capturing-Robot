@@ -1,26 +1,25 @@
 {
-  "date": "2026-12-04",
-  "firmware_builds": "NOT_RUN_for_v1.1.0 (no PlatformIO/network in the authoring environment) - run: scripts/robot.sh build",
-  "previous_firmware_builds_v1.0.0_2026-11-27": {
+  "date": "2026-12-12",
+  "firmware_builds_v1.1.0": {
     "esp32cam": {
       "status": "PASS",
-      "ram_bytes": 50712,
-      "ram_percent": 15.5,
-      "flash_bytes": 1015669,
-      "flash_percent": 32.3
+      "ram_bytes": 52940,
+      "ram_percent": 16.2,
+      "flash_bytes": 1066905,
+      "flash_percent": 33.9
     },
     "nanoatmega328": {
       "status": "PASS",
-      "ram_bytes": 632,
+      "ram_bytes": 633,
       "ram_percent": 30.9,
-      "flash_bytes": 8728,
-      "flash_percent": 28.4
+      "flash_bytes": 8772,
+      "flash_percent": 28.6
     }
   },
   "software_tests": {
     "runner": "python -B -m unittest discover -s tests -p test_*.py",
     "status": "PASS",
-    "note": "includes native C++ tests (66 checks) compiled with g++ -Wall -Wextra -Werror"
+    "note": "28 tests discovered (27 PASS, 1 skipped on Windows bash stub); includes native C++ tests (66 checks) compiled with g++ -Wall -Wextra -Werror"
   },
   "physical_hardware_tests": {
     "v1.0.0": "PASS_USER_CONFIRMED_2026-11-27",

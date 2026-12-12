@@ -183,6 +183,39 @@ class TestConfigAndDocs(unittest.TestCase):
         self.assertIn("env:esp32cam", cfg.sections())
         self.assertIn("env:nanoatmega328", cfg.sections())
 
+    def test_esp32cam_main_includes_header_framework_libs_for_ldf(self):
+        # PlatformIO LDF resolves framework libraries reliably when included from src/main.cpp
+        # (headers under -I firmware/esp32cam/include alone can be skipped by LDF).
+        main_cpp = read("firmware", "esp32cam", "src", "main.cpp")
+        header_dir = os.path.join(ROOT, "firmware", "esp32cam", "include")
+        non_framework = {"Arduino.h", "time.h"}
+        for fn in os.listdir(header_dir):
+            if not fn.endswith(".h"):
+                continue
+            src = read("firmware", "esp32cam", "include", fn)
+            for hdr in re.findall(r"^\s*#include\s+<([^>]+)>", src, re.M):
+                if hdr not in non_framework:
+                    self.assertIn(
+                        f"#include <{hdr}>",
+                        main_cpp,
+                        f"{fn} includes <{hdr}>; include it in firmware/esp32cam/src/main.cpp for PlatformIO LDF",
+                    )
+
+    def test_no_unresolved_merge_conflict_markers(self):
+        marker_re = re.compile(r"^(<{7}\s|={7}$|>{7}\s)", re.M)
+        for dp, dn, files in os.walk(ROOT):
+            dn[:] = [d for d in dn if d not in (".git", ".pio", ".pio-venv", "node_modules", "__pycache__")]
+            for fn in files:
+                if not fn.endswith((".md", ".h", ".cpp", ".c", ".py", ".ini", ".yml", ".yaml", ".sh", ".ps1", ".bat", ".html", ".json")):
+                    continue
+                path = os.path.join(dp, fn)
+                with open(path, encoding="utf-8") as fh:
+                    text = fh.read()
+                self.assertIsNone(
+                    marker_re.search(text),
+                    f"Unresolved merge conflict marker found in {os.path.relpath(path, ROOT)}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

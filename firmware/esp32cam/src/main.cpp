@@ -1,6 +1,9 @@
 #include <Arduino.h>
+// Include Arduino-ESP32 framework libraries here so PlatformIO LDF discovers them
+// (headers in -I firmware/esp32cam/include alone may not trigger LDF).
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
+#include <ESPmDNS.h>
 #include "app_config.h"
 #include "robot_logic.h"
 #include "camera_manager.h"
