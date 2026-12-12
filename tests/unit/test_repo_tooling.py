@@ -182,6 +182,7 @@ class TestConfigAndDocs(unittest.TestCase):
         cfg.read_string(read("platformio.ini"))
         self.assertIn("env:esp32cam", cfg.sections())
         self.assertIn("env:nanoatmega328", cfg.sections())
+        self.assertIn("espressif/ESPmDNS@^2.0.0", cfg.get("env:esp32cam", "lib_deps"))
 
 
 if __name__ == "__main__":
