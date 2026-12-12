@@ -18,7 +18,6 @@ A modular, dual-controller (**AI-Thinker ESP32-CAM + Arduino Nano**) autonomous 
 > The hardware was bench-tested by the project owner on `2026-11-27` (see [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md); exact meter readings were not logged).
 >>>>>>> 8e82014 (Enhanced Firmware's Robustness)
 
----
 
 ## Contents
 
