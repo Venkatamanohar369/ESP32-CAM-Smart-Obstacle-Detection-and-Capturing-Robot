@@ -5,7 +5,7 @@
       "status": "PASS",
       "ram_bytes": 52940,
       "ram_percent": 16.2,
-      "flash_bytes": 1066905,
+      "flash_bytes": 1067641,
       "flash_percent": 33.9
     },
     "nanoatmega328": {
@@ -19,7 +19,7 @@
   "software_tests": {
     "runner": "python -B -m unittest discover -s tests -p test_*.py",
     "status": "PASS",
-    "note": "28 tests discovered (27 PASS, 1 skipped on Windows bash stub); includes native C++ tests (66 checks) compiled with g++ -Wall -Wextra -Werror"
+    "note": "31 tests discovered (30 PASS, 1 skipped on Windows bash stub); includes security tests (DOM XSS, HTTP input validation, token injection, secret scan) and native C++ tests (66 checks) compiled with g++ -Wall -Wextra -Werror"
   },
   "physical_hardware_tests": {
     "v1.0.0": "PASS_USER_CONFIRMED_2026-11-27",

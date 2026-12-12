@@ -18,6 +18,7 @@ import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CONFIG = os.path.join(ROOT, "config", "config.h")
+TOKEN_RE = re.compile(r"^\d{5,}:[A-Za-z0-9_-]{30,}$")
 
 
 def read_define(text: str, name: str):
@@ -25,7 +26,14 @@ def read_define(text: str, name: str):
     return m.group(1) if m else None
 
 
+def validate_token(token: str) -> str:
+    if not token or not TOKEN_RE.match(token):
+        raise ValueError("Invalid Telegram bot token format (expected digits:alphanumeric from @BotFather)")
+    return token
+
+
 def api(token: str, method: str, params: dict = None):
+    token = validate_token(token)
     url = f"https://api.telegram.org/bot{token}/{method}"
     data = urllib.parse.urlencode(params).encode() if params else None
     try:
@@ -35,9 +43,10 @@ def api(token: str, method: str, params: dict = None):
         try:
             return json.load(e)
         except Exception:
-            return {"ok": False, "error_code": e.code, "description": str(e)}
+            return {"ok": False, "error_code": e.code, "description": str(e.reason)}
     except (urllib.error.URLError, OSError) as e:
-        raise SystemExit(f"Cannot reach api.telegram.org ({e}). Check this computer's internet connection/firewall.")
+        reason = getattr(e, "reason", e)
+        raise SystemExit(f"Cannot reach api.telegram.org ({reason}). Check this computer's internet connection/firewall.")
 
 
 def main() -> int:
@@ -55,6 +64,11 @@ def main() -> int:
         chat = chat or read_define(text, "TELEGRAM_CHAT_ID")
     if not token or token.startswith("YOUR_"):
         print("No bot token. Run 'scripts/robot.sh config' or pass --token (get one from @BotFather).")
+        return 2
+    try:
+        validate_token(token)
+    except ValueError as e:
+        print(f"FAIL  {e}")
         return 2
 
     me = api(token, "getMe")

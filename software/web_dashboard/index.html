@@ -350,24 +350,45 @@
 
     function renderGallery(captures) {
       const gal = document.getElementById('gallery');
-      gal.innerHTML = '';
+      gal.replaceChildren();
       if (!captures || captures.length === 0) {
-        gal.innerHTML = '<div style="color:var(--muted);font-size:0.82rem;">No images captured yet.</div>';
+        const empty = document.createElement('div');
+        empty.style.cssText = 'color:var(--muted);font-size:0.82rem;';
+        empty.textContent = 'No images captured yet.';
+        gal.appendChild(empty);
         return;
       }
       const latest = captures[0];
-      if (latest.id !== lastCapId) {
-        lastCapId = latest.id;
-        capImg.src = `/api/photo?id=${latest.id}&t=${Date.now()}`;
+      const latestId = Number(latest.id);
+      if (Number.isInteger(latestId) && latestId > 0 && latestId !== lastCapId) {
+        lastCapId = latestId;
+        capImg.src = `/api/photo?id=${latestId}&t=${Date.now()}`;
         document.getElementById('capDist').textContent = latest.distMm >= 0 ? `Distance: ${(latest.distMm / 10).toFixed(1)} cm` : 'Distance: N/A';
-        document.getElementById('vCapTime').textContent = `${latest.reason} @ ${formatUptime(latest.tsMs)}`;
+        document.getElementById('vCapTime').textContent = `${String(latest.reason || '')} @ ${formatUptime(latest.tsMs)}`;
       }
       captures.forEach(c => {
+        const id = Number(c.id);
+        if (!Number.isInteger(id) || id <= 0) return;
         const div = document.createElement('div');
         div.className = 'thumb';
-        const distStr = c.distMm >= 0 ? `${(c.distMm / 10).toFixed(1)} cm` : 'N/A';
-        div.innerHTML = `<img src="/api/photo?id=${c.id}" loading="lazy" alt="Capture ${c.id}" />
-          <div class="thumb-meta"><strong>${distStr}</strong> | ${c.reason}<br/>Uptime: ${formatUptime(c.tsMs)}</div>`;
+
+        const img = document.createElement('img');
+        img.src = `/api/photo?id=${id}`;
+        img.loading = 'lazy';
+        img.alt = `Capture ${id}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'thumb-meta';
+        const distStrong = document.createElement('strong');
+        distStrong.textContent = c.distMm >= 0 ? `${(c.distMm / 10).toFixed(1)} cm` : 'N/A';
+
+        meta.appendChild(distStrong);
+        meta.appendChild(document.createTextNode(` | ${String(c.reason || '')}`));
+        meta.appendChild(document.createElement('br'));
+        meta.appendChild(document.createTextNode(`Uptime: ${formatUptime(c.tsMs)}`));
+
+        div.appendChild(img);
+        div.appendChild(meta);
         gal.appendChild(div);
       });
     }

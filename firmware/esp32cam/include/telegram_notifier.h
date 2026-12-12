@@ -181,7 +181,8 @@ private:
 
     bool sendPhotoHttps(const uint8_t* jpg, size_t jpgLen, int32_t distMm, const char* reason) {
         WiFiClientSecure client;
-        client.setTimeout(TELEGRAM_TIMEOUT_MS / 1000);
+        uint32_t timeoutSec = (TELEGRAM_TIMEOUT_MS + 999UL) / 1000UL;
+        client.setTimeout(timeoutSec > 0 ? timeoutSec : 1);
         if (TELEGRAM_ALLOW_INSECURE_TLS) {
             client.setInsecure();
         } else {

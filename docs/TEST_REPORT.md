@@ -9,7 +9,7 @@
 
 | Test Name | Expected Result | Actual Result | Status |
 | :--- | :--- | :--- | :---: |
-| **`esp32cam` Build** (`espressif32 @ 6.9.0`, `framework-arduinoespressif32 @ 3.20017.241212`, `huge_app.csv`) | Compiles & links `.pio/build/esp32cam/firmware.bin` | Compiled & linked in `60.99 s` (`2026-12-12`); RAM `16.2%` (`52,940 / 327,680 B`), Flash `33.9%` (`1,066,905 / 3,145,728 B`) | **PASS** |
+| **`esp32cam` Build** (`espressif32 @ 6.9.0`, `framework-arduinoespressif32 @ 3.20017.241212`, `huge_app.csv`) | Compiles & links `.pio/build/esp32cam/firmware.bin` | Compiled & linked in `10.28 s` (`2026-12-12`); RAM `16.2%` (`52,940 / 327,680 B`), Flash `33.9%` (`1,067,641 / 3,145,728 B`) | **PASS** |
 | **`nanoatmega328` Build** (`atmelavr @ 5.1.0`, `framework-arduino-avr @ 5.2.0`, `AltSoftSerial @ 1.4.0`) | Compiles & links `.pio/build/nanoatmega328/firmware.hex` | Compiled & linked in `4.15 s` (`2026-12-12`); RAM `30.9%` (`633 / 2,048 B`), Flash `28.6%` (`8,772 / 30,720 B`) | **PASS** |
 
 ---
@@ -51,8 +51,8 @@ The project owner reported completing physical hardware testing and verified all
 
 ## 4. v1.1.0 Software Checks (`2026-12-04`, updated `2026-12-12`)
 
-Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **28 tests discovered (27 PASS, 1 skipped on Windows `bash` stub)**.
-Command: `pio run` (`2026-12-12`, placeholder `config.example.h`) -> **2/2 targets (`esp32cam` + `nanoatmega328`) PASS in `65.15 s`**.
+Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **31 tests discovered (30 PASS, 1 skipped on Windows `bash` stub)**.
+Command: `pio run` (`2026-12-12`, placeholder `config.example.h`) -> **2/2 targets (`esp32cam` + `nanoatmega328`) PASS in `11.41 s`**.
 
 | Area | What is verified | Status |
 | :--- | :--- | :---: |

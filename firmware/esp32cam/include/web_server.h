@@ -78,8 +78,32 @@ private:
         return httpd_query_key_value(qbuf, key, out, outSize) == ESP_OK;
     }
 
+    static bool parseIntParam(httpd_req_t* req, const char* key, long minVal, long maxVal, long& outVal) {
+        char buf[16] = {0};
+        if (!getQueryParam(req, key, buf, sizeof(buf)) || buf[0] == '\0') return false;
+        char* endPtr = nullptr;
+        long val = strtol(buf, &endPtr, 10);
+        if (endPtr == buf || *endPtr != '\0' || val < minVal || val > maxVal) return false;
+        outVal = val;
+        return true;
+    }
+
+    static void appendJsonEscaped(String& out, const char* s) {
+        if (!s) return;
+        for (const char* p = s; *p; ++p) {
+            unsigned char c = static_cast<unsigned char>(*p);
+            if (c == '"' || c == '\\') {
+                out += '\\';
+                out += static_cast<char>(c);
+            } else if (c >= 0x20) {
+                out += static_cast<char>(c);
+            }
+        }
+    }
+
     static esp_err_t handleIndex(httpd_req_t* req) {
         httpd_resp_set_type(req, "text/html");
+        httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
         return httpd_resp_send(req, WEB_DASHBOARD_HTML, HTTPD_RESP_USE_STRLEN);
     }
 
@@ -116,27 +140,31 @@ private:
         json += "\"pwm\":" + String(tel.currentPwm) + ",";
         json += "\"tgEnabled\":" + String(self->tg_->isEnabled() ? "true" : "false") + ",";
         json += "\"tgOk\":" + String(self->tg_->lastSendOk() ? "true" : "false") + ",";
-        json += "\"tgStatus\":\"" + String(self->tg_->lastStatus()) + "\",";
+        json += "\"tgStatus\":\"";
+        appendJsonEscaped(json, self->tg_->lastStatus());
+        json += "\",";
         json += "\"captures\":[";
         for (size_t i = 0; i < capCount; ++i) {
             if (i > 0) json += ",";
             json += "{\"id\":" + String(meta[i].id) +
                     ",\"tsMs\":" + String(meta[i].timestampMs) +
                     ",\"distMm\":" + String(meta[i].distanceMm) +
-                    ",\"reason\":\"" + String(meta[i].reason) + "\"}";
+                    ",\"reason\":\"";
+            appendJsonEscaped(json, meta[i].reason);
+            json += "\"}";
         }
         json += "]}";
 
         httpd_resp_set_type(req, "application/json");
         httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+        httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
         return httpd_resp_send(req, json.c_str(), json.length());
     }
 
     static esp_err_t handleMove(httpd_req_t* req) {
         char dirBuf[8] = {0};
-        char spdBuf[8] = {0};
-        if (!getQueryParam(req, "dir", dirBuf, sizeof(dirBuf))) {
-            httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Missing dir");
+        if (!getQueryParam(req, "dir", dirBuf, sizeof(dirBuf)) || dirBuf[1] != '\0') {
+            httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Missing or invalid dir");
             return ESP_FAIL;
         }
         char d = dirBuf[0];
@@ -144,10 +172,10 @@ private:
             httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid dir");
             return ESP_FAIL;
         }
-        int speed = DEFAULT_MOTOR_SPEED;
+        long speed = DEFAULT_MOTOR_SPEED;
+        char spdBuf[16] = {0};
         if (getQueryParam(req, "speed", spdBuf, sizeof(spdBuf))) {
-            speed = atoi(spdBuf);
-            if (speed < 0 || speed > 255) {
+            if (!parseIntParam(req, "speed", 0, 255, speed)) {
                 httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid speed");
                 return ESP_FAIL;
             }
@@ -166,13 +194,8 @@ private:
     }
 
     static esp_err_t handleBuzzer(httpd_req_t* req) {
-        char modeBuf[8] = {0};
-        if (!getQueryParam(req, "mode", modeBuf, sizeof(modeBuf))) {
-            httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Missing mode");
-            return ESP_FAIL;
-        }
-        int mode = atoi(modeBuf);
-        if (mode < 0 || mode > 2) {
+        long mode = 0;
+        if (!parseIntParam(req, "mode", 0, 2, mode)) {
             httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid mode");
             return ESP_FAIL;
         }
@@ -182,24 +205,23 @@ private:
     }
 
     static esp_err_t handleFlash(httpd_req_t* req) {
-        char onBuf[8] = {0};
-        if (!getQueryParam(req, "on", onBuf, sizeof(onBuf))) {
-            httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Missing on");
+        long on = 0;
+        if (!parseIntParam(req, "on", 0, 1, on)) {
+            httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid on");
             return ESP_FAIL;
         }
-        int on = atoi(onBuf);
         digitalWrite(PIN_FLASH_LED, (on != 0) ? HIGH : LOW);
         httpd_resp_set_type(req, "application/json");
         return httpd_resp_sendstr(req, "{\"ok\":true}");
     }
 
     static esp_err_t handlePhoto(httpd_req_t* req) {
-        char idBuf[16] = {0};
-        if (!getQueryParam(req, "id", idBuf, sizeof(idBuf))) {
-            httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Missing id");
+        long parsedId = 0;
+        if (!parseIntParam(req, "id", 1, 2147483647L, parsedId)) {
+            httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid id");
             return ESP_FAIL;
         }
-        uint32_t id = static_cast<uint32_t>(strtoul(idBuf, nullptr, 10));
+        uint32_t id = static_cast<uint32_t>(parsedId);
         uint8_t* buf = nullptr;
         size_t len = 0;
         if (!instance_->store_->copyImageById(id, &buf, &len)) {
@@ -208,6 +230,7 @@ private:
         }
         httpd_resp_set_type(req, "image/jpeg");
         httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+        httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
         esp_err_t res = httpd_resp_send(req, reinterpret_cast<const char*>(buf), len);
         free(buf);
         return res;

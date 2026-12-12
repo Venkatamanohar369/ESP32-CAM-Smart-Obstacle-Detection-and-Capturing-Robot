@@ -216,6 +216,21 @@ class TestConfigAndDocs(unittest.TestCase):
                     f"Unresolved merge conflict marker found in {os.path.relpath(path, ROOT)}",
                 )
 
+    def test_no_hardcoded_secrets_or_live_tokens_in_repo(self):
+        # Match BotFather-like token pattern (digits:AA... or digits:30+ token chars) outside tests
+        bot_token_re = re.compile(r"\b\d{6,}:[A-Za-z0-9_-]{30,}\b")
+        private_key_re = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
+        for dp, dn, files in os.walk(ROOT):
+            dn[:] = [d for d in dn if d not in (".git", ".pio", ".pio-venv", "node_modules", "__pycache__", "tests")]
+            for fn in files:
+                if not fn.endswith((".md", ".h", ".cpp", ".c", ".py", ".ini", ".yml", ".yaml", ".sh", ".ps1", ".bat", ".html", ".json")):
+                    continue
+                path = os.path.join(dp, fn)
+                with open(path, encoding="utf-8") as fh:
+                    text = fh.read()
+                self.assertIsNone(bot_token_re.search(text), f"Possible Telegram bot token in {os.path.relpath(path, ROOT)}")
+                self.assertIsNone(private_key_re.search(text), f"Private key block in {os.path.relpath(path, ROOT)}")
+
 
 if __name__ == "__main__":
     unittest.main()
