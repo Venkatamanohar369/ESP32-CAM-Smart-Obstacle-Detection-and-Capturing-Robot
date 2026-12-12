@@ -12,7 +12,6 @@ A modular, dual-controller (**AI-Thinker ESP32-CAM + Arduino Nano**) autonomous 
 
 > **Outcome:** Live stream, motion-triggered image capture, ultrasonic distance measurement, emergency braking, and wireless control across two synchronized firmware targets.
 
-<<<<<<< HEAD
 > Hardware wiring and operation were bench-tested and verified on `2026-02-28`.
 =======
 > The hardware was bench-tested by the project owner on `2026-11-27` (see [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md); exact meter readings were not logged).
