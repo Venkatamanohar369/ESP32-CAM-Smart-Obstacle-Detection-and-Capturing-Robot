@@ -1,7 +1,7 @@
 // Host-side unit tests for the shared firmware logic and the Nano drivers.
 // Build & run:  g++ -std=c++17 -Wall -Wextra -Itests/native/stubs -Ifirmware/shared/include
 //   -Ifirmware/nano/include tests/native/test_firmware_logic.cpp -o /tmp/t && /tmp/t
-// (scripts/robot.sh test does this automatically when g++ is installed.)
+// (python3 robot.py test does this automatically when g++ is installed.)
 #include <Arduino.h>
 #include "uart_protocol.h"
 #include "robot_logic.h"

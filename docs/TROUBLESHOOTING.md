@@ -1,15 +1,15 @@
 # Troubleshooting
 
-Start with `./scripts/robot.sh doctor` (Windows: `scripts\robot.bat doctor`), then find your symptom below. Read the ESP32-CAM serial log with `./scripts/robot.sh monitor-cam` (115200 baud) and press `RST`.
+Start with `python3 robot.py doctor` (Windows: `robot doctor`), then find your symptom below. Read the ESP32-CAM serial log with `python3 robot.py monitor` (115200 baud) and press `RST`.
 
 ## Build & flash
 
 | Symptom | Likely cause / fix |
 | :--- | :--- |
-| `pio: command not found` / "PlatformIO not installed" | Run `./scripts/robot.sh setup`. |
+| `pio: command not found` / "PlatformIO not installed" | Run `python3 robot.py setup` (Windows: `robot setup`). |
 | `python3-venv` / `ensurepip` error on Debian/Ubuntu | `sudo apt install python3-venv`, run `setup` again. |
 | Compiler warning *config/config.h not found* | You have not run `config` yet. The build works, but uses placeholders. |
-| Build fails right after pulling an update | `./scripts/robot.sh clean`, build again. |
+| Build fails right after pulling an update | `python3 robot.py clean` (Windows: `robot clean`), build again. |
 | *Permission denied: /dev/ttyUSB0* (Linux) | `sudo usermod -aG dialout $USER`, log out and in. |
 | No serial port appears | Charge-only USB cable; missing CH340 driver (Windows/macOS); try another port. |
 | ESP32: `Connecting......_____` never finishes | Hold `IO0`, tap `RST`, release `IO0`. Use a short cable. Make sure the 5V rail/12V are disconnected. |
@@ -25,7 +25,7 @@ Start with `./scripts/robot.sh doctor` (Windows: `scripts\robot.bat doctor`), th
 | `[CAM] Init failed: 0x105` / `Camera: ERROR` | Camera ribbon cable not fully seated / reversed, or a loose ESP32-CAM-to-power wire. Re-seat the FPC (lock the latch). |
 | `NO PSRAM (low-res mode)` in the dashboard footer | Board without PSRAM (or a clone with a defective chip). Works, but at QVGA and with limited gallery. |
 | Robot never joins Wi-Fi | The ESP32 only supports **2.4 GHz** (not 5 GHz-only SSIDs), WPA2 passwords are case-sensitive; check `config.h`; keep the robot in range. The log prints the reason. |
-| Dashboard address unknown | `monitor-cam` prints it at boot; or `./scripts/robot.sh find`; or `http://esp32cam-robot.local/` (Android may not resolve `.local`; use the IP). |
+| Dashboard address unknown | `monitor` prints it at boot; or `python3 robot.py open` / `find`; or `http://esp32cam-robot.local/` (Android may not resolve `.local`; use the IP). |
 | Wi-Fi not configured / failed | Join the hotspot **ESP32CAM-Robot** (default password `robot1234`) and open `http://192.168.4.1/`. |
 | Router blocks device-to-device traffic | Turn off *AP/client isolation* (guest-network mode) on the router. |
 | Video is choppy / lags | Weak signal (see RSSI badge, keep above about -70 dBm), too many viewers, or heat: let the camera cool, reduce the frame size in `camera_manager.h`. |
@@ -59,7 +59,7 @@ Start with `./scripts/robot.sh doctor` (Windows: `scripts\robot.bat doctor`), th
 
 ## Telegram
 
-Test from your computer first: `./scripts/robot.sh telegram-test`. Find your chat id: `./scripts/robot.sh telegram-chat`.
+Test from your computer first: `python3 robot.py telegram-test`. Find your chat id: `python3 robot.py telegram-chat`.
 
 | Dashboard badge / serial | Meaning |
 | :--- | :--- |
@@ -72,4 +72,4 @@ Test from your computer first: `./scripts/robot.sh telegram-test`. Find your cha
 
 ## Still stuck?
 
-Open an issue using the template and include: `robot.sh doctor` output, the ESP32-CAM serial log from reset (remove your Wi-Fi password and Telegram token!), what you changed compared to the BOM, and a photo of your wiring.
+Open an issue using the template and include: `python3 robot.py doctor` output, the ESP32-CAM serial log from reset (remove your Wi-Fi password and Telegram token!), what you changed compared to the BOM, and a photo of your wiring.

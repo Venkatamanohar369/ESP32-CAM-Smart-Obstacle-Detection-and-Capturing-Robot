@@ -60,40 +60,47 @@ def report(host, st):
     print(f"  live stream:  http://{host.split(':')[0]}:81/stream")
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--host", help="IP or name to test directly")
-    args = ap.parse_args()
-
-    candidates = [args.host] if args.host else [f"{default_hostname()}.local", "192.168.4.1"]
+def discover(host_arg: str = None):
+    """Return (host, status_dict) for the first reachable robot, or (None, None)."""
+    candidates = [host_arg] if host_arg else [f"{default_hostname()}.local", "192.168.4.1"]
     for h in candidates:
         st = probe(h, 2.0)
         if st:
-            report(h, st)
-            return 0
-    if args.host:
-        print(f"No robot answered at {args.host}.")
-        return 1
+            return h, st
+    if host_arg:
+        return None, None
 
     prefix = local_prefix()
     if not prefix:
-        print("Not on a network? Connect this computer to the same Wi-Fi as the robot.")
-        return 1
+        return None, None
     print(f"Scanning {prefix}.0/24 ... (takes ~10 s)")
-    found = []
     with cf.ThreadPoolExecutor(max_workers=64) as ex:
         futs = {ex.submit(probe, f"{prefix}.{i}"): f"{prefix}.{i}" for i in range(1, 255)}
         for fut in cf.as_completed(futs):
             st = fut.result()
             if st:
-                found.append((futs[fut], st))
-    for h, st in found:
-        report(h, st)
-    if not found:
-        print("Robot not found. Check: powered? same 2.4 GHz Wi-Fi? read the Serial Monitor for the printed IP "
-              "(scripts/robot.sh monitor-cam). See docs/TROUBLESHOOTING.md")
+                return futs[fut], st
+    return None, None
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--host", help="IP or name to test directly")
+    args = ap.parse_args()
+
+    host, st = discover(args.host)
+    if st:
+        report(host, st)
+        return 0
+    if args.host:
+        print(f"No robot answered at {args.host}.")
         return 1
-    return 0
+    if not local_prefix():
+        print("Not on a network? Connect this computer to the same Wi-Fi as the robot.")
+        return 1
+    print("Robot not found. Check: powered? same 2.4 GHz Wi-Fi? read the Serial Monitor for the printed IP "
+          "(python3 robot.py monitor). See docs/TROUBLESHOOTING.md")
+    return 1
 
 
 if __name__ == "__main__":

@@ -12,15 +12,15 @@ Thanks for building on this project! Hobbyist contributions - fixes, hardware va
 ## Setup
 
 ```bash
-./scripts/robot.sh setup     # Windows: scripts\robot.bat setup
-./scripts/robot.sh test      # runs all automated tests
-./scripts/robot.sh build     # compiles both firmware targets
+python3 robot.py setup     # Windows: robot setup
+python3 robot.py test      # runs all automated tests
+python3 robot.py build     # compiles both firmware targets
 ```
 
 ## Before opening a PR
 
-- `./scripts/robot.sh test` passes (also runs in CI).
-- `./scripts/robot.sh build` compiles both targets - or say in the PR why you could not.
+- `python3 robot.py test` passes (also runs in CI).
+- `python3 robot.py build` compiles both targets - or say in the PR why you could not.
 - Dashboard changes: edit `software/web_dashboard/index.html` **only**; run `python3 scripts/sync_dashboard.py` to regenerate `firmware/esp32cam/include/web_dashboard.h` (a test fails if they differ).
 - New `config/config.example.h` option: give it a default in `firmware/esp32cam/include/app_config.h` (`#ifndef`) so older `config.h` files keep working, use it in the firmware (a test fails for unused options) and document it in the README table.
 - Logic that runs on both boards lives in `firmware/shared/include/` and is unit-tested natively in `tests/native/`. Add a test for every bug you fix.
@@ -33,4 +33,4 @@ C++ with 4-space indentation, no dynamic allocation in the Nano firmware, non-bl
 
 ## Reporting bugs
 
-Use the issue template and attach `robot.sh doctor` output and the serial log (secrets removed).
+Use the issue template and attach `python3 robot.py doctor` output and the serial log (secrets removed).

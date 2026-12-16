@@ -4,7 +4,7 @@
 #if __has_include("../../../config/config.h")
 #include "../../../config/config.h"
 #else
-#warning "config/config.h not found - building with PLACEHOLDER Wi-Fi/Telegram settings from config.example.h. Run 'scripts/robot.sh config' (or scripts\\robot.ps1 config) to create it."
+#warning "config/config.h not found - building with PLACEHOLDER Wi-Fi/Telegram settings from config.example.h. Run 'python3 robot.py config' (or 'robot config' on Windows) to create it."
 #include "../../../config/config.example.h"
 #endif
 

@@ -7,16 +7,16 @@
 
 ## 2. Get Your Chat ID
 1. Open your new bot in Telegram and press **Start** (or send `hi`). Bots cannot message you before you do this.
-2. Run `./scripts/robot.sh telegram-chat` (Windows: `scripts\robot.bat telegram-chat`) and enter/paste the token when it is in `config/config.h`, or run `python3 scripts/telegram_check.py --token <TOKEN> --find-chat-id`. It prints the numeric chat id (groups are negative numbers).
+2. Run `python3 robot.py telegram-chat` (Windows: `robot telegram-chat`) and enter/paste the token when it is in `config/config.h`, or run `python3 scripts/telegram_check.py --token <TOKEN> --find-chat-id`. It prints the numeric chat id (groups are negative numbers).
 
 ## 3. Configure Locally (Never Commit Secrets)
-Easiest: `./scripts/robot.sh config` and answer *yes* to Telegram. Manually, in `config/config.h`:
+Easiest: `python3 robot.py config` (Windows: `robot config`) and answer *yes* to Telegram. Manually, in `config/config.h`:
 ```cpp
 #define TELEGRAM_ENABLED    true
 #define TELEGRAM_BOT_TOKEN  "YOUR_REAL_BOT_TOKEN"
 #define TELEGRAM_CHAT_ID    "YOUR_REAL_CHAT_ID"
 ```
-Test from your PC before flashing: `./scripts/robot.sh telegram-test` (sends a message to your chat).
+Test from your PC before flashing: `python3 robot.py telegram-test` (sends a message to your chat).
 
 ## 4. How It Works
 - Uploads run asynchronously on Core 0 with `TELEGRAM_COOLDOWN_MS` (default `15000 ms`) and `TELEGRAM_TIMEOUT_MS` (`10000 ms`), so streaming and motor control are never blocked.

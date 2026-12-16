@@ -1,7 +1,7 @@
 # Test Report — ESP32-CAM Autonomous Surveillance Robot
 
 > **Execution Dates:** v1.0.0 `2026-11-27`; v1.1.0 software checks `2026-12-04`; v1.1.0 `pio run` + regression tests `2026-12-12`  
-> **Hardware Status:** v1.0.0 was bench-tested by the owner (section 3). **v1.1.0 firmware compiles cleanly (`pio run`, `2026-12-12`), but has NOT yet been flashed or re-tested on hardware** — run `scripts/robot.sh flash-cam` / `flash-nano` (or `scripts\robot.bat`) and re-test on the robot.
+> **Hardware Status:** v1.0.0 was bench-tested by the owner (section 3). **v1.1.0 firmware compiles cleanly (`pio run`, `2026-12-12`), but has NOT yet been flashed or re-tested on hardware** — run `python3 robot.py flash-cam` / `flash-nano` (or `robot flash-cam` / `flash-nano`) and re-test on the robot.
 
 ---
 
@@ -51,7 +51,7 @@ The project owner reported completing physical hardware testing and verified all
 
 ## 4. v1.1.0 Software Checks (`2026-12-04`, updated `2026-12-12`)
 
-Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **31 tests discovered (30 PASS, 1 skipped on Windows `bash` stub)**.
+Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **32 tests discovered (31 PASS, 1 skipped on Windows `bash` stub)** (`2026-12-16`).
 Command: `pio run` (`2026-12-12`, placeholder `config.example.h`) -> **2/2 targets (`esp32cam` + `nanoatmega328`) PASS in `11.41 s`**.
 
 | Area | What is verified | Status |
@@ -61,6 +61,6 @@ Command: `pio run` (`2026-12-12`, placeholder `config.example.h`) -> **2/2 targe
 | Telegram CA | Both embedded PEMs parse and match the published SHA-256 fingerprints (the v1.0.0 PEM was invalid) | **PASS** |
 | Config wizard | Escaping of quotes/backslashes, validation, generated header compiles | **PASS** |
 | Generated dashboard | `web_dashboard.h` equals output of `scripts/sync_dashboard.py`; stop-on-release safety code present | **PASS** |
-| Scripts / docs / LDF | Python scripts compile, `robot.sh` passes `bash -n` on Linux/CI, all Markdown relative links resolve, every config option is used by firmware, `esp32cam` `main.cpp` exposes header framework libs to PlatformIO LDF | **PASS** |
+| Scripts / docs / LDF | Python scripts (`robot.py` + `scripts/*.py`) compile, `robot.sh` passes `bash -n` on Linux/CI, `robot.py open` & CLI help pass unit tests, all Markdown relative links resolve, every config option is used by firmware, `esp32cam` `main.cpp` exposes header framework libs to PlatformIO LDF | **PASS** |
 
-**Not executed:** `robot.ps1`/`robot.bat` interactive flows, any v1.1.0 hardware test on physical boards, live Telegram delivery with the new certificates.
+**Not executed:** `robot.bat` interactive menu flow, any v1.1.0 hardware test on physical boards, live Telegram delivery with the new certificates.

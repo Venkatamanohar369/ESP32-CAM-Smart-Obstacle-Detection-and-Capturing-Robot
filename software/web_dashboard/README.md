@@ -1,7 +1,7 @@
 # Web Dashboard
 
 - **Source of truth (edit this):** [`software/web_dashboard/index.html`](index.html).
-- **Generated firmware copy (do NOT edit):** [`firmware/esp32cam/include/web_dashboard.h`](../../firmware/esp32cam/include/web_dashboard.h) (stored in `PROGMEM`, served at `GET /` on port `80`). Regenerate with `python3 scripts/sync_dashboard.py`; `robot.sh build` does it automatically and a unit test fails if they differ.
+- **Generated firmware copy (do NOT edit):** [`firmware/esp32cam/include/web_dashboard.h`](../../firmware/esp32cam/include/web_dashboard.h) (stored in `PROGMEM`, served at `GET /` on port `80`). Regenerate with `python3 scripts/sync_dashboard.py`; `robot.py build` does it automatically and a unit test fails if they differ.
 - **Live MJPEG Stream:** Served separately on port `81` at `/stream` so video streaming never blocks REST motor commands.
 - **Zero Cloud Dependencies:** Runs 100% locally on the ESP32-CAM's LAN IP.
 

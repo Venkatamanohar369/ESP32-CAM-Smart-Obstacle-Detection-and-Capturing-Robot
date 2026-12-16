@@ -97,22 +97,47 @@ class TestGeneratedAndTooling(unittest.TestCase):
                 self.assertFalse(os.path.exists(out), args)
 
     def test_python_scripts_compile(self):
-        for name in os.listdir(os.path.join(ROOT, "scripts")):
-            if name.endswith(".py"):
-                r = run(sys.executable, "-I", "-m", "py_compile", os.path.join("scripts", name))
-                self.assertEqual(r.returncode, 0, name + r.stderr)
+        targets = ["robot.py"] + [
+            os.path.join("scripts", name)
+            for name in os.listdir(os.path.join(ROOT, "scripts"))
+            if name.endswith(".py")
+        ]
+        for rel in targets:
+            r = run(sys.executable, "-I", "-m", "py_compile", rel)
+            self.assertEqual(r.returncode, 0, rel + r.stderr)
 
     @unittest.skipUnless(shutil.which("bash"), "bash not available")
     def test_shell_script_syntax(self):
         try:
-            r = run("bash", "-n", "scripts/robot.sh")
+            r = run("bash", "-n", "robot.sh")
         except OSError as e:
             self.skipTest(f"bash cannot execute: {e}")
         self.assertEqual(r.returncode, 0, r.stderr)
 
-    def test_windows_wrapper_present(self):
-        self.assertTrue(os.path.exists(os.path.join(ROOT, "scripts", "robot.ps1")))
-        self.assertIn("ExecutionPolicy Bypass", read("scripts", "robot.bat"))
+    def test_root_launchers_present_and_cli_help(self):
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "robot.py")))
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "robot.sh")))
+        self.assertIn("robot.py", read("robot.bat"))
+        r = run(sys.executable, "-B", "robot.py", "--help")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("open", r.stdout)
+        bad = run(sys.executable, "-B", "robot.py", "nonexistent-command")
+        self.assertNotEqual(bad.returncode, 0)
+
+    def test_robot_open_uses_discovered_host(self):
+        from unittest import mock
+        sys.path.insert(0, ROOT)
+        try:
+            import robot
+            from scripts import find_robot
+            with mock.patch.object(find_robot, "discover", return_value=("192.168.4.1", {"camOk": True, "nanoOnline": True})), \
+                 mock.patch.object(robot.webbrowser, "open", return_value=True) as wb:
+                rc = robot.main(["open"])
+            self.assertEqual(rc, 0)
+            wb.assert_called_once_with("http://192.168.4.1/")
+        finally:
+            if sys.path and sys.path[0] == ROOT:
+                sys.path.pop(0)
 
     @unittest.skipUnless(shutil.which("g++"), "g++ not available")
     def test_native_firmware_logic(self):

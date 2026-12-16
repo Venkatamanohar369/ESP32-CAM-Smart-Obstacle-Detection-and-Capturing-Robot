@@ -138,7 +138,7 @@ def build_values(args) -> dict:
         if yes_no("Enable Telegram alerts?", default=False):
             token = ask("Bot token from @BotFather", required=True,
                         validator=lambda x: validate({"TELEGRAM_BOT_TOKEN": x}))
-            chat = ask("Your chat id (run 'robot.sh telegram-chat' if you do not know it)", required=True,
+            chat = ask("Your chat id (run 'python3 robot.py telegram-chat' if you do not know it)", required=True,
                        validator=lambda x: validate({"TELEGRAM_CHAT_ID": x}))
     if token:
         validate({"TELEGRAM_BOT_TOKEN": token, "TELEGRAM_CHAT_ID": chat or ""})
@@ -228,7 +228,7 @@ def main(argv=None) -> int:
     print(f"\nWrote {shown_out}  (private - it is listed in .gitignore).")
     if "WIFI_SSID" not in values:
         print("No Wi-Fi given: after flashing, join the 'ESP32CAM-Robot' hotspot and open http://192.168.4.1/")
-    print("Next:  build + flash with  scripts/robot.sh build  /  flash-cam  /  flash-nano")
+    print("Next:  build + flash with  python3 robot.py build  /  flash-cam  /  flash-nano  (Windows: robot <cmd>)")
     return 0
 
 

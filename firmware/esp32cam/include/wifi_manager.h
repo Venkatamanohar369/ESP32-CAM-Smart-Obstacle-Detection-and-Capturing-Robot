@@ -16,7 +16,7 @@ public:
         WiFi.setSleep(false); // Prevent Wi-Fi power-save latency spikes during MJPEG streaming
 
         if (strcmp(WIFI_SSID, "YOUR_WIFI_SSID") == 0 || strlen(WIFI_SSID) == 0) {
-            Serial.println(F("[WIFI] WARNING: Placeholder WIFI_SSID in config. Run 'scripts/robot.sh config'."));
+            Serial.println(F("[WIFI] WARNING: Placeholder WIFI_SSID in config. Run 'python3 robot.py config'."));
             configured_ = false;
             startFallbackAp();
             return;

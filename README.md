@@ -18,7 +18,7 @@ A modular, dual-controller (**AI-Thinker ESP32-CAM + Arduino Nano**) autonomous 
 
 ## Contents
 
-1. [Quick start (5 steps)](#quick-start-5-steps)
+1. [Quick start (CLI or GitHub ZIP)](#quick-start-cli-or-github-zip)
 2. [What you need](#what-you-need)
 3. [Helper commands](#helper-commands)
 4. [Settings (`config/config.h`)](#settings-configconfigh)
@@ -26,43 +26,58 @@ A modular, dual-controller (**AI-Thinker ESP32-CAM + Arduino Nano**) autonomous 
 6. [Hobbyist rules (please read)](#hobbyist-rules-please-read)
 7. [Key features](#key-features)
 8. [Architecture & working principle](#architecture--working-principle)
-9. [Documentation map](#documentation-map)
+9. [Project layout & docs](#project-layout--docs)
 10. [Testing](#testing)
 11. [Known limitations & ideas](#known-limitations--future-improvements)
 12. [Contributing & license](#contributing--license)
 
 ---
 
-## Quick start (5 steps)
+## Quick start (CLI or GitHub ZIP)
 
-You do **not** need the Arduino IDE. One helper script installs everything (PlatformIO) and does the build/flash for you.
+You do **not** need the Arduino IDE. One root launcher (`robot.py` / `robot.bat` / `robot.sh`) sets up PlatformIO, configures your Wi-Fi, builds, flashes, and opens the robot's web interface.
 
-| OS | Run the helper as |
+### Step 0 — Get the project
+
+- **Option A — Git CLI (recommended):**
+  ```bash
+  git clone https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot.git
+  cd ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot
+  ```
+  *(Or with GitHub CLI: `gh repo clone Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot`)*
+
+- **Option B — GitHub ZIP download (no Git needed):**
+  1. Click **`<> Code`** -> **`Download ZIP`** at the top of this page and extract the folder.
+  2. **Windows:** Double-click **`robot.bat`** for the interactive menu, or open a terminal in the extracted folder.
+  3. **Linux / macOS:** Open a terminal in the extracted folder and run `python3 robot.py` (or `bash robot.sh`).
+
+### Steps 1–6 — Build, flash & open the web interface
+
+| OS | Run commands as (or omit the command for the interactive menu) |
 | :--- | :--- |
-| Linux / macOS / WSL / Git-Bash | `./scripts/robot.sh <command>` (or `make <command>`) |
-| Windows | `scripts\robot.bat <command>` |
+| Windows (CMD / PowerShell) | `robot <command>` (or double-click `robot.bat`) |
+| Linux / macOS / WSL / Git-Bash | `python3 robot.py <command>` (or `bash robot.sh <command>`) |
 
 ```bash
 # 1. Wire the robot first - follow hardware/wiring_diagram/WIRING_DIAGRAM.md and docs/SAFETY.md
-# 2. Install the tooling (once, needs internet, Python 3.8+ required)
-./scripts/robot.sh setup
+# 2. Install the tooling once (needs internet, Python 3.8+ required)
+python3 robot.py setup            # Windows: robot setup
 
 # 3. Answer a few questions: Wi-Fi, Telegram (optional), buzzer type, camera flip
-./scripts/robot.sh config
+python3 robot.py config           # Windows: robot config
 
 # 4. Compile both firmwares (first run downloads ~1 GB of toolchains)
-./scripts/robot.sh build
+python3 robot.py build            # Windows: robot build
 
-# 5. Flash the two boards one at a time (the script walks you through the power safety steps)
-./scripts/robot.sh flash-cam           # ESP32-CAM  (add the port, e.g. /dev/ttyUSB0 or COM5, if needed)
-./scripts/robot.sh flash-nano          # Arduino Nano (add --new-bootloader if the upload fails)
+# 5. Flash the two boards one at a time (walks you through power safety steps)
+python3 robot.py flash-cam        # ESP32-CAM  (add port e.g. COM5 or /dev/ttyUSB0 if needed)
+python3 robot.py flash-nano       # Arduino Nano (add --new-bootloader if upload fails)
 
-# 6. See the robot's address and open it in your browser
-./scripts/robot.sh monitor-cam         # prints  Dashboard : http://192.168.x.x/
-./scripts/robot.sh find                # or let the PC search for it
+# 6. Power the robot and open the live web dashboard in your browser
+python3 robot.py open             # Windows: robot open
 ```
 
-Not sure what is wrong? Run **`./scripts/robot.sh doctor`** - it checks Python, PlatformIO, your config and USB ports and tells you what to fix. Problems after that: [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
+Not sure what is wrong? Run **`python3 robot.py doctor`** (Windows: **`robot doctor`**) - it checks Python, PlatformIO, your config and USB ports and tells you what to fix. Problems after that: [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
 
 > **No Wi-Fi yet?** Skip the Wi-Fi question. The robot opens its own hotspot **`ESP32CAM-Robot`** (password `robot1234` unless you changed it) - join it and open `http://192.168.4.1/`.
 
@@ -84,7 +99,7 @@ Full list with alternatives: [`hardware/BOM.md`](hardware/BOM.md).
 
 ## Helper commands
 
-`robot.sh` / `robot.bat` accept the same commands. Add `--yes` (Windows: `-Yes`) to skip safety questions.
+`robot.py`, `robot.bat`, and `robot.sh` accept the same commands (run with no command for an interactive menu). Add `--yes` (or `-y`) to skip safety questions.
 
 | Command | What it does |
 | :--- | :--- |
@@ -93,8 +108,9 @@ Full list with alternatives: [`hardware/BOM.md`](hardware/BOM.md).
 | `build [cam\|nano\|all]` | Compiles the firmware |
 | `flash-cam [PORT]` | Uploads the ESP32-CAM firmware |
 | `flash-nano [PORT] [--new-bootloader]` | Uploads the Arduino Nano firmware |
-| `monitor-cam [PORT]` | Serial monitor at 115200 baud: shows boot log and the dashboard URL |
-| `find` | Finds the robot on your network (mDNS name, hotspot address, or /24 scan) |
+| `open [--host IP]` | Finds the robot on Wi-Fi/hotspot and opens the web interface in your browser |
+| `find [--host IP]` | Finds the robot on your network and prints its URL & status |
+| `monitor [PORT]` | Serial monitor at 115200 baud: shows boot log and the dashboard URL |
 | `telegram-chat` | Lists the chat IDs that talked to your bot |
 | `telegram-test` | Sends a test message with your token + chat ID, from your PC |
 | `test` | Runs all automated tests (Python + native C++) |
@@ -107,7 +123,7 @@ Prefer plain PlatformIO? `pio run`, `pio run -e esp32cam -t upload`, `pio run -e
 
 ## Settings (`config/config.h`)
 
-Created by `robot.sh config`; **never commit it** (it is in `.gitignore`). Every option is documented in [`config/config.example.h`](config/config.example.h).
+Created by `python3 robot.py config` (Windows: `robot config`); **never commit it** (it is in `.gitignore`). Every option is documented in [`config/config.example.h`](config/config.example.h).
 
 | Setting | Default | Meaning |
 | :--- | :--- | :--- |
@@ -144,7 +160,7 @@ Created by `robot.sh config`; **never commit it** (it is in `.gitignore`). Every
 8. **Don't change the UART speed or pins on one side only.** The ESP32 and Nano must agree (`38400 bps`, GPIO13/14 <-> D8/D9). See [`hardware/GPIO_MAPPING.md`](hardware/GPIO_MAPPING.md).
 9. **Edit `software/web_dashboard/index.html`, not `web_dashboard.h`.** The header is generated (`python3 scripts/sync_dashboard.py`; the build scripts do it for you).
 10. **Test before you trust.** The ultrasonic brake has limits (soft/angled surfaces, thin objects, anything above/below the sensor beam are *not* detected and a missed echo does not stop the robot). Never rely on it to protect people, pets or property.
-11. **Report what you actually measured.** If you open an issue or PR, include `robot.sh doctor` output and the serial log (remove passwords/tokens first).
+11. **Report what you actually measured.** If you open an issue or PR, include `python3 robot.py doctor` output and the serial log (remove passwords/tokens first).
 
 ---
 
@@ -163,9 +179,9 @@ Created by `robot.sh config`; **never commit it** (it is in `.gitignore`). Every
 | Buzzer alert functionality | Non-blocking active/passive 5V buzzer driver (`Nano A0`) | **Verified (User Bench-Tested)** |
 | Telegram image notifications | Async Core-0 `WiFiClientSecure` `POST /sendPhoto` | **Verified (User Bench-Tested)** - see note below |
 | Mobile-friendly web dashboard | Responsive zero-CDN HTML5/CSS3/JS served from `PROGMEM` | **Verified (User Bench-Tested)** |
-| Setup helpers (since v1.1.0) | `robot.sh`/`robot.bat`, config wizard, `find`, Telegram test, doctor, fallback hotspot, mDNS name | **New - software-tested only** |
+| Setup helpers (since v1.1.0) | `robot.py`/`robot.bat`/`robot.sh`, config wizard, `open`/`find`, Telegram test, doctor, fallback hotspot, mDNS name | **New - software-tested only** |
 
-> **v1.1.0 changes are not yet bench-tested on hardware.** They are covered by automated tests (see [Testing](#testing)) but the firmware could not be compiled or flashed in the environment where they were written. Please run `./scripts/robot.sh build` and test on your robot, then report back. See [`CHANGELOG.md`](CHANGELOG.md).
+> **v1.1.0 changes are not yet bench-tested on hardware.** They are covered by automated tests (see [Testing](#testing)) but the firmware could not be compiled or flashed in the environment where they were written. Please run `python3 robot.py build` (Windows: `robot build`) and test on your robot, then report back. See [`CHANGELOG.md`](CHANGELOG.md).
 
 *(No AI object detection or face recognition is implemented; motion detection uses the hardware PIR sensor.)*
 
@@ -190,7 +206,19 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`PROJECT_MASTER.md`](PROJ
 
 ---
 
-## Documentation map
+## Project layout & docs
+
+```text
+├── robot.py / robot.bat / robot.sh   # Single launcher: setup, config, build, flash, open UI
+├── platformio.ini                    # Dual-target PlatformIO build (esp32cam + nanoatmega328)
+├── config/                           # config.example.h -> local config.h (git-ignored)
+├── firmware/                         # esp32cam/, nano/, and shared/ UART & safety logic
+├── software/                         # Web dashboard (index.html) & Telegram setup guide
+├── hardware/                         # BOM, GPIO mapping, wiring & power diagrams
+├── scripts/                          # Python helpers (config, find, dashboard sync, telegram)
+├── docs/                             # Build guide, safety, architecture, troubleshooting
+└── tests/                            # Automated Python & native C++ tests
+```
 
 | I want to... | Read |
 | :--- | :--- |
@@ -208,7 +236,7 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`PROJECT_MASTER.md`](PROJ
 ## Testing
 
 ```bash
-./scripts/robot.sh test          # Windows: scripts\robot.bat test
+python3 robot.py test            # Windows: robot test
 # same as: python -B -m unittest discover -s tests -p "test_*.py" -v
 ```
 

@@ -63,7 +63,7 @@ def main() -> int:
         token = token or read_define(text, "TELEGRAM_BOT_TOKEN")
         chat = chat or read_define(text, "TELEGRAM_CHAT_ID")
     if not token or token.startswith("YOUR_"):
-        print("No bot token. Run 'scripts/robot.sh config' or pass --token (get one from @BotFather).")
+        print("No bot token. Run 'python3 robot.py config' (or 'robot config') or pass --token (get one from @BotFather).")
         return 2
     try:
         validate_token(token)

@@ -5,8 +5,8 @@
 // COPY THIS FILE TO `config/config.h` AND FILL IN YOUR REAL CREDENTIALS.
 // NEVER COMMIT `config/config.h` TO GIT.
 //
-// Easiest way:   scripts/robot.sh config        (Linux / macOS)
-//                scripts\robot.bat config       (Windows)
+// Easiest way:   python3 robot.py config        (Linux / macOS)
+//                robot config                   (Windows)
 // ...which asks you a few questions and writes config/config.h for you.
 // ============================================================================
 

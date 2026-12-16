@@ -9,6 +9,6 @@
 
 ## 2. Reproducible Test Commands
 ```bash
-./scripts/robot.sh build      # Windows: scripts\robot.bat build
-./scripts/robot.sh test       # Windows: scripts\robot.bat test
+python3 robot.py build      # Windows: robot build
+python3 robot.py test       # Windows: robot test
 ```

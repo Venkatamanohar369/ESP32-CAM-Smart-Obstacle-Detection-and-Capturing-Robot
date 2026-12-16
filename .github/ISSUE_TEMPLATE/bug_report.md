@@ -11,7 +11,7 @@ labels: bug
 
 
 **Checklist (please tick what you tried)**
-- [ ] I ran `scripts/robot.sh doctor` (Windows: `scripts\robot.bat doctor`) and pasted the output below
+- [ ] I ran `python3 robot.py doctor` (Windows: `robot doctor`) and pasted the output below
 - [ ] I read `docs/TROUBLESHOOTING.md`
 - [ ] The 5V rail measures 5.0 V (not 12 V!) with a multimeter
 - [ ] Wi-Fi is 2.4 GHz
