@@ -1,7 +1,7 @@
 # PROJECT_MASTER.md — ESP32-CAM Autonomous Surveillance Robot
 
 > **SINGLE SOURCE OF TRUTH** for the complete project state. Maintained continuously per [`AGENTS.md`](AGENTS.md).  
-> **Last Updated:** 2026-12-16 (v1.1.0)
+> **Last Updated:** 2026-12-19 (v1.1.0)
 
 ---
 
@@ -156,11 +156,11 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 ---
 
 ## 16. Repository File Structure
-- Root — `robot.py`, `robot.bat`, `robot.sh` (unified CLI & interactive launcher), `platformio.ini`, `README.md`, `PROJECT_MASTER.md`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`
+- Root — `robot.py`, `robot.bat`, `robot.sh` (unified CLI & interactive launcher), `platformio.ini`, `README.md`, `PROJECT_MASTER.md`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE`
 - `config/` — `config.example.h` (safe template)
 - `scripts/` — `make_config.py`, `sync_dashboard.py`, `telegram_check.py`, `find_robot.py`
-- `.github/` — CI workflow, issue/PR templates
-- `docs/` — Audits, power design, architecture, build guide, `SAFETY.md`, `TROUBLESHOOTING.md`, test report, cleanup report, `images/`
+- `.github/` — CI workflow, PR checklist, issue templates (`bug_report.md`, `feature_request.md`, `hardware_build.md`, `config.yml`)
+- `docs/` — Audits, power design, architecture, build guide, `SAFETY.md`, `TROUBLESHOOTING.md`, `ROADMAP.md`, test report, cleanup report, `images/`
 - `firmware/` — `shared/include/`, `esp32cam/`, `nano/`
 - `hardware/` — `BOM.md`, `GPIO_MAPPING.md`, `block_diagram/`, `power_distribution/`, `wiring_diagram/`
 - `software/` — `web_dashboard/` reference UI & `telegram/` setup guide
@@ -172,7 +172,7 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 ## 17. Development Roadmap
 - **Completed:** Phase 1 Hardware/GPIO/Power Audit, Option A Firmware (`esp32cam` + `nanoatmega328`), Web Dashboard, Telegram Integration, Automated Tests, Repository Cleanup, `PROJECT_MASTER.md` & `AGENTS.md`, GitHub Publication, and User Physical Hardware Verification (`2026-11-27`).
 - **Current:** Project 100% complete and maintained.
-- **Future Improvements:** See Section 11 (3S LiPo + BMS pack, captive-portal NVS provisioning, `TB6612FNG` MOSFET driver).
+- **Future Improvements:** See Section 11 and [`docs/ROADMAP.md`](docs/ROADMAP.md) (3S LiPo + BMS pack, captive-portal NVS provisioning, `TB6612FNG` MOSFET driver, optional dashboard auth, static GitHub Pages demo).
 
 ---
 
@@ -193,3 +193,4 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 | 2026-12-12 | `README.md`, `tests/unit/test_repo_tooling.py`, `PROJECT_MASTER.md` | Removed unresolved merge conflict markers (`<<<<<<< HEAD`, `=======`, `>>>>>>> 8e82014`) and obsolete `2026-02-28` line in `README.md`, retaining the `2026-11-27` bench-test note; added `test_no_unresolved_merge_conflict_markers` | Resolve broken merge conflict block in `README.md` and prevent future conflict markers | `unittest`: `28` discovered (`27 PASS`, `1 skipped` on Windows); docs-only change (no firmware impact) | `README.md`, `PROJECT_MASTER.md` |
 | 2026-12-12 | `software/web_dashboard/index.html`, `firmware/esp32cam/include/web_dashboard.h`, `firmware/esp32cam/include/web_server.h`, `firmware/esp32cam/include/telegram_notifier.h`, `scripts/telegram_check.py`, `tests/*`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` | Replaced `innerHTML` gallery rendering with DOM `textContent` construction; extracted shared strict `parseIntParam` (`strtol`) + `dirBuf[1] == '\0'` check + `appendJsonEscaped` + `X-Content-Type-Options: nosniff` in `web_server.h`; clamped TLS timeout >=1s in `telegram_notifier.h`; added `TOKEN_RE` path-injection guard & sanitized `URLError` output in `telegram_check.py`; removed local `scripts/__pycache__`; added 3 security tests | Main-branch security hardening, duplicate parameter-parsing removal, and cache cleanup | `pio run`: `esp32cam` & `nanoatmega328` `PASS` (`2/2` in `11.41 s`); `unittest`: `31` discovered (`30 PASS`, `1 skipped` on Windows) | `PROJECT_MASTER.md`, `docs/TEST_REPORT.md` |
 | 2026-12-16 | `robot.py`, `robot.bat`, `robot.sh`, removed `Makefile` & `scripts/robot.*`, `scripts/*`, `firmware/esp32cam/include/app_config.h` & `wifi_manager.h` (hint strings), `README.md`, `docs/*`, `CONTRIBUTING.md`, `config/config.example.h`, `software/*`, `.github/ISSUE_TEMPLATE/bug_report.md`, `.editorconfig`, `.gitattributes`, `tests/*`, `PROJECT_MASTER.md` | Unified duplicated `Makefile` + `scripts/robot.{sh,ps1,bat}` into single root `robot.py` CLI (with interactive menu & `open` command to launch the web dashboard) + thin `robot.bat`/`robot.sh` wrappers; added Git CLI & GitHub ZIP download onboarding and project layout map to `README.md` and `docs/BUILD_GUIDE.md`; updated stale script hint strings and tooling tests | Simplify/flatten root and `scripts/` layout and make cloning/downloading ZIP and opening the web interface effortless for others | `unittest`: `32` discovered (`31 PASS`, `1 skipped` on Windows); firmware `pio run` not re-run locally (no logic changes, hint strings only) | `README.md`, `docs/BUILD_GUIDE.md`, `docs/TROUBLESHOOTING.md`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` |
+| 2026-12-19 | `README.md`, `CODE_OF_CONDUCT.md`, `docs/ROADMAP.md`, `.github/ISSUE_TEMPLATE/{feature_request.md,hardware_build.md,config.yml}`, `software/web_dashboard/index.html`, `firmware/esp32cam/include/web_dashboard.h`, `PROJECT_MASTER.md` | Added centered README hero/badges/nav bar, At a Glance verified-metrics table, Use Cases, and Community/Roadmap footer; added Contributor Covenant `CODE_OF_CONDUCT.md`, `docs/ROADMAP.md`, feature-request and hardware-build issue templates, and issue chooser `config.yml`; added SEO, Open Graph, and Twitter Card meta tags to `index.html` and regenerated `web_dashboard.h` (no `robots.txt`/`sitemap.xml`/canonical URL added because GitHub Pages is not enabled and the dashboard runs on a private LAN) | Improve GitHub/Google discoverability, visitor onboarding, and contributor readiness | `unittest`: `32` discovered (`31 PASS`, `1 skipped` on Windows); `sync_dashboard.py --check` PASS; `pio run` not installed locally (will run in GitHub Actions CI on push) | `README.md`, `docs/ROADMAP.md`, `PROJECT_MASTER.md` |
