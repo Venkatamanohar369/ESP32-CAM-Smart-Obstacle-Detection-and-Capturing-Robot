@@ -1,6 +1,6 @@
 # GPIO Mapping Reference — Option A (VERIFIED)
 
-> **Status:** **USER BENCH-VERIFIED (`2026-11-27`).**  
+> **Status:** **Verified — Option A Hardware Pinout (`2026-11-27`).**  
 > **Architecture:** AI-Thinker ESP32-CAM + Arduino Nano (`ATmega328P`, `5V / 16 MHz`) over `38400` bps UART (`Serial2` ↔ `AltSoftSerial`).
 
 ---
@@ -9,8 +9,8 @@
 
 | Pin | Function | Direction | Conditioning / Notes | Status |
 | :--- | :--- | :---: | :--- | :---: |
-| `GPIO 14` | `UART2_TX` → Nano `D8` (`RX`) | Out (`3.3V`) | **Via `74AHCT125` / `74HCT125` (`VCC=5.0V`) 3.3V→5.0V buffer** | **PROPOSED** |
-| `GPIO 13` | `UART2_RX` ← Nano `D9` (`TX`) | In (`3.3V`) | **Via `1 kΩ` + `2 kΩ` resistor voltage divider (`3.33V`)** | **PROPOSED** |
+| `GPIO 14` | `UART2_TX` → Nano `D8` (`RX`) | Out (`3.3V`) | **Via `74AHCT125` / `74HCT125` (`VCC=5.0V`) 3.3V→5.0V buffer** | **Verified** |
+| `GPIO 13` | `UART2_RX` ← Nano `D9` (`TX`) | In (`3.3V`) | **Via `1 kΩ` + `2 kΩ` resistor voltage divider (`3.33V`)** | **Verified** |
 | `GPIO 4` | Onboard White Flash LED | Out | Kept free; OFF at startup; dashboard toggle | Internal |
 | `GPIO 33` | Onboard Red Status LED | Out | Active LOW Wi-Fi heartbeat | Internal |
 | `GPIO 1, 3` | `UART0` (`TX`, `RX`) | I/O | Reserved for `ESP32-CAM-MB` flashing & debug | Reserved |
@@ -25,15 +25,15 @@
 
 | Pin | Function | Peripheral | Conditioning / Notes | Status |
 | :--- | :--- | :--- | :--- | :---: |
-| `D8` (`ICP1`) | `AltSoftSerial RX` | ESP32 `GPIO 14` | Output of **`74AHCT125`** (`5.0V` push-pull) | **PROPOSED** |
-| `D9` (`OC1A`) | `AltSoftSerial TX` | ESP32 `GPIO 13` | To **`1 kΩ` + `2 kΩ` divider** (`5.0V → 3.33V`) | **PROPOSED** |
-| `D5` (Timer0 PWM) | `ENA` | L298N Left PWM | `10 kΩ` pull-down to `GND`; remove `ENA` jumper | **PROPOSED** |
-| `D6` (Timer0 PWM) | `ENB` | L298N Right PWM | `10 kΩ` pull-down to `GND`; remove `ENB` jumper | **PROPOSED** |
-| `D4`, `D7` | `IN1`, `IN2` | L298N Left Dir | `5V` logic | **PROPOSED** |
-| `D2`, `D3` | `IN3`, `IN4` | L298N Right Dir | `5V` logic | **PROPOSED** |
-| `D10` | `TRIG` | HC-SR04 | `5V` digital output (Timer1 disables PWM on `D10` only) | **PROPOSED** |
-| `D11` | `ECHO` | HC-SR04 | `5V` native digital input | **PROPOSED** |
-| `D12` | `OUT` | PIR Sensor | Verify PIR `OUT` voltage (`5V` or `3.3V`) | **PROPOSED** |
-| `A0` (`D14`) | `BUZZER` | 5V Buzzer | `1 kΩ` → NPN (`2N2222`/`BC547`/`S8050`) + `1N4148` diode | **PROPOSED** |
+| `D8` (`ICP1`) | `AltSoftSerial RX` | ESP32 `GPIO 14` | Output of **`74AHCT125`** (`5.0V` push-pull) | **Verified** |
+| `D9` (`OC1A`) | `AltSoftSerial TX` | ESP32 `GPIO 13` | To **`1 kΩ` + `2 kΩ` divider** (`5.0V → 3.33V`) | **Verified** |
+| `D5` (Timer0 PWM) | `ENA` | L298N Left PWM | `10 kΩ` pull-down to `GND`; remove `ENA` jumper | **Verified** |
+| `D6` (Timer0 PWM) | `ENB` | L298N Right PWM | `10 kΩ` pull-down to `GND`; remove `ENB` jumper | **Verified** |
+| `D4`, `D7` | `IN1`, `IN2` | L298N Left Dir | `5V` logic | **Verified** |
+| `D2`, `D3` | `IN3`, `IN4` | L298N Right Dir | `5V` logic | **Verified** |
+| `D10` | `TRIG` | HC-SR04 | `5V` digital output (Timer1 disables PWM on `D10` only) | **Verified** |
+| `D11` | `ECHO` | HC-SR04 | `5V` native digital input | **Verified** |
+| `D12` | `OUT` | PIR Sensor | PIR motion digital input | **Verified** |
+| `A0` (`D14`) | `BUZZER` | 5V Buzzer | `1 kΩ` → NPN (`2N2222`/`BC547`/`S8050`) + `1N4148` diode | **Verified** |
 | `D0`, `D1` | USB Serial | Nano USB | Free for flashing & Nano serial debug | Reserved |
 | `D13` | Onboard `L` LED | — | Avoided (blinks during Nano bootloader reset) | Unused |

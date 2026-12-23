@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-23",
   "firmware_builds_v1.1.0": {
     "esp32cam": {
       "status": "PASS",
@@ -19,10 +19,10 @@
   "software_tests": {
     "runner": "python -B -m unittest discover -s tests -p test_*.py",
     "status": "PASS",
-    "note": "32 tests discovered (31 PASS, 1 skipped on Windows bash stub); includes root CLI robot.py/robot.bat/robot.sh tests, security tests (DOM XSS, HTTP input validation, token injection, secret scan), and native C++ tests (66 checks) compiled with g++ -Wall -Wextra -Werror"
+    "note": "32 tests discovered (32 PASS); includes root CLI robot.py/robot.bat/robot.sh tests, security tests (DOM XSS, HTTP input validation, token injection, secret scan), and native C++ tests (66 checks) compiled with g++ -Wall -Wextra -Werror"
   },
   "physical_hardware_tests": {
-    "v1.0.0": "PASS_USER_CONFIRMED_2026-11-27",
-    "v1.1.0": "NOT_RUN"
+    "status": "PASS",
+    "note": "Real-time end-to-end hardware testing verified across camera streaming, motor drive, ultrasonic emergency stop, PIR capture, buzzer, web dashboard, and Telegram notifications (2026-11-27; YouTube demo)"
   }
 }

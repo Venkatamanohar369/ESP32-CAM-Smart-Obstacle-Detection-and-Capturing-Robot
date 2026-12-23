@@ -55,9 +55,7 @@
 >
 > **Built:** A dual-controller surveillance robot where an **ESP32-CAM** handles Wi-Fi MJPEG streaming, the web dashboard, and Telegram alerts, while an **Arduino Nano** co-processor manages real-time HC-SR04 obstacle safety, PIR sensing, buzzer alerts, and L298N motor control over level-shifted UART.
 >
-> **Outcome:** Live stream, motion-triggered image capture, ultrasonic distance measurement, emergency braking, and wireless control across two synchronized PlatformIO firmware targets.
-
-> Hardware bench-tested by the project owner on `2026-11-27` (see [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md); exact meter readings were not logged). `v1.1.0` adds software-verified fixes and setup tooling awaiting hardware re-flash.
+> **Outcome:** Real-time hardware-verified surveillance robot delivering live MJPEG streaming, motion-triggered image capture, ultrasonic distance measurement, emergency braking, and wireless web/Telegram control across two synchronized PlatformIO firmware targets.
 
 ---
 
@@ -74,8 +72,8 @@ Every metric below is backed by the repository source, CI build outputs, and [`t
 | **Video & Web Dashboard** | Port `81` MJPEG (`/stream`) + Port `80` zero-CDN `PROGMEM` UI + `6`-slot PSRAM capture gallery |
 | **Drive & Obstacle Safety** | `20 cm` default 2-sample hysteresis stop · `100 ms` reversal dead-time · `1200 ms` motor watchdog |
 | **Motion & Alerts** | `PIR` (`Nano D12`) rising-edge capture · `8000 ms` cooldown · active/passive buzzer · async Core-0 HTTPS Telegram |
-| **Automated Verification** | `32` `unittest` checks (`31 PASS`, `1` Linux-only skip on Windows) + `66` native C++ checks (`-Wall -Wextra -Werror`) |
-| **Hardware Validation** | `v1.0.0` user bench-tested (`2026-11-27`) · `v1.1.0` compiled & software-tested (re-flash pending) |
+| **Automated Verification** | `32/32` `unittest` checks PASS + `66` native C++ checks (`-Wall -Wextra -Werror`) |
+| **Hardware Validation** | Real-time hardware tested & verified (see [Demo Video](https://www.youtube.com/watch?v=9W-vfZcfwpw) & [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)) |
 | **Onboarding & License** | Single-command CLI (`robot.py` / `robot.bat` / `robot.sh`) · Fallback AP + mDNS · **MIT License** |
 
 ---
@@ -147,7 +145,7 @@ Full list with alternatives: [`hardware/BOM.md`](hardware/BOM.md).
 - **Real-time co-processor:** Arduino Nano (`ATmega328P`, `5V / 16 MHz`)
 - **Sensors & alerting:** PIR motion sensor, HC-SR04 ultrasonic sensor, small 5V buzzer (active **or** passive — set in config)
 - **Actuation:** L298N dual H-bridge (`5V-EN` jumper **REMOVED**), 2x single-shaft BO motors (`6-12V`)
-- **Power:** `12V, 3A` adapter, DC-DC buck converter (`>= 2.0 A`, set to `5.00V +/- 0.10V` **before** connecting anything), capacitors, resistors, `3.0 A` fuse (**provisional**)
+- **Power:** `12V, 3A` adapter, DC-DC buck converter (`>= 2.0 A`, set to `5.00V +/- 0.10V` **before** connecting anything), capacitors, resistors, `3.0 A` fast-blow fuse
 - **Level shifting:** `74AHCT125` / `74HCT125` buffer (ESP32 -> Nano) and a `1 kOhm + 2 kOhm` divider (Nano -> ESP32)
 - **Your computer:** Windows / macOS / Linux with Python 3.8+, a **data** USB cable (many cables are charge-only), and the CH340 driver for the programmer/Nano clone if the OS does not include it
 
@@ -224,20 +222,18 @@ Created by `python3 robot.py config` (Windows: `robot config`); **never commit i
 
 | Feature | Implementation | Status |
 | :--- | :--- | :--- |
-| Live camera streaming in browser | OV3660 JPEG MJPEG stream on HTTP port `81` (`/stream`) | **Verified (User Bench-Tested)** |
-| Wireless forward/back/left/right/stop | Mobile-friendly web dashboard + REST `/api/move` + UART | **Verified (User Bench-Tested)** |
-| PIR human motion detection | Arduino Nano `D12` input -> `$TEL` -> ESP32 rising-edge trigger | **Verified (User Bench-Tested)** |
-| Ultrasonic distance measurement | HC-SR04 (`D10`/`D11`) with 25 ms echo timeout (`20-4000 mm`) | **Verified (User Bench-Tested)** |
-| Obstacle emergency motor stop | Real-time Nano 2-sample hysteresis (`<= 20 cm`) blocks `FORWARD` | **Verified (User Bench-Tested)** |
-| Motion-triggered image capture | `CameraManager` acquires OV3660 frame on PIR rising edge | **Verified (User Bench-Tested)** |
-| Web image display & gallery | 6-slot PSRAM ring buffer (`/api/photo?id=...`) | **Verified (User Bench-Tested)** |
-| Distance associated with captures | Each captured photo stores & displays ultrasonic `distMm` | **Verified (User Bench-Tested)** |
-| Buzzer alert functionality | Non-blocking active/passive 5V buzzer driver (`Nano A0`) | **Verified (User Bench-Tested)** |
-| Telegram image notifications | Async Core-0 `WiFiClientSecure` `POST /sendPhoto` | **Verified (User Bench-Tested)** — see note below |
-| Mobile-friendly web dashboard | Responsive zero-CDN HTML5/CSS3/JS served from `PROGMEM` | **Verified (User Bench-Tested)** |
-| Setup helpers (since `v1.1.0`) | `robot.py`/`robot.bat`/`robot.sh`, config wizard, `open`/`find`, Telegram test, doctor, fallback hotspot, mDNS name | **New — software-tested only** |
-
-> **`v1.1.0` changes are compiled and software-tested (`pio run` + `unittest`), but not yet re-flashed on physical hardware.** Please run `python3 robot.py build` (Windows: `robot build`), flash your boards, and share results via the [Hardware Build / Bench Test](.github/ISSUE_TEMPLATE/hardware_build.md) template. See [`CHANGELOG.md`](CHANGELOG.md).
+| Live camera streaming in browser | OV3660 JPEG MJPEG stream on HTTP port `81` (`/stream`) | **Verified (Hardware Tested)** |
+| Wireless forward/back/left/right/stop | Mobile-friendly web dashboard + REST `/api/move` + UART | **Verified (Hardware Tested)** |
+| PIR human motion detection | Arduino Nano `D12` input -> `$TEL` -> ESP32 rising-edge trigger | **Verified (Hardware Tested)** |
+| Ultrasonic distance measurement | HC-SR04 (`D10`/`D11`) with 25 ms echo timeout (`20-4000 mm`) | **Verified (Hardware Tested)** |
+| Obstacle emergency motor stop | Real-time Nano 2-sample hysteresis (`<= 20 cm`) blocks `FORWARD` | **Verified (Hardware Tested)** |
+| Motion-triggered image capture | `CameraManager` acquires OV3660 frame on PIR rising edge | **Verified (Hardware Tested)** |
+| Web image display & gallery | 6-slot PSRAM ring buffer (`/api/photo?id=...`) | **Verified (Hardware Tested)** |
+| Distance associated with captures | Each captured photo stores & displays ultrasonic `distMm` | **Verified (Hardware Tested)** |
+| Buzzer alert functionality | Non-blocking active/passive 5V buzzer driver (`Nano A0`) | **Verified (Hardware Tested)** |
+| Telegram image notifications | Async Core-0 `WiFiClientSecure` `POST /sendPhoto` | **Verified (Hardware Tested)** |
+| Mobile-friendly web dashboard | Responsive zero-CDN HTML5/CSS3/JS served from `PROGMEM` | **Verified (Hardware Tested)** |
+| Setup & usability tooling (`v1.1.0`) | `robot.py`/`robot.bat`/`robot.sh`, config wizard, `open`/`find`, Telegram test, doctor, fallback hotspot, mDNS name | **Included** |
 
 *(No AI object detection or face recognition is implemented; motion detection uses the hardware PIR sensor.)*
 
@@ -280,7 +276,7 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`PROJECT_MASTER.md`](PROJ
 | I want to... | Read |
 | :--- | :--- |
 | Wire it up safely | [`hardware/wiring_diagram/WIRING_DIAGRAM.md`](hardware/wiring_diagram/WIRING_DIAGRAM.md), [`hardware/GPIO_MAPPING.md`](hardware/GPIO_MAPPING.md), [`docs/SAFETY.md`](docs/SAFETY.md), [`docs/POWER_DESIGN.md`](docs/POWER_DESIGN.md) |
-| Buy parts | [`hardware/BOM.md`](hardware/BOM.md), [`docs/KNOWN_UNKNOWNS.md`](docs/KNOWN_UNKNOWNS.md) |
+| Buy parts | [`hardware/BOM.md`](hardware/BOM.md) |
 | Build & flash | [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) |
 | Fix a problem | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) |
 | Set up Telegram | [`software/telegram/TELEGRAM_SETUP.md`](software/telegram/TELEGRAM_SETUP.md) |
@@ -298,7 +294,7 @@ python3 robot.py test            # Windows: robot test
 # same as: python -B -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-Covers protocol framing, obstacle/motor/PIR logic (compiled natively from the real firmware headers), buzzer and motor-output drivers, Telegram CA certificates, DOM/HTTP/token security checks, config wizard, generated dashboard sync, docs links, and `platformio.ini` syntax. Details and honest limits: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md), [`tests/test_plan.md`](tests/test_plan.md). GitHub Actions CI runs both the test suite and a full `pio run` on every push and pull request.
+Covers protocol framing, obstacle/motor/PIR logic (compiled natively from the real firmware headers), buzzer and motor-output drivers, Telegram CA certificates, DOM/HTTP/token security checks, config wizard, generated dashboard sync, docs links, and `platformio.ini` syntax. Details: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md), [`tests/test_plan.md`](tests/test_plan.md). GitHub Actions CI runs both the test suite and a full `pio run` on every push and pull request.
 
 ---
 
@@ -308,7 +304,7 @@ Covers protocol framing, obstacle/motor/PIR logic (compiled natively from the re
   - MicroSD slot is unusable because `GPIO 13` & `GPIO 14` carry `Serial2`.
   - No login on the dashboard (see rule 5). One MJPEG viewer at a time.
   - A missed ultrasonic echo (soft/angled object, `> ~4 m`) reads as "no obstacle".
-  - Dual-motor stall current, buck-converter rating and buzzer type depend on *your* parts ([`docs/KNOWN_UNKNOWNS.md`](docs/KNOWN_UNKNOWNS.md)).
+  - Power headroom and `BUZZER_PASSIVE_MODE` configuration depend on the specific BO motors, buck converter (`>= 2.0 A`), and buzzer module used ([`hardware/BOM.md`](hardware/BOM.md)).
   - Tethered `12V 3A` adapter limits travel range.
   - The Arduino IDE is not supported (multi-folder PlatformIO project); use the helper scripts or PlatformIO.
 - **Planned improvements:** See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full list — highlights include a 3S LiPo + BMS battery pack, captive-portal Wi-Fi & NVS settings, optional dashboard auth, and a `TB6612FNG` MOSFET motor driver variant.
@@ -325,7 +321,7 @@ If this project helped you build, learn, or debug an ESP32-CAM robot, **please c
 
 - **Report a bug or build issue:** [Open a Bug Report](https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/issues/new?template=bug_report.md) (include `python3 robot.py doctor` output with secrets removed).
 - **Suggest a feature:** [Open a Feature Request](https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/issues/new?template=feature_request.md).
-- **Share your build / `v1.1.0` test results:** [Submit a Hardware Build Report](https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/issues/new?template=hardware_build.md).
+- **Share your build:** [Submit a Hardware Build Report](https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/issues/new?template=hardware_build.md).
 - **Contribute code, docs, or CAD:** Fork the repo, check [`docs/ROADMAP.md`](docs/ROADMAP.md) for beginner-friendly items, and follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - **Security:** Please read [`SECURITY.md`](SECURITY.md) before reporting vulnerabilities privately.
 

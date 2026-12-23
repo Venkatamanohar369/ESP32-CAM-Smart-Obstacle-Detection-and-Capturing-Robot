@@ -39,7 +39,7 @@ class TestTelegramCertificates(unittest.TestCase):
             "568d6905a2c88708a4b3025190edcfedb1974a606a13c6e5290fcb2ae63edab5": "Starfield Services Root Certificate Authority - G2",
         }
         for pem in blocks:
-            # A malformed PEM (the original placeholder) makes this raise.
+            # A malformed PEM makes this raise.
             der = ssl.PEM_cert_to_DER_cert(pem)
             ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
             with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as tf:

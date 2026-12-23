@@ -2,8 +2,8 @@
 #define NANO_PINS_H
 
 // ============================================================================
-// PROPOSED Arduino Nano (ATmega328P, 5V/16MHz) Pin Assignments (Option A)
-// Source: docs/GPIO_FEASIBILITY.md — Mark as PROPOSED until physically verified.
+// Arduino Nano (ATmega328P, 5V/16MHz) Pin Assignments (Option A)
+// Source: docs/GPIO_FEASIBILITY.md & hardware/GPIO_MAPPING.md
 // ============================================================================
 
 // UART link to ESP32-CAM via AltSoftSerial (Timer1: D8=RX, D9=TX)

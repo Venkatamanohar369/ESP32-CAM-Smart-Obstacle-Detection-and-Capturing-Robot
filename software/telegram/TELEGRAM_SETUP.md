@@ -24,8 +24,6 @@ Test from your PC before flashing: `python3 robot.py telegram-test` (sends a mes
 - Certificate validation needs the correct date, so the robot syncs time via NTP after joining Wi-Fi. The dashboard badge shows `TG: Waiting for NTP time` until it has it.
 - The dashboard badge shows the result of the last send (`Sent OK (200)`, `HTTP 401: check bot token`, `HTTP 400/403: check chat id`, ...). See [`docs/TROUBLESHOOTING.md`](../../docs/TROUBLESHOOTING.md).
 
-> **History note:** earlier versions of this repository shipped a placeholder (invalid) root certificate, so strict TLS could never succeed. v1.1.0 embeds the real roots; a test (`tests/unit/test_repo_tooling.py`) verifies they parse and match the published SHA-256 fingerprints.
-
 ## 5. Updating the Root Certificate
 If Telegram changes its certificate authority you will see `TG: TLS connect failed` while your internet works. To update:
 1. From a computer, show the chain: `openssl s_client -showcerts -servername api.telegram.org -connect api.telegram.org:443 </dev/null`

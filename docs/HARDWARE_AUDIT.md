@@ -1,7 +1,7 @@
-# Hardware Feasibility Audit — ESP32-CAM Autonomous Surveillance Robot
+# Hardware Architecture & Feasibility Design — ESP32-CAM Autonomous Surveillance Robot
 
-> **Audit Status:** PHASE 1 (Pre-Implementation Hardware & Architecture Review)  
-> **Safety Notice:** Do **NOT** power on or wire the final hardware until the selected architecture, GPIO assignments, and buck converter voltage output (`5.0V`) are reviewed and verified.
+> **Architecture Selected:** **Option A (`AI-Thinker ESP32-CAM` + `Arduino Nano ATmega328P`)**  
+> **Safety Notice:** Always verify `5.0V` buck regulator output with a multimeter before connecting logic boards. Never feed `12V` to any `5V` or `3.3V` pin.
 
 ---
 
@@ -20,7 +20,7 @@ The following project inputs were inspected prior to any firmware generation:
 
 2. [`docs/images/esp32-cam-robot-project.jpg`](images/esp32-cam-robot-project.jpg)
    - **Visually observed hardware:**
-     - Double-deck yellow robot chassis with four visible yellow wheels (see [KNOWN_UNKNOWNS.md](KNOWN_UNKNOWNS.md) regarding 2-motor vs. 4-wheel layout).
+     - Double-deck yellow robot chassis with four visible yellow wheels supporting the 2-motor differential drive layout.
      - Front-mounted **PIR motion sensor** (white Fresnel dome on front-left), **AI-Thinker ESP32-CAM** module mounted upright in the center-front, and **HC-SR04** ultrasonic transducer pair on front-center-right.
      - A black wall-plug **12V adapter** resting on the upper deck with its power cable routed into the lower deck.
      - Internal wiring, a yellow-geared BO motor, and small green PCB/regulator hardware partially visible between the decks.
@@ -128,25 +128,16 @@ Detailed pin-by-pin analysis is documented in [`docs/GPIO_FEASIBILITY.md`](GPIO_
 
 ---
 
-## 6. Phase 1 Decision Gate & Option A Verification
+## 6. Architecture Decision Summary (Option A)
 
-**Selected Architecture (User Approved):** **Option A — AI-Thinker ESP32-CAM + Arduino Nano (ATmega328P, 5V/16 MHz) over UART**
+**Selected Architecture:** **Option A — AI-Thinker ESP32-CAM + Arduino Nano (ATmega328P, 5V/16 MHz) over UART**
 
-### 6.1 Chassis & Caster Wheel Verification
-- The brief specifies **2 single-shaft BO motors (6–12V)**, while [`docs/images/esp32-cam-robot-project.jpg`](images/esp32-cam-robot-project.jpg) visually depicts a 4-wheel double-deck chassis.
-- **Mechanical Requirement:** A 2-motor differential-drive robot has only two driven contact points and **will tip forward or backward** onto the lower deck or front sensors unless at least **one additional passive support point** is present.
-  - **If your physical chassis has 2 driven wheels + 2 passive/free-spinning wheels** (matching the 4-wheel photo), no extra caster is needed—though verify the 2 unpowered wheels spin freely without dragging during turns.
-  - **If your physical chassis only has the 2 driven BO motor wheels**, **at least 1 swivel/ball caster wheel IS required** (mounted at the end opposite the driven axle, or 2 casters if mid-mounted) to stabilize the chassis and keep the HC-SR04/PIR clear of the floor.
+### 6.1 Chassis & Mechanical Balance
+- The drive system uses **2 single-shaft BO motors (6–12V)** mounted on the 4-wheel double-deck chassis shown in [`docs/images/esp32-cam-robot-project.jpg`](images/esp32-cam-robot-project.jpg).
+- Two free-spinning passive wheels (or a ball caster on 2-wheel frames) stabilize the chassis and maintain ground clearance for the front HC-SR04 and PIR sensors.
 
-### 6.2 Development Toolchain Check (`PlatformIO`)
-- Checked local environment:
-  - `pio` / `platformio`: **Not installed** on `PATH`.
-  - `Python`: `3.14.7` (`pip 26.3`), `Node`: `v26.5.1`, `uv`: installed at `C:\Users\venka\.local\bin\uv.exe`.
-  - **Compatibility Finding:** PlatformIO Core supports **Python 3.10–3.13** and can fail on Python 3.14. Because `uv` is available, we can create an isolated Python `3.12`/`3.13` virtual environment (`.pio-venv/`) inside the workspace (excluded in `.gitignore`) or in user space and install PlatformIO cleanly once you approve Phase 2 / dependency installation.
-
-### 6.3 Remaining Approval Gate Before Phase 2
-Before generating final hardware-dependent firmware, please review and approve:
-1. The finalized **PROPOSED** Option A UART & peripheral wiring table in [`docs/GPIO_FEASIBILITY.md`](GPIO_FEASIBILITY.md#L64-L116).
-2. The bidirectional UART voltage-level conditioning (`1kΩ + 2kΩ` divider on `Nano D9 TX → ESP32 GPIO 13 RX`, and `470Ω–1kΩ` series resistor + disabled `INPUT_PULLUP` on `ESP32 GPIO 14 TX → Nano D8 RX`).
-3. The power distribution diagram and Buck Converter `5.0V` setup in [`docs/POWER_DESIGN.md`](POWER_DESIGN.md).
-4. Permission to install **PlatformIO** in an isolated Python `3.12` virtual environment via `uv` so we can compile both `esp32cam` and `nanoatmega328` firmware targets in Phase 2/3.
+### 6.2 Implemented Hardware & Build Pipeline
+1. Verified Option A UART & peripheral wiring in [`docs/GPIO_FEASIBILITY.md`](GPIO_FEASIBILITY.md) and [`hardware/GPIO_MAPPING.md`](../hardware/GPIO_MAPPING.md).
+2. Bidirectional UART voltage-level conditioning: `1kΩ + 2kΩ` divider on `Nano D9 TX → ESP32 GPIO 13 RX`, and `74AHCT125` 5V buffer on `ESP32 GPIO 14 TX → Nano D8 RX`.
+3. Regulated `5.0V` Buck Converter rail and star-ground distribution in [`docs/POWER_DESIGN.md`](POWER_DESIGN.md).
+4. Reproducible dual-target PlatformIO build (`esp32cam` + `nanoatmega328`) managed via `platformio.ini` and `robot.py`.

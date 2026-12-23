@@ -1,6 +1,6 @@
 ---
 name: Hardware build / bench test report
-about: Share your build, photos, or v1.1.0 bench-test measurements
+about: Share your build, photos, or hardware test feedback
 labels: hardware
 ---
 

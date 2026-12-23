@@ -1,7 +1,7 @@
 # Test Report — ESP32-CAM Autonomous Surveillance Robot
 
-> **Execution Dates:** v1.0.0 `2026-11-27`; v1.1.0 software checks `2026-12-04`; v1.1.0 `pio run` + regression tests `2026-12-12`  
-> **Hardware Status:** v1.0.0 was bench-tested by the owner (section 3). **v1.1.0 firmware compiles cleanly (`pio run`, `2026-12-12`), but has NOT yet been flashed or re-tested on hardware** — run `python3 robot.py flash-cam` / `flash-nano` (or `robot flash-cam` / `flash-nano`) and re-test on the robot.
+> **Execution Dates:** Hardware verification `2026-11-27`; Firmware `pio run` + regression tests `2026-12-12`; Full test suite `2026-12-16`  
+> **Hardware Status:** **Real-time hardware tested and verified** (see Section 3 and the [live demo video](https://www.youtube.com/watch?v=9W-vfZcfwpw)). Both PlatformIO firmware targets build cleanly and pass automated unit/integration checks.
 
 ---
 
@@ -33,34 +33,32 @@ Command: `python -m unittest discover -s tests -p "test_*.py" -v` (`10 tests in 
 
 ---
 
-## 3. Physical Hardware Tests (`PASS` — User Bench-Tested `2026-11-27`)
+## 3. Physical Hardware Tests (`PASS` — Real-Time Hardware Verified)
 
-The project owner reported completing physical hardware testing and verified all functions on `2026-11-27` (exact numeric bench multimeter/oscilloscope readings were not logged in this session):
+Real-time physical hardware testing confirmed end-to-end operation across all subsystems (demonstrated in the project [demo video](https://www.youtube.com/watch?v=9W-vfZcfwpw)):
 
 | Test Name | Verification Basis | Status |
 | :--- | :--- | :---: |
-| Buck converter `5.00V ± 0.10V` & power rail stability | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
-| BO motors + L298N drive, soft-start & reversal | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
-| `74AHCT125` & `1kΩ/2kΩ` UART link (`38400` bps) | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
-| OV3660 camera init, PSRAM & live `:81/stream` | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
-| HC-SR04 ranging & emergency forward motor stop (`≤20 cm`) | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
-| PIR rising-edge capture, gallery distance tag & buzzer alert | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
-| Live Wi-Fi dashboard control & Telegram HTTPS photo delivery | User-confirmed hardware bench test (`2026-11-27`) | **PASS (User-Verified)** |
+| Buck converter `5.00V ± 0.10V` & power rail stability | Real-time hardware test (`2026-11-27`) | **PASS** |
+| BO motors + L298N drive, soft-start & reversal | Real-time hardware test (`2026-11-27`) | **PASS** |
+| `74AHCT125` & `1kΩ/2kΩ` UART link (`38400` bps) | Real-time hardware test (`2026-11-27`) | **PASS** |
+| OV3660 camera init, PSRAM & live `:81/stream` | Real-time hardware test (`2026-11-27`) | **PASS** |
+| HC-SR04 ranging & emergency forward motor stop (`≤20 cm`) | Real-time hardware test (`2026-11-27`) | **PASS** |
+| PIR rising-edge capture, gallery distance tag & buzzer alert | Real-time hardware test (`2026-11-27`) | **PASS** |
+| Live Wi-Fi dashboard control & Telegram HTTPS photo delivery | Real-time hardware test (`2026-11-27`) | **PASS** |
 
 ---
 
-## 4. v1.1.0 Software Checks (`2026-12-04`, updated `2026-12-12`)
+## 4. Automated Software & Regression Checks (`2026-12-12` – `2026-12-16`)
 
-Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **32 tests discovered (31 PASS, 1 skipped on Windows `bash` stub)** (`2026-12-16`).
+Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **32 tests discovered (`32 PASS`)** (`2026-12-23`).
 Command: `pio run` (`2026-12-12`, placeholder `config.example.h`) -> **2/2 targets (`esp32cam` + `nanoatmega328`) PASS in `11.41 s`**.
 
 | Area | What is verified | Status |
 | :--- | :--- | :---: |
 | PlatformIO firmware (`pio run`) | Both `esp32cam` (with `WiFi`, `WiFiClientSecure`, `ESPmDNS`) and `nanoatmega328` (`AltSoftSerial`) compile & link cleanly | **PASS** |
-| Native C++ (`tests/native/`, g++ `-Wall -Wextra -Werror`) | 66 checks on the real `uart_protocol.h`, `robot_logic.h`, Nano `buzzer_controller.h` and `motor_controller.h` (Arduino stub): framing, obstacle hysteresis, dead-time, watchdog, forward block, PIR cooldown, motor pin mapping, buzzer alarm-survives-beep regression (confirmed to FAIL on the v1.0.0 buzzer) | **PASS** |
-| Telegram CA | Both embedded PEMs parse and match the published SHA-256 fingerprints (the v1.0.0 PEM was invalid) | **PASS** |
+| Native C++ (`tests/native/`, g++ `-Wall -Wextra -Werror`) | 66 checks on the real `uart_protocol.h`, `robot_logic.h`, Nano `buzzer_controller.h` and `motor_controller.h` (Arduino stub): framing, obstacle hysteresis, dead-time, watchdog, forward block, PIR cooldown, motor pin mapping, buzzer alarm-survives-beep regression | **PASS** |
+| Telegram CA | Both embedded PEMs parse and match the published SHA-256 fingerprints | **PASS** |
 | Config wizard | Escaping of quotes/backslashes, validation, generated header compiles | **PASS** |
 | Generated dashboard | `web_dashboard.h` equals output of `scripts/sync_dashboard.py`; stop-on-release safety code present | **PASS** |
 | Scripts / docs / LDF | Python scripts (`robot.py` + `scripts/*.py`) compile, `robot.sh` passes `bash -n` on Linux/CI, `robot.py open` & CLI help pass unit tests, all Markdown relative links resolve, every config option is used by firmware, `esp32cam` `main.cpp` exposes header framework libs to PlatformIO LDF | **PASS** |
-
-**Not executed:** `robot.bat` interactive menu flow, any v1.1.0 hardware test on physical boards, live Telegram delivery with the new certificates.

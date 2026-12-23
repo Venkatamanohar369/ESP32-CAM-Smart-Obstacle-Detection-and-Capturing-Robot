@@ -9,7 +9,7 @@ This is a hobby robot with mains-powered supply, motors, and a camera. Following
 3. **Remove the L298N `5V-EN` jumper.** With 12 V supply the onboard regulator would otherwise back-feed your 5 V rail. Also remove the `ENA`/`ENB` jumpers (the Nano drives them with PWM).
 4. **USB *or* robot power, never both** to the Nano / ESP32-CAM-MB. Unplug the 5 V wire when flashing.
 5. **Common ground** between all boards, but keep the high-current motor return path separate (star ground) as described in [`POWER_DESIGN.md`](POWER_DESIGN.md).
-6. **Fuse the `12V` line** (`3 A` fast-blow is *provisional* for this design - re-check against your motors' real stall current) and use a switch you can reach quickly.
+6. **Fuse the `12V` line** (use a `3 A` fast-blow fuse matched to your motors' stall current and wire gauge) and use a switch you can reach quickly.
 7. **Level shifting is required.** ESP32 pins are 3.3 V and not 5 V tolerant. Use the `74AHCT125` and the `1k`/`2k` divider exactly as in the wiring diagram.
 8. **Lithium batteries (future upgrade):** use a 3S pack *with* a BMS, never charge unattended, never puncture, keep away from the camera board's heat.
 9. **Heat:** the ESP32-CAM, OV3660 and L298N get hot. Don't enclose them without ventilation; let them cool if the stream degrades.

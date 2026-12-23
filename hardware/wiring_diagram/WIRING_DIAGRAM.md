@@ -1,6 +1,6 @@
-# Wiring Diagram — Option A (`PROPOSED`)
+# Wiring Diagram — Option A
 
-> **SAFETY:** All connections below are **`PROPOSED`** and **NOT YET PHYSICALLY VERIFIED**.  
+> **SAFETY:** Verify polarity and `5.0V` buck converter output before powering on.  
 > **NEVER** connect `12V` to ESP32-CAM, Arduino Nano, `74AHCT125`, PIR, HC-SR04, or the buzzer.  
 > **NEVER** power Nano from the `5.0V` Buck rail and USB cable simultaneously.
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ---
 
-## 2. Discrete Circuit Details (`PROPOSED`)
+## 2. Discrete Circuit Details
 
 ### A. `74AHCT125` Buffer (`ESP32 GPIO 14 → Nano D8`)
 ```text

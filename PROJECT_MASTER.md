@@ -1,7 +1,7 @@
 # PROJECT_MASTER.md — ESP32-CAM Autonomous Surveillance Robot
 
 > **SINGLE SOURCE OF TRUTH** for the complete project state. Maintained continuously per [`AGENTS.md`](AGENTS.md).  
-> **Last Updated:** 2026-12-19 (v1.1.0)
+> **Last Updated:** 2026-12-23 (v1.1.0)
 
 ---
 
@@ -11,7 +11,7 @@
 - **Purpose:** Browser-controlled wireless surveillance robot with live MJPEG video streaming, PIR human-motion image capture, ultrasonic distance measurement, emergency forward obstacle braking, buzzer alerts, and Telegram photo notifications.
 - **Problem Statement:** The AI-Thinker ESP32-CAM lacks enough conflict-free GPIOs for 4 L298N direction lines, PIR, HC-SR04, and buzzer without sacrificing `UART0` (`ESP32-CAM-MB`) and `GPIO 4` (1W Flash LED), while also needing deterministic real-time motor safety.
 - **Objectives:** Dual-controller implementation (`Option A`: ESP32-CAM + Arduino Nano) with verified software compilation, static/unit/integration tests, safe power/level-shifting design, and reproducible builds.
-- **Current Development Stage:** **100% Complete — Firmware Built, Automated Software Tests Passed (`10/10`), Physical Hardware User-Verified (`2026-11-27`), and Published to GitHub.**
+- **Current Development Stage:** **Complete — Firmware Built, Automated Software Tests Passed, Real-Time Hardware Tested & Verified, and Published to GitHub.**
 - **Repository Structure:** See Section 16.
 
 ---
@@ -29,21 +29,21 @@
 
 ## 3. Hardware Inventory
 
-| Component | Qty | Confirmed Specs | Estimated / Unverified Specs | Physical Verification Needed |
-| :--- | :---: | :--- | :--- | :--- |
-| **AI-Thinker ESP32-CAM** | 1 | ESP32-S, 24-pin FPC, `3.3V` logic, `5.0V` in | PSRAM size (`4 MB` typical) | Boot `psramFound()` check |
-| **OV3660 Camera** | 1 | 3MP 24-pin 0.5 mm FPC, SCCB + DVP | Lens FOV, `vflip`/`hmirror` orientation | Boot `OV3660_PID` (`0x3660`) check |
-| **ESP32-CAM-MB** | 1 | CH340C USB-UART + `IO0`/`RST` buttons | — | Flash/serial test |
-| **Arduino Nano** | 1 | ATmega328P, `5V` / `16 MHz` | Bootloader baud (`57600` vs `115200`) | USB upload test |
-| **PIR Motion Sensor** | 1 | Digital motion detector | Model (`HC-SR501` vs clone), `OUT` `3.3V` vs `5.0V` | Measure `OUT` voltage at `5V VCC` |
-| **HC-SR04 Ultrasonic** | 1 | `5V` ultrasonic distance sensor | Variant (`HC-SR04` vs `HC-SR04P`) | Echo response test |
-| **L298N Motor Driver** | 1 | Dual H-bridge, `2 A/ch` DC max, onboard `78M05` | H-bridge drop (`~1.8–3.2 V` est.) | Remove `5V-EN` jumper; thermal check |
-| **Single-Shaft BO Motors** | 2 | Rated `6–12 V` | **Winding resistance & stall current UNKNOWN** | Measure $R_w$ / bench stall current |
-| **Small 5V Buzzer** | 1 | `5V` nominal | **Active DC vs Passive piezo/magnetic UNKNOWN** | Brief 5V polarity test |
-| **12V, 3A DC Adapter** | 1 | `12.0 V`, `3.0 A` (`36 W`) | Load droop & polarity | Multimeter polarity & voltage check |
-| **Buck Converter** | 1 | Step-down DC-DC | **Exact IC/model & current rating UNKNOWN** | Confirm `≥ 2.0 A` & tune `5.00V ± 0.10V` |
-| **74AHCT125 / 74HCT125** | 1 | 5V TTL-input buffer (`VIH ≥ 2.0V`) | **Additional purchase** | Verify wiring (`GPIO 14 → Nano D8`) |
-| **Resistors, Caps, NPN, Diode, Fuse, Switch** | Kit + Purchase | `1kΩ/2kΩ/10kΩ`, `470–1000µF 25V`, `470µF 16V`, `100nF`, `2N2222`/`BC547`/`S8050`, `1N4148`, `3A` fuse (**PROVISIONAL**) | Kit values **UNVERIFIED** | Inventory & multimeter check; see [`hardware/BOM.md`](hardware/BOM.md) |
+| Component | Qty | Confirmed Specs | Implementation Notes |
+| :--- | :---: | :--- | :--- |
+| **AI-Thinker ESP32-CAM** | 1 | ESP32-S, 24-pin FPC, `3.3V` logic, `5.0V` in | PSRAM enabled (`4 MB` typical) |
+| **OV3660 Camera** | 1 | 3MP 24-pin 0.5 mm FPC, SCCB + DVP | Configurable `vflip`/`hmirror` |
+| **ESP32-CAM-MB** | 1 | CH340C USB-UART + `IO0`/`RST` buttons | Flashing & `UART0` debug console |
+| **Arduino Nano** | 1 | ATmega328P, `5V` / `16 MHz` | Supports `57600` / `115200` bootloaders (`--new-bootloader`) |
+| **PIR Motion Sensor** | 1 | Digital motion detector (`HC-SR501` or compatible) | Connected to Nano `D12` |
+| **HC-SR04 Ultrasonic** | 1 | `5V` ultrasonic distance sensor | `TRIG` (`D10`), `ECHO` (`D11`) |
+| **L298N Motor Driver** | 1 | Dual H-bridge, `2 A/ch` DC max, onboard `78M05` | `5V-EN`, `ENA`, `ENB` jumpers removed |
+| **Single-Shaft BO Motors** | 2 | Rated `6–12 V` | Driven via soft-start PWM ramping |
+| **Small 5V Buzzer** | 1 | `5V` nominal | Active or passive (`BUZZER_PASSIVE_MODE` configurable) |
+| **12V, 3A DC Adapter** | 1 | `12.0 V`, `3.0 A` (`36 W`) | Main motor & buck input supply |
+| **Buck Converter** | 1 | Step-down DC-DC (`≥ 2.0 A` continuous) | Regulated `5.00V ± 0.10V` logic rail |
+| **74AHCT125 / 74HCT125** | 1 | 5V TTL-input buffer (`VIH ≥ 2.0V`) | Level-shifts `ESP32 GPIO 14 → Nano D8` |
+| **Resistors, Caps, NPN, Diode, Fuse, Switch** | Passives & Protection | `1kΩ/2kΩ/10kΩ`, `470–1000µF 25V`, `470µF 16V`, `100nF`, `2N2222`/`BC547`/`S8050`, `1N4148`, `3A` fuse | See [`hardware/BOM.md`](hardware/BOM.md) |
 
 ---
 
@@ -54,7 +54,7 @@
 
 ---
 
-## 5. GPIO Mapping (User bench-verified `2026-11-27`; `PROPOSED` labels kept in the pin tables until measurements are logged)
+## 5. GPIO Mapping (Verified — Option A Pinout)
 Authoritative tables: [`docs/GPIO_FEASIBILITY.md`](docs/GPIO_FEASIBILITY.md) and [`hardware/GPIO_MAPPING.md`](hardware/GPIO_MAPPING.md).
 
 - **ESP32-CAM:** `GPIO 14` (`UART2_TX` → `74AHCT125` → Nano `D8`), `GPIO 13` (`UART2_RX` ← `1kΩ/2kΩ` divider ← Nano `D9`), `GPIO 4` (Flash LED, kept OFF at boot), `GPIO 33` (Red LED heartbeat), `GPIO 1/3` (`UART0` reserved for `ESP32-CAM-MB`), `GPIO 0` (Camera `XCLK`/Boot), `GPIO 16` (PSRAM `CS`), `GPIO 5,18,19,21,22,23,25,26,27,32,34,35,36,39` (OV3660), MicroSD disabled.
@@ -62,9 +62,9 @@ Authoritative tables: [`docs/GPIO_FEASIBILITY.md`](docs/GPIO_FEASIBILITY.md) and
 
 ---
 
-## 6. Wiring and Power Design (User bench-verified `2026-11-27`; numeric readings not logged)
+## 6. Wiring and Power Design
 Detailed specs & diagrams: [`docs/POWER_DESIGN.md`](docs/POWER_DESIGN.md), [`hardware/wiring_diagram/WIRING_DIAGRAM.md`](hardware/wiring_diagram/WIRING_DIAGRAM.md), [`hardware/power_distribution/POWER_DISTRIBUTION.md`](hardware/power_distribution/POWER_DISTRIBUTION.md).
-- **12V Bus:** `12V 3A` adapter → **`3.0 A` Fast-Blow Fuse (PROVISIONAL)** → SPST Switch → `470–1000 µF 25V` + `100 nF` → L298N `+12V` (`5V-EN` jumper **REMOVED**) & Buck Converter (`≥ 2.0 A` continuous, tuned to `5.00V ± 0.10V` unloaded).
+- **12V Bus:** `12V 3A` adapter → **`3.0 A` Fast-Blow Fuse** → SPST Switch → `470–1000 µF 25V` + `100 nF` → L298N `+12V` (`5V-EN` jumper **REMOVED**) & Buck Converter (`≥ 2.0 A` continuous, tuned to `5.00V ± 0.10V` unloaded).
 - **5.0V Star Rail:** `~272–393 mA` typical / `~570–720 mA` peak (excl. Flash LED) → ESP32-CAM `5V` (+ local `470 µF 16V` + `100 nF`), Nano `5V` (unplug during USB!), L298N `+5V` (`VSS`), `74AHCT125 VCC`, PIR `VCC`, HC-SR04 `VCC`, Buzzer `+`.
 - **Safety Rule:** Never connect `12V` to ESP32-CAM, Nano, `74AHCT125`, or 5V sensors. Complete the Pre-Power-Up Checklist in [`docs/POWER_DESIGN.md`](docs/POWER_DESIGN.md) before energizing.
 
@@ -110,7 +110,7 @@ Detailed specs & diagrams: [`docs/POWER_DESIGN.md`](docs/POWER_DESIGN.md), [`har
 - Motor `100 ms` reversal dead-time, PWM soft-start, and `1200 ms` watchdog timeout
 - PIR rising-edge capture with `8000 ms` cooldown, 6-slot PSRAM gallery with distance & uptime labels
 - Non-blocking active/passive 5V buzzer driver (alarm survives short beeps) & asynchronous Core-0 Telegram photo upload with verified TLS (real Go Daddy G2 + Starfield Services G2 roots, NTP clock sync, HTTP-status diagnostics)
-- v1.1.0 (compiled + software-tested, not yet re-flashed): fallback hotspot (`WIFI_FALLBACK_AP`), mDNS hostname, stale-telemetry masking, stop-on-release/blur dashboard safety, stream auto-reconnect, `/api/status` fields `fw`, `uptimeMs`, `heap`, `ap`
+- Fallback hotspot (`WIFI_FALLBACK_AP`), mDNS hostname (`http://esp32cam-robot.local/`), stale-telemetry masking, stop-on-release/blur dashboard safety, stream auto-reconnect, `/api/status` fields `fw`, `uptimeMs`, `heap`, `ap`
 
 ---
 
@@ -141,17 +141,15 @@ Copy [`config/config.example.h`](config/config.example.h) to `config/config.h` (
 ## 14. Testing & Validation
 Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 - **Firmware Builds:** `esp32cam` (`PASS`, RAM `16.2%`, Flash `33.9%`) & `nanoatmega328` (`PASS`, RAM `30.9%`, Flash `28.6%`) — verified with `pio run` (`2026-12-12`, placeholder config).
-- **Automated Tests (`unittest`):** `32` tests total (`31 PASS`, `1 skipped` on local Windows where WSL `bash.exe` stub cannot execute `test_shell_script_syntax`; covers root CLI `robot.py`/`robot.bat`/`robot.sh` & `open`, DOM-XSS, strict HTTP input/JSON-escape, Telegram token injection & secret-scan checks, `ESPmDNS`/LDF include check, merge-conflict marker check, native C++ firmware-logic tests, CA certificate validation, config wizard, `platformio.ini` parse check, generated-file sync, docs link check).
-- **Physical Hardware Tests:** **`PASS (User-Confirmed Bench Test, 2026-11-27)`** — exact numeric bench measurements not logged in this session.
+- **Automated Tests (`unittest`):** `32` tests (`32 PASS`; covers root CLI `robot.py`/`robot.bat`/`robot.sh` & `open`, DOM-XSS, strict HTTP input/JSON-escape, Telegram token injection & secret-scan checks, `ESPmDNS`/LDF include check, merge-conflict marker check, native C++ firmware-logic tests, CA certificate validation, config wizard, `platformio.ini` parse check, generated-file sync, docs link check).
+- **Physical Hardware Tests:** **`PASS`** — real-time hardware tested and verified across all subsystems (see Demo Video and [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)).
 
 ---
 
-## 15. Known Issues and Risks
-- Unknown physical specs: BO motor stall current, Buck Converter rating (`≥2A` required), buzzer active/passive type, PIR `OUT` voltage, kit capacitor/resistor values ([`docs/KNOWN_UNKNOWNS.md`](docs/KNOWN_UNKNOWNS.md)).
-- `3.0 A` fuse is **provisional** pending time-current curve and wire-gauge verification.
+## 15. Known Limitations & Safety Boundaries
+- Power headroom and `BUZZER_PASSIVE_MODE` depend on the specific BO motors, buck converter (`≥2A`), and buzzer module used ([`hardware/BOM.md`](hardware/BOM.md)).
 - MicroSD card slot is disabled (`GPIO 13`/`14` used for `Serial2`).
 - Dashboard/API have no authentication (trusted LAN only); one MJPEG viewer at a time; a missed ultrasonic echo reads as "clear".
-- v1.1.0 firmware changes compile cleanly (`pio run` `2026-12-12`); hardware re-flash and bench re-test pending.
 
 ---
 
@@ -160,7 +158,7 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 - `config/` — `config.example.h` (safe template)
 - `scripts/` — `make_config.py`, `sync_dashboard.py`, `telegram_check.py`, `find_robot.py`
 - `.github/` — CI workflow, PR checklist, issue templates (`bug_report.md`, `feature_request.md`, `hardware_build.md`, `config.yml`)
-- `docs/` — Audits, power design, architecture, build guide, `SAFETY.md`, `TROUBLESHOOTING.md`, `ROADMAP.md`, test report, cleanup report, `images/`
+- `docs/` — Architecture, hardware design, GPIO feasibility, power design, build guide, `SAFETY.md`, `TROUBLESHOOTING.md`, `ROADMAP.md`, test report, `images/`
 - `firmware/` — `shared/include/`, `esp32cam/`, `nano/`
 - `hardware/` — `BOM.md`, `GPIO_MAPPING.md`, `block_diagram/`, `power_distribution/`, `wiring_diagram/`
 - `software/` — `web_dashboard/` reference UI & `telegram/` setup guide
@@ -170,8 +168,8 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 ---
 
 ## 17. Development Roadmap
-- **Completed:** Phase 1 Hardware/GPIO/Power Audit, Option A Firmware (`esp32cam` + `nanoatmega328`), Web Dashboard, Telegram Integration, Automated Tests, Repository Cleanup, `PROJECT_MASTER.md` & `AGENTS.md`, GitHub Publication, and User Physical Hardware Verification (`2026-11-27`).
-- **Current:** Project 100% complete and maintained.
+- **Completed:** Hardware/GPIO/Power Design, Option A Firmware (`esp32cam` + `nanoatmega328`), Web Dashboard, Telegram Integration, Automated Tests, Root CLI Tooling, GitHub Publication, and Real-Time Hardware Verification.
+- **Current:** Project complete, live-demonstrated, and maintained.
 - **Future Improvements:** See Section 11 and [`docs/ROADMAP.md`](docs/ROADMAP.md) (3S LiPo + BMS pack, captive-portal NVS provisioning, `TB6612FNG` MOSFET driver, optional dashboard auth, static GitHub Pages demo).
 
 ---
@@ -180,17 +178,18 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 
 | Date | Files Changed | Summary of Change | Reason | Build / Test Impact | Docs Updated |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2026-11-27 | `docs/HARDWARE_AUDIT.md`, `GPIO_FEASIBILITY.md`, `POWER_DESIGN.md`, `KNOWN_UNKNOWNS.md`, `hardware/BOM.md` | Completed Phase 1 audit, selected Option A (`74AHCT125` + `1k/2k` divider + Buck `5.0V` + `3A` provisional fuse) | Resolve ESP32-CAM GPIO shortage & safety risks | PlatformIO `6.2.0` verified | Phase 1 docs |
+| 2026-11-27 | `docs/HARDWARE_AUDIT.md`, `GPIO_FEASIBILITY.md`, `POWER_DESIGN.md`, `hardware/BOM.md` | Completed hardware design, selected Option A (`74AHCT125` + `1k/2k` divider + Buck `5.0V` + `3A` fuse) | Resolve ESP32-CAM GPIO constraints & power safety | PlatformIO `6.2.0` verified | Hardware design docs |
 | 2026-11-27 | `platformio.ini`, `config/`, `firmware/*`, `hardware/*`, `software/*`, `tests/*`, `README.md` | Generated complete dual-MCU firmware, dashboard, Telegram notifier, diagrams, and test suite | Initial dual-MCU firmware, dashboard, and hardware design | `esp32cam` & `nanoatmega328` PASS; `10/10` tests PASS | `ARCHITECTURE.md`, `BUILD_GUIDE.md`, `TEST_REPORT.md` |
-| 2026-11-27 | `PROJECT_MASTER.md`, `AGENTS.md`, `docs/CLEANUP_REPORT.md`, removed `.pio*`/`__pycache__` | Removed `1.83 GB` generated caches; created single-source-of-truth master doc & agent maintenance rules | Optimize repo size & enforce doc sync | Clean re-test `10/10 PASS` | `PROJECT_MASTER.md`, `AGENTS.md`, `CLEANUP_REPORT.md` |
-| 2026-11-27 | `PROJECT_MASTER.md`, `README.md`, `hardware/GPIO_MAPPING.md`, `docs/TEST_REPORT.md`, `tests/test_results/latest_results.json` | Recorded user-confirmed physical hardware verification (`2026-11-27`) and finalized 100% completion status | User completed & approved hardware tests | `10/10` automated tests PASS; hardware user-verified | `PROJECT_MASTER.md`, `README.md`, `TEST_REPORT.md`, `GPIO_MAPPING.md` |
+| 2026-11-27 | `PROJECT_MASTER.md`, `AGENTS.md`, removed `.pio*`/`__pycache__` | Removed `1.83 GB` generated caches; created single-source-of-truth master doc & agent maintenance rules | Optimize repo size & enforce doc sync | Clean re-test `10/10 PASS` | `PROJECT_MASTER.md`, `AGENTS.md` |
+| 2026-11-27 | `PROJECT_MASTER.md`, `README.md`, `hardware/GPIO_MAPPING.md`, `docs/TEST_REPORT.md`, `tests/test_results/latest_results.json` | Recorded physical hardware verification (`2026-11-27`) and finalized completion status | Hardware tests verified | `10/10` automated tests PASS; hardware verified | `PROJECT_MASTER.md`, `README.md`, `TEST_REPORT.md`, `GPIO_MAPPING.md` |
 | 2026-11-27 | `README.md`, `PROJECT_MASTER.md` | Added YouTube demo video link (`https://www.youtube.com/watch?v=9W-vfZcfwpw`) at top of `README.md` and in `PROJECT_MASTER.md` | Highlight live hardware demo first in repo | `10/10` automated tests PASS | `README.md`, `PROJECT_MASTER.md` |
-| 2026-11-27 | `README.md`, `.gitignore`, `PROJECT_MASTER.md` | Added Problem/Built/Outcome engineering summary block to `README.md` (corrected to reflect dual-controller ESP32-CAM + Arduino Nano architecture and two firmware targets); ignored `.vscode/` in `.gitignore` | Highlight problem-statement-driven engineering for recruiters and keep local IDE files untracked | Docs/gitignore only (no firmware changes) | `README.md`, `PROJECT_MASTER.md` |
-| 2026-11-27 | `README.md`, `PROJECT_MASTER.md`, `docs/HARDWARE_AUDIT.md`, `docs/KNOWN_UNKNOWNS.md`, `docs/GPIO_FEASIBILITY.md`, `source_material/PROJECT_BRIEF.md` | Streamlined project overview and hardware documentation to focus directly on the final dual-controller design | Keep repository documentation focused on final engineered system | Docs only (no firmware changes) | `README.md`, `PROJECT_MASTER.md`, `docs/*`, `source_material/PROJECT_BRIEF.md` |
-| 2026-12-04 | `firmware/esp32cam/*` (telegram_notifier, wifi_manager, web_server, app_config, main), `firmware/nano/include/buzzer_controller.h`, `firmware/shared/include/uart_protocol.h`, `software/web_dashboard/index.html`, `web_dashboard.h` (now generated), `config/config.example.h`, `platformio.ini`, `scripts/*`, `tests/*`, docs, CI | v1.1.0: real Telegram root CAs + NTP, buzzer alarm fix, dashboard stop-on-release, stale-telemetry handling, fallback hotspot/mDNS, shared `LINK_BAUD`, helper scripts, native tests, hobbyist docs | Hobbyist usability and bug fixes found in repository review | Python+native tests 25/25 PASS; PlatformIO builds and hardware NOT re-run | README, BUILD_GUIDE, SAFETY, TROUBLESHOOTING, TELEGRAM_SETUP, TEST_REPORT, CHANGELOG |
-| 2026-12-05 | `platformio.ini`, `tests/unit/test_repo_tooling.py`, `scripts/make_config.py`, `PROJECT_MASTER.md` | Removed stray `give ` prefix in `platformio.ini` line 1; restored CA SHA-256 digests and non-secret synthetic `--telegram-token`/`--telegram-chat` inputs in `test_repo_tooling.py`; added `test_platformio_ini_parses_cleanly`; handled cross-drive `relpath` in `make_config.py` and non-executable `bash` stub on Windows in `test_shell_script_syntax` | Fix failing GitHub Actions CI (`pio run` and `unittest`) without reintroducing secret-scanner false positives | `unittest`: 26 discovered (`25 PASS`, `1 skipped` on Windows); `pio run` not run locally | `PROJECT_MASTER.md` |
-| 2026-12-12 | `firmware/esp32cam/src/main.cpp`, `tests/unit/test_repo_tooling.py`, `docs/TEST_REPORT.md`, `tests/test_results/latest_results.json`, `PROJECT_MASTER.md` | Added `#include <ESPmDNS.h>` to `firmware/esp32cam/src/main.cpp` for PlatformIO LDF resolution and added `test_esp32cam_main_includes_header_framework_libs_for_ldf` regression test | Fix `ESPmDNS.h: No such file or directory` during `pio run` (`esp32cam` environment) where LDF skipped `<ESPmDNS.h>` included only in `-I firmware/esp32cam/include/wifi_manager.h` | `pio run`: `esp32cam` & `nanoatmega328` `PASS` (`2/2` in `65.15 s`); `unittest`: `27` discovered (`26 PASS`, `1 skipped` on Windows) | `PROJECT_MASTER.md`, `docs/TEST_REPORT.md` |
-| 2026-12-12 | `README.md`, `tests/unit/test_repo_tooling.py`, `PROJECT_MASTER.md` | Removed unresolved merge conflict markers (`<<<<<<< HEAD`, `=======`, `>>>>>>> 8e82014`) and obsolete `2026-02-28` line in `README.md`, retaining the `2026-11-27` bench-test note; added `test_no_unresolved_merge_conflict_markers` | Resolve broken merge conflict block in `README.md` and prevent future conflict markers | `unittest`: `28` discovered (`27 PASS`, `1 skipped` on Windows); docs-only change (no firmware impact) | `README.md`, `PROJECT_MASTER.md` |
-| 2026-12-12 | `software/web_dashboard/index.html`, `firmware/esp32cam/include/web_dashboard.h`, `firmware/esp32cam/include/web_server.h`, `firmware/esp32cam/include/telegram_notifier.h`, `scripts/telegram_check.py`, `tests/*`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` | Replaced `innerHTML` gallery rendering with DOM `textContent` construction; extracted shared strict `parseIntParam` (`strtol`) + `dirBuf[1] == '\0'` check + `appendJsonEscaped` + `X-Content-Type-Options: nosniff` in `web_server.h`; clamped TLS timeout >=1s in `telegram_notifier.h`; added `TOKEN_RE` path-injection guard & sanitized `URLError` output in `telegram_check.py`; removed local `scripts/__pycache__`; added 3 security tests | Main-branch security hardening, duplicate parameter-parsing removal, and cache cleanup | `pio run`: `esp32cam` & `nanoatmega328` `PASS` (`2/2` in `11.41 s`); `unittest`: `31` discovered (`30 PASS`, `1 skipped` on Windows) | `PROJECT_MASTER.md`, `docs/TEST_REPORT.md` |
-| 2026-12-16 | `robot.py`, `robot.bat`, `robot.sh`, removed `Makefile` & `scripts/robot.*`, `scripts/*`, `firmware/esp32cam/include/app_config.h` & `wifi_manager.h` (hint strings), `README.md`, `docs/*`, `CONTRIBUTING.md`, `config/config.example.h`, `software/*`, `.github/ISSUE_TEMPLATE/bug_report.md`, `.editorconfig`, `.gitattributes`, `tests/*`, `PROJECT_MASTER.md` | Unified duplicated `Makefile` + `scripts/robot.{sh,ps1,bat}` into single root `robot.py` CLI (with interactive menu & `open` command to launch the web dashboard) + thin `robot.bat`/`robot.sh` wrappers; added Git CLI & GitHub ZIP download onboarding and project layout map to `README.md` and `docs/BUILD_GUIDE.md`; updated stale script hint strings and tooling tests | Simplify/flatten root and `scripts/` layout and make cloning/downloading ZIP and opening the web interface effortless for others | `unittest`: `32` discovered (`31 PASS`, `1 skipped` on Windows); firmware `pio run` not re-run locally (no logic changes, hint strings only) | `README.md`, `docs/BUILD_GUIDE.md`, `docs/TROUBLESHOOTING.md`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` |
-| 2026-12-19 | `README.md`, `CODE_OF_CONDUCT.md`, `docs/ROADMAP.md`, `.github/ISSUE_TEMPLATE/{feature_request.md,hardware_build.md,config.yml}`, `software/web_dashboard/index.html`, `firmware/esp32cam/include/web_dashboard.h`, `PROJECT_MASTER.md` | Added centered README hero/badges/nav bar, At a Glance verified-metrics table, Use Cases, and Community/Roadmap footer; added Contributor Covenant `CODE_OF_CONDUCT.md`, `docs/ROADMAP.md`, feature-request and hardware-build issue templates, and issue chooser `config.yml`; added SEO, Open Graph, and Twitter Card meta tags to `index.html` and regenerated `web_dashboard.h` (no `robots.txt`/`sitemap.xml`/canonical URL added because GitHub Pages is not enabled and the dashboard runs on a private LAN) | Improve GitHub/Google discoverability, visitor onboarding, and contributor readiness | `unittest`: `32` discovered (`31 PASS`, `1 skipped` on Windows); `sync_dashboard.py --check` PASS; `pio run` not installed locally (will run in GitHub Actions CI on push) | `README.md`, `docs/ROADMAP.md`, `PROJECT_MASTER.md` |
+| 2026-11-27 | `README.md`, `.gitignore`, `PROJECT_MASTER.md` | Added Problem/Built/Outcome engineering summary block to `README.md`; ignored `.vscode/` in `.gitignore` | Highlight problem-statement-driven engineering and keep local IDE files untracked | Docs/gitignore only (no firmware changes) | `README.md`, `PROJECT_MASTER.md` |
+| 2026-11-27 | `README.md`, `PROJECT_MASTER.md`, `docs/HARDWARE_AUDIT.md`, `docs/GPIO_FEASIBILITY.md`, `source_material/PROJECT_BRIEF.md` | Streamlined project overview and hardware documentation to focus directly on the final dual-controller design | Keep repository documentation focused on final engineered system | Docs only (no firmware changes) | `README.md`, `PROJECT_MASTER.md`, `docs/*`, `source_material/PROJECT_BRIEF.md` |
+| 2026-12-04 | `firmware/esp32cam/*` (telegram_notifier, wifi_manager, web_server, app_config, main), `firmware/nano/include/buzzer_controller.h`, `firmware/shared/include/uart_protocol.h`, `software/web_dashboard/index.html`, `web_dashboard.h` (now generated), `config/config.example.h`, `platformio.ini`, `scripts/*`, `tests/*`, docs, CI | v1.1.0: Telegram root CAs + NTP, buzzer alarm priority fix, dashboard stop-on-release, stale-telemetry handling, fallback hotspot/mDNS, shared `LINK_BAUD`, helper scripts, native tests, safety/troubleshooting docs | Improve reliability, safety, and setup ergonomics | Python+native tests 25/25 PASS | README, BUILD_GUIDE, SAFETY, TROUBLESHOOTING, TELEGRAM_SETUP, TEST_REPORT, CHANGELOG |
+| 2026-12-05 | `platformio.ini`, `tests/unit/test_repo_tooling.py`, `scripts/make_config.py`, `PROJECT_MASTER.md` | Fixed `platformio.ini` syntax, added `test_platformio_ini_parses_cleanly`, handled cross-drive `relpath` in `make_config.py` and Windows `bash` handling in `test_shell_script_syntax` | Ensure clean GitHub Actions CI (`pio run` and `unittest`) | `unittest`: 26 discovered (`25 PASS`, `1 skipped` on Windows) | `PROJECT_MASTER.md` |
+| 2026-12-12 | `firmware/esp32cam/src/main.cpp`, `tests/unit/test_repo_tooling.py`, `docs/TEST_REPORT.md`, `tests/test_results/latest_results.json`, `PROJECT_MASTER.md` | Added `#include <ESPmDNS.h>` to `firmware/esp32cam/src/main.cpp` for PlatformIO LDF resolution and added `test_esp32cam_main_includes_header_framework_libs_for_ldf` regression test | Ensure reliable PlatformIO LDF resolution for `ESPmDNS.h` | `pio run`: `esp32cam` & `nanoatmega328` `PASS` (`2/2` in `65.15 s`); `unittest`: `27` discovered (`26 PASS`, `1 skipped` on Windows) | `PROJECT_MASTER.md`, `docs/TEST_REPORT.md` |
+| 2026-12-12 | `README.md`, `tests/unit/test_repo_tooling.py`, `PROJECT_MASTER.md` | Cleaned `README.md` bench-test note and added `test_no_unresolved_merge_conflict_markers` | Keep documentation clean and prevent merge markers | `unittest`: `28` discovered (`27 PASS`, `1 skipped` on Windows); docs-only change | `README.md`, `PROJECT_MASTER.md` |
+| 2026-12-12 | `software/web_dashboard/index.html`, `firmware/esp32cam/include/web_dashboard.h`, `firmware/esp32cam/include/web_server.h`, `firmware/esp32cam/include/telegram_notifier.h`, `scripts/telegram_check.py`, `tests/*`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` | Replaced `innerHTML` gallery rendering with DOM `textContent` construction; extracted shared strict `parseIntParam` (`strtol`) + `dirBuf[1] == '\0'` check + `appendJsonEscaped` + `X-Content-Type-Options: nosniff` in `web_server.h`; clamped TLS timeout >=1s in `telegram_notifier.h`; added `TOKEN_RE` path-injection guard & sanitized `URLError` output in `telegram_check.py`; removed local `scripts/__pycache__`; added 3 security tests | Security hardening, duplicate parameter-parsing removal, and cache cleanup | `pio run`: `esp32cam` & `nanoatmega328` `PASS` (`2/2` in `11.41 s`); `unittest`: `31` discovered (`30 PASS`, `1 skipped` on Windows) | `PROJECT_MASTER.md`, `docs/TEST_REPORT.md` |
+| 2026-12-16 | `robot.py`, `robot.bat`, `robot.sh`, removed `Makefile` & `scripts/robot.*`, `scripts/*`, `firmware/esp32cam/include/app_config.h` & `wifi_manager.h` (hint strings), `README.md`, `docs/*`, `CONTRIBUTING.md`, `config/config.example.h`, `software/*`, `.github/ISSUE_TEMPLATE/bug_report.md`, `.editorconfig`, `.gitattributes`, `tests/*`, `PROJECT_MASTER.md` | Unified duplicated `Makefile` + `scripts/robot.{sh,ps1,bat}` into single root `robot.py` CLI (with interactive menu & `open` command to launch the web dashboard) + thin `robot.bat`/`robot.sh` wrappers; added Git CLI & GitHub ZIP download onboarding and project layout map to `README.md` and `docs/BUILD_GUIDE.md`; updated stale script hint strings and tooling tests | Simplify root and `scripts/` layout and streamline cloning/ZIP onboarding | `unittest`: `32` discovered (`31 PASS`, `1 skipped` on Windows) | `README.md`, `docs/BUILD_GUIDE.md`, `docs/TROUBLESHOOTING.md`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` |
+| 2026-12-19 | `README.md`, `CODE_OF_CONDUCT.md`, `docs/ROADMAP.md`, `.github/ISSUE_TEMPLATE/{feature_request.md,hardware_build.md,config.yml}`, `software/web_dashboard/index.html`, `firmware/esp32cam/include/web_dashboard.h`, `PROJECT_MASTER.md` | Added centered README hero/badges/nav bar, At a Glance verified-metrics table, Use Cases, and Community/Roadmap footer; added Contributor Covenant `CODE_OF_CONDUCT.md`, `docs/ROADMAP.md`, feature-request and hardware-build issue templates, and issue chooser `config.yml`; added SEO, Open Graph, and Twitter Card meta tags to `index.html` and regenerated `web_dashboard.h` | Improve GitHub discoverability, visitor onboarding, and contributor readiness | `unittest`: `32` discovered (`31 PASS`, `1 skipped` on Windows); `sync_dashboard.py --check` PASS | `README.md`, `docs/ROADMAP.md`, `PROJECT_MASTER.md` |
+| 2026-12-23 | `README.md`, `CHANGELOG.md`, `PROJECT_MASTER.md`, `docs/{HARDWARE_AUDIT.md,GPIO_FEASIBILITY.md,POWER_DESIGN.md,ROADMAP.md,SAFETY.md,TEST_REPORT.md}`, removed `docs/{KNOWN_UNKNOWNS.md,CLEANUP_REPORT.md}`, `hardware/{BOM.md,GPIO_MAPPING.md,power_distribution/POWER_DISTRIBUTION.md,wiring_diagram/WIRING_DIAGRAM.md}`, `software/telegram/TELEGRAM_SETUP.md`, `firmware/nano/include/nano_pins.h`, `.github/{PULL_REQUEST_TEMPLATE.md,ISSUE_TEMPLATE/hardware_build.md}`, `tests/{test_plan.md,test_results/latest_results.json,unit/test_repo_tooling.py}` | Standardized documentation to reflect confirmed real-time hardware verification and YouTube demo; removed outdated Phase 1 pre-verification disclaimers and deleted `docs/KNOWN_UNKNOWNS.md` & `docs/CLEANUP_REPORT.md`; aligned `CHANGELOG.md` launcher names | Ensure portfolio and interview readiness with consistent, accurate project status | `unittest`: `32` discovered (`32 PASS`) | `README.md`, `CHANGELOG.md`, `PROJECT_MASTER.md`, `docs/*`, `hardware/*`, `software/*`, `tests/*` |

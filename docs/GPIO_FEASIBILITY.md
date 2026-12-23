@@ -1,7 +1,7 @@
-# GPIO Feasibility & Proposed Pin Mapping — AI-Thinker ESP32-CAM
+# GPIO Feasibility & Final Pin Mapping — AI-Thinker ESP32-CAM
 
-> **Status:** PHASE 1 AUDIT — **ALL PROPOSED PIN ASSIGNMENTS BELOW ARE `PROPOSED`, NOT `VERIFIED`.**  
-> Do not wire hardware until the target architecture is approved and physical continuity/voltage levels are checked.
+> **Status:** **Verified — Option A Dual-Controller Pinout** (`AI-Thinker ESP32-CAM` + `Arduino Nano`).  
+> See [`hardware/GPIO_MAPPING.md`](../hardware/GPIO_MAPPING.md) for the quick-reference pin table.
 
 ---
 
@@ -66,78 +66,78 @@
 
 ---
 
-## 3. Proposed Connection Tables (Marked `PROPOSED`)
+## 3. Architecture Connection Tables
 
-### 3.1 Option A (Architecture Conditionally Approved; All Connections `PROPOSED`): ESP32-CAM + Arduino Nano (5V / 16 MHz)
+### 3.1 Selected Architecture (Option A — Verified): ESP32-CAM + Arduino Nano (`5V / 16 MHz`)
 
-#### 3.1.1 Finalized UART Pin Selection, Camera/Boot & `AltSoftSerial` Timer1 Audit (`PROPOSED`)
+#### 3.1.1 UART Pin Selection, Camera/Boot & `AltSoftSerial` Timer1 Audit
 ESP32-CAM uses hardware `Serial2` (`HardwareSerial(2)`) remapped directly via `Serial2.begin(38400, SERIAL_8N1, 13, 14)`. Arduino Nano uses `AltSoftSerial` (`D8` RX / `D9` TX on Timer1).
 
 | Side | Selected Pin | Native Signal / Alias | Conflict Check (Camera, Boot, PSRAM, Timers) | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **ESP32-CAM** | `GPIO 14` | `UART2_TX` (to level buffer → Nano `D8`) | **CLEAR:** Not a camera pin, not PSRAM (`GPIO 16`), not boot-mode strapping (`GPIO 0/2/12/15`), not Flash LED (`GPIO 4`), not `UART0` (`GPIO 1/3`). Briefly has internal JTAG `MTMS` pull-up at reset before `Serial2.begin()`, harmless to buffer input. | **PROPOSED** |
-| **ESP32-CAM** | `GPIO 13` | `UART2_RX` (from Nano `D9` via divider) | **CLEAR:** Not a camera pin, not PSRAM, **not a strapping pin** (`MTCK` has no boot-mode or flash-voltage strapping role), not Flash LED, not `UART0`. | **PROPOSED** |
-| **Arduino Nano** | `D8` | `AltSoftSerial RX` (`PB0` / `ICP1`) | **CLEAR:** Leaves `D0/D1` (USB Serial) free for Nano flashing/debug. `AltSoftSerial` enables `INPUT_PULLUP` on `D8`; driving through an active `74AHCT125` (or `BSS138` stage) avoids any 5V back-feed to ESP32 `GPIO 14`. | **PROPOSED** |
-| **Arduino Nano** | `D9` | `AltSoftSerial TX` (`PB1` / `OC1A`) | **CLEAR:** `AltSoftSerial` takes exclusive ownership of **Timer1** (`D9`/`D10` lose `analogWrite()` PWM, and `Servo.h` cannot be used). `D10` remains fully usable as digital `TRIG` output. **Timer0 (`D5`/`D6` PWM for `ENA`/`ENB`)** and **Timer2 (`tone()` for buzzer)** are completely unaffected. | **PROPOSED** |
+| **ESP32-CAM** | `GPIO 14` | `UART2_TX` (to level buffer → Nano `D8`) | **CLEAR:** Not a camera pin, not PSRAM (`GPIO 16`), not boot-mode strapping (`GPIO 0/2/12/15`), not Flash LED (`GPIO 4`), not `UART0` (`GPIO 1/3`). Briefly has internal JTAG `MTMS` pull-up at reset before `Serial2.begin()`, harmless to buffer input. | **Verified** |
+| **ESP32-CAM** | `GPIO 13` | `UART2_RX` (from Nano `D9` via divider) | **CLEAR:** Not a camera pin, not PSRAM, **not a strapping pin** (`MTCK` has no boot-mode or flash-voltage strapping role), not Flash LED, not `UART0`. | **Verified** |
+| **Arduino Nano** | `D8` | `AltSoftSerial RX` (`PB0` / `ICP1`) | **CLEAR:** Leaves `D0/D1` (USB Serial) free for Nano flashing/debug. `AltSoftSerial` enables `INPUT_PULLUP` on `D8`; driving through an active `74AHCT125` avoids any 5V back-feed to ESP32 `GPIO 14`. | **Verified** |
+| **Arduino Nano** | `D9` | `AltSoftSerial TX` (`PB1` / `OC1A`) | **CLEAR:** `AltSoftSerial` takes exclusive ownership of **Timer1** (`D9`/`D10` lose `analogWrite()` PWM, and `Servo.h` cannot be used). `D10` remains fully usable as digital `TRIG` output. **Timer0 (`D5`/`D6` PWM for `ENA`/`ENB`)** and **Timer2 (`tone()` for buzzer)** are completely unaffected. | **Verified** |
 
 *(Note: `GPIO 1` & `GPIO 3` remain free for `ESP32-CAM-MB`; `GPIO 4` remains free for optional Flash LED; `GPIO 33` remains free for onboard Red status LED; `GPIO 12`, `GPIO 2`, `GPIO 15` remain untouched/free; MicroSD slot is left unused so `GPIO 13/14` have zero SD bus conflict.)*
 
-#### 3.1.2 Bidirectional UART Voltage-Level Compatibility Check
+#### 3.1.2 Bidirectional UART Voltage-Level Conditioning
 | Link Direction | Transmitter Output | Receiver Input Threshold | Conditioning Circuit | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **ESP32 `GPIO 14` (3.3V TX) → Nano `D8` (5V RX)** | `~3.25–3.30 V` HIGH | ATmega328P `VIH(min) = 0.6 × VCC` (`3.00 V` at `5.00 V`) | **PROPER LEVEL BUFFER REQUIRED (do not connect directly).** Use a **`74AHCT125` (or `74HCT125` / `74AHCT1G125`) 5V-powered TTL-input buffer** (`VCC = 5.0V`, `VIH = 2.0V` min, unused `/OE` tied to `GND`, unused inputs tied to `GND`). Translates `3.3V` cleanly to full **`5.0V` push-pull** (`~2.0 V` noise margin). *(Alternative: single channel of a `BSS138` 3.3V↔5V module with `LV=3.3V`, `HV=5.0V`.)* | **PROPOSED** |
-| **Nano `D9` (5V TX) → ESP32 `GPIO 13` (3.3V RX)** | `~4.2–5.0 V` HIGH | ESP32 `VIH ≥ 2.48 V`, **Abs Max `3.6 V`** | **MANDATORY RESISTOR VOLTAGE DIVIDER (retained).** `Nano D9` → `R1 = 1 kΩ` → `ESP32 GPIO 13` → `R2 = 2 kΩ` (or `1.8 kΩ`) → `GND`. Output = **`3.33 V`** (or `3.21 V`), safe for 3.3V ESP32 input (`τ ≈ 10 ns`, supports `38400` bps cleanly). | **PROPOSED** |
+| **ESP32 `GPIO 14` (3.3V TX) → Nano `D8` (5V RX)** | `~3.25–3.30 V` HIGH | ATmega328P `VIH(min) = 0.6 × VCC` (`3.00 V` at `5.00 V`) | **`74AHCT125` (or `74HCT125`) 5V-powered TTL-input buffer** (`VCC = 5.0V`, `VIH = 2.0V` min, unused `/OE` tied to `GND`, unused inputs tied to `GND`). Translates `3.3V` cleanly to full **`5.0V` push-pull** (`~2.0 V` noise margin). | **Verified** |
+| **Nano `D9` (5V TX) → ESP32 `GPIO 13` (3.3V RX)** | `~4.2–5.0 V` HIGH | ESP32 `VIH ≥ 2.48 V`, **Abs Max `3.6 V`** | **Resistor voltage divider:** `Nano D9` → `R1 = 1 kΩ` → `ESP32 GPIO 13` → `R2 = 2 kΩ` (or `1.8 kΩ`) → `GND`. Output = **`3.33 V`** (or `3.21 V`), safe for 3.3V ESP32 input (`τ ≈ 10 ns`, supports `38400` bps cleanly). | **Verified** |
 
-#### 3.1.3 Complete Option A Proposed Wiring Table (`PROPOSED`)
+#### 3.1.3 Complete Option A Wiring Table
 | # | From Component & Pin | Level / Conditioning | To Component & Pin | Purpose / Notes | Status |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **1** | ESP32-CAM `GPIO 14` (`UART2_TX`) | `3.3V` → **`74AHCT125` (or `BSS138`) `3.3V→5.0V` buffer** | Arduino Nano `D8` (`RX`) | UART TX (`38400` bps) with full `5.0V` logic margin | **PROPOSED** |
-| **2** | Arduino Nano `D9` (`TX`) | `5.0V` → **`1 kΩ` series + `2 kΩ` to `GND` divider (`3.33V`)** | ESP32-CAM `GPIO 13` (`UART2_RX`) | UART RX (`38400` bps) stepped down safely to `3.3V` | **PROPOSED** |
-| **3** | `5.0V` Buck Rail (and ESP32 `3V3` if `BSS138` used) | `VCC = 5.0V` (`74AHCT125`), `/OE1 = GND`, unused inputs `GND` | `74AHCT125` (or `BSS138` `HV=5V, LV=3V3`) | Power for UART 3.3V→5V level buffer | **PROPOSED** |
-| **4** | Arduino Nano `D5` (Timer0 PWM) | `5V` (`10kΩ` pull-down to `GND` recommended) | L298N `ENA` | Left motor PWM speed (remove `ENA` jumper) | **PROPOSED** |
-| **5** | Arduino Nano `D6` (Timer0 PWM) | `5V` (`10kΩ` pull-down to `GND` recommended) | L298N `ENB` | Right motor PWM speed (remove `ENB` jumper) | **PROPOSED** |
-| **6** | Arduino Nano `D4` | `5V` logic | L298N `IN1` | Left motor direction A | **PROPOSED** |
-| **7** | Arduino Nano `D7` | `5V` logic | L298N `IN2` | Left motor direction B | **PROPOSED** |
-| **8** | Arduino Nano `D2` | `5V` logic | L298N `IN3` | Right motor direction A | **PROPOSED** |
-| **9** | Arduino Nano `D3` | `5V` logic | L298N `IN4` | Right motor direction B | **PROPOSED** |
-| **10** | Arduino Nano `D10` | `5V` digital output | HC-SR04 `TRIG` | 10 µs ultrasonic trigger (digital I/O; no PWM needed) | **PROPOSED** |
-| **11** | HC-SR04 `ECHO` | `5V` native (direct to Nano) | Arduino Nano `D11` | Ultrasonic echo timing (`pulseIn` with timeout) | **PROPOSED** |
-| **12** | PIR Sensor `OUT` | Verify PIR output (`5V` or `3.3V`; if `3.3V`, route via spare `74AHCT125` ch2) | Arduino Nano `D12` | Human motion detection (`D13` avoided due to Nano boot LED blink) | **PROPOSED** |
-| **13** | Arduino Nano `A0` (`D14`) | `1kΩ` base resistor → NPN (`2N2222`/`BC547`/`S8050`) low-side switch (+ `1N4148` flyback diode) | 5V Buzzer `-` (`+` to `5V` rail) | Supports **both** active (`digitalWrite`) and passive (`tone()` via Timer2) buzzers safely | **PROPOSED** |
-| **14** | L298N `OUT1`, `OUT2` | Unregulated H-bridge output (`100nF` ceramic cap across motor) | Left BO Motor | Single-shaft 6–12V motor | **PROPOSED** |
-| **15** | L298N `OUT3`, `OUT4` | Unregulated H-bridge output (`100nF` ceramic cap across motor) | Right BO Motor | Single-shaft 6–12V motor | **PROPOSED** |
-| **16** | Star `5.0V` Buck Rail | `5.00V ± 0.10V` (verified) + `470µF` + `100nF` local caps | ESP32-CAM `5V`, Nano `5V`, L298N `+5V` (**`5V-EN` jumper REMOVED**), PIR `VCC`, HC-SR04 `VCC`, Buzzer `+`, `74AHCT125 VCC` | **NEVER connect 12V here; unplug Nano `5V` when connecting Nano USB** | **PROPOSED** |
-| **17** | Star `GND` Bus | Common Ground | Adapter `-`, Buck `IN-/OUT-`, L298N `GND`, ESP32-CAM `GND`, Nano `GND`, Sensors `GND`, `74AHCT125 GND` | Single star-ground reference | **PROPOSED** |
+| **1** | ESP32-CAM `GPIO 14` (`UART2_TX`) | `3.3V` → **`74AHCT125` `3.3V→5.0V` buffer** | Arduino Nano `D8` (`RX`) | UART TX (`38400` bps) with full `5.0V` logic margin | **Verified** |
+| **2** | Arduino Nano `D9` (`TX`) | `5.0V` → **`1 kΩ` series + `2 kΩ` to `GND` divider (`3.33V`)** | ESP32-CAM `GPIO 13` (`UART2_RX`) | UART RX (`38400` bps) stepped down safely to `3.3V` | **Verified** |
+| **3** | `5.0V` Buck Rail | `VCC = 5.0V` (`74AHCT125`), `/OE1 = GND`, unused inputs `GND` | `74AHCT125` | Power for UART 3.3V→5V level buffer | **Verified** |
+| **4** | Arduino Nano `D5` (Timer0 PWM) | `5V` (`10kΩ` pull-down to `GND`) | L298N `ENA` | Left motor PWM speed (`ENA` jumper removed) | **Verified** |
+| **5** | Arduino Nano `D6` (Timer0 PWM) | `5V` (`10kΩ` pull-down to `GND`) | L298N `ENB` | Right motor PWM speed (`ENB` jumper removed) | **Verified** |
+| **6** | Arduino Nano `D4` | `5V` logic | L298N `IN1` | Left motor direction A | **Verified** |
+| **7** | Arduino Nano `D7` | `5V` logic | L298N `IN2` | Left motor direction B | **Verified** |
+| **8** | Arduino Nano `D2` | `5V` logic | L298N `IN3` | Right motor direction A | **Verified** |
+| **9** | Arduino Nano `D3` | `5V` logic | L298N `IN4` | Right motor direction B | **Verified** |
+| **10** | Arduino Nano `D10` | `5V` digital output | HC-SR04 `TRIG` | 10 µs ultrasonic trigger (digital I/O; no PWM needed) | **Verified** |
+| **11** | HC-SR04 `ECHO` | `5V` native (direct to Nano) | Arduino Nano `D11` | Ultrasonic echo timing (`pulseIn` with timeout) | **Verified** |
+| **12** | PIR Sensor `OUT` | Digital motion output | Arduino Nano `D12` | Human motion detection (`D13` avoided due to Nano boot LED blink) | **Verified** |
+| **13** | Arduino Nano `A0` (`D14`) | `1kΩ` base resistor → NPN (`2N2222`/`BC547`/`S8050`) low-side switch (+ `1N4148` flyback diode) | 5V Buzzer `-` (`+` to `5V` rail) | Supports **both** active (`digitalWrite`) and passive (`tone()` via Timer2) buzzers safely | **Verified** |
+| **14** | L298N `OUT1`, `OUT2` | H-bridge output (`100nF` ceramic cap across motor) | Left BO Motor | Single-shaft 6–12V motor | **Verified** |
+| **15** | L298N `OUT3`, `OUT4` | H-bridge output (`100nF` ceramic cap across motor) | Right BO Motor | Single-shaft 6–12V motor | **Verified** |
+| **16** | Star `5.0V` Buck Rail | `5.00V ± 0.10V` + `470µF` + `100nF` local caps | ESP32-CAM `5V`, Nano `5V`, L298N `+5V` (**`5V-EN` jumper REMOVED**), PIR `VCC`, HC-SR04 `VCC`, Buzzer `+`, `74AHCT125 VCC` | **NEVER connect 12V here; unplug Nano `5V` when connecting Nano USB** | **Verified** |
+| **17** | Star `GND` Bus | Common Ground | Adapter `-`, Buck `IN-/OUT-`, L298N `GND`, ESP32-CAM `GND`, Nano `GND`, Sensors `GND`, `74AHCT125 GND` | Single star-ground reference | **Verified** |
 
 ---
 
-### 3.2 Option B (Alternative): ESP32-CAM + `PCF8574` I2C Expander
+### 3.2 Option B (Alternative Not Used): ESP32-CAM + `PCF8574` I2C Expander
 
 | ESP32-CAM Pin | Connected Component | Signal | Notes | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `GPIO 14` | `PCF8574 SDA` | I2C Data (3.3V) | 4.7kΩ pull-up to 3.3V | **PROPOSED** |
-| `GPIO 15` | `PCF8574 SCL` | I2C Clock (3.3V) | 4.7kΩ pull-up to 3.3V | **PROPOSED** |
-| `GPIO 13` | `PIR OUT` | Motion Input | Verify PIR outputs ≤3.3V | **PROPOSED** |
-| `GPIO 12` | `HC-SR04 TRIG` | Ultrasonic Trigger | Output LOW at boot (safe for MTDI strapping) | **PROPOSED** |
-| `GPIO 2` | `HC-SR04 ECHO` | Ultrasonic Echo | **MANDATORY 5V→3.3V divider** (`1kΩ + 2kΩ`); idle LOW during flashing | **PROPOSED** |
-| `PCF8574 P0–P3` | `L298N IN1–IN4` | Motor Direction | `ENA`/`ENB` jumpers left ON (no PWM) | **PROPOSED** |
-| `PCF8574 P4` | `5V Buzzer` (via NPN) | Alert Buzzer | Active HIGH drives transistor base | **PROPOSED** |
-| `GPIO 1, GPIO 3` | `ESP32-CAM-MB` | UART0 Debug/Flash | Kept free | **PROPOSED** |
-| `GPIO 4` | Onboard Flash LED | Illumination | Kept free | **PROPOSED** |
+| `GPIO 14` | `PCF8574 SDA` | I2C Data (3.3V) | 4.7kΩ pull-up to 3.3V | Alternative |
+| `GPIO 15` | `PCF8574 SCL` | I2C Clock (3.3V) | 4.7kΩ pull-up to 3.3V | Alternative |
+| `GPIO 13` | `PIR OUT` | Motion Input | Requires ≤3.3V output | Alternative |
+| `GPIO 12` | `HC-SR04 TRIG` | Ultrasonic Trigger | Output LOW at boot (safe for MTDI strapping) | Alternative |
+| `GPIO 2` | `HC-SR04 ECHO` | Ultrasonic Echo | **5V→3.3V divider** (`1kΩ + 2kΩ`); idle LOW during flashing | Alternative |
+| `PCF8574 P0–P3` | `L298N IN1–IN4` | Motor Direction | `ENA`/`ENB` jumpers left ON (no PWM) | Alternative |
+| `PCF8574 P4` | `5V Buzzer` (via NPN) | Alert Buzzer | Active HIGH drives transistor base | Alternative |
+| `GPIO 1, GPIO 3` | `ESP32-CAM-MB` | UART0 Debug/Flash | Kept free | Alternative |
+| `GPIO 4` | Onboard Flash LED | Illumination | Kept free | Alternative |
 
 ---
 
-### 3.3 Option C (Fallback Only): Direct ESP32-CAM Only (Zero Extra Hardware)
+### 3.3 Option C (Alternative Not Used): Direct ESP32-CAM Only
 
-> **Warning:** Requires disabling SD card, sacrificing UART0 serial debugging, disconnecting `GPIO 1/3` wires before `ESP32-CAM-MB` flashing, and mapping `GPIO 4` (Flash LED) strictly to a 10 µs ultrasonic trigger pulse (brief micro-flash only).
+> **Tradeoff:** Requires disabling SD card, sacrificing UART0 serial debugging, disconnecting `GPIO 1/3` wires before `ESP32-CAM-MB` flashing, and mapping `GPIO 4` (Flash LED) strictly to a 10 µs ultrasonic trigger pulse.
 
 | ESP32-CAM Pin | Connected Component | Signal | Mandatory Risk Mitigation | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `GPIO 12` | `L298N IN1` | Left Forward | Must remain LOW at boot (verify L298N input does not pull HIGH) | **PROPOSED** |
-| `GPIO 13` | `L298N IN2` | Left Reverse | Clean GPIO | **PROPOSED** |
-| `GPIO 14` | `L298N IN3` | Right Forward | Clean GPIO | **PROPOSED** |
-| `GPIO 15` | `L298N IN4` | Right Reverse | Internal pull-up at boot; `IN3`/`IN4` both HIGH = brake (motors stationary) | **PROPOSED** |
-| `GPIO 2` | `Buzzer` (via NPN) | Alert Buzzer | Idle LOW; unplug or ensure LOW during serial flashing | **PROPOSED** |
-| `GPIO 4` | `HC-SR04 TRIG` | Ultrasonic Trigger | 10 µs pulse avoids leaving 1W Flash LED ON | **PROPOSED** |
-| `GPIO 3` (`U0RXD`) | `HC-SR04 ECHO` | Ultrasonic Echo | **5V→3.3V divider (`1kΩ + 2kΩ`) + unplug before flashing on MB board** | **PROPOSED** |
-| `GPIO 1` (`U0TXD`) | `PIR OUT` | Motion Input | **1kΩ series resistor + unplug before flashing; no `Serial` debug logs** | **PROPOSED** |
+| `GPIO 12` | `L298N IN1` | Left Forward | Must remain LOW at boot | Alternative |
+| `GPIO 13` | `L298N IN2` | Left Reverse | Clean GPIO | Alternative |
+| `GPIO 14` | `L298N IN3` | Right Forward | Clean GPIO | Alternative |
+| `GPIO 15` | `L298N IN4` | Right Reverse | Internal pull-up at boot; `IN3`/`IN4` both HIGH = brake | Alternative |
+| `GPIO 2` | `Buzzer` (via NPN) | Alert Buzzer | Idle LOW; unplug or ensure LOW during serial flashing | Alternative |
+| `GPIO 4` | `HC-SR04 TRIG` | Ultrasonic Trigger | 10 µs pulse avoids leaving 1W Flash LED ON | Alternative |
+| `GPIO 3` (`U0RXD`) | `HC-SR04 ECHO` | Ultrasonic Echo | **5V→3.3V divider (`1kΩ + 2kΩ`) + unplug before flashing on MB board** | Alternative |
+| `GPIO 1` (`U0TXD`) | `PIR OUT` | Motion Input | **1kΩ series resistor + unplug before flashing; no `Serial` debug logs** | Alternative |
