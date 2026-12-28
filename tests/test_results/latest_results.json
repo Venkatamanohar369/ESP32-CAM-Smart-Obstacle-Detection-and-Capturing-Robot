@@ -21,12 +21,20 @@
       "ram_percent": 31.0,
       "flash_bytes": 9734,
       "flash_percent": 31.7
+    },
+    "nanoatmega328new_v2_optional": {
+      "status": "PASS",
+      "ram_bytes": 635,
+      "ram_percent": 31.0,
+      "flash_bytes": 9734,
+      "flash_percent": 31.7
     }
   },
   "software_tests": {
     "runner": "python -B -m unittest discover -s tests -p test_*.py",
     "status": "PASS",
-    "note": "34 tests discovered (34 PASS); includes V1 esp32dev + optional V2 nano pin/wiring checks, drive-watchdog isolation check, CLI launcher tests, security tests (DOM XSS, HTTP input validation, token injection, secret scan), and native C++ tests for both V1 and V2 compiled with g++ -Wall -Wextra -Werror"
+    "consecutive_runs": 3,
+    "note": "37 tests discovered (37 PASS x 3 consecutive runs); includes V1 esp32dev + optional V2 nano pin/wiring checks, drive-watchdog isolation check, CLI launcher & config wizard edge cases, security tests, and native C++ tests (128 checks each for V1 and V2 compiled with g++ -std=c++17 -Wall -Wextra -Werror -pedantic)"
   },
   "physical_hardware_tests": {
     "status": "PASS",
