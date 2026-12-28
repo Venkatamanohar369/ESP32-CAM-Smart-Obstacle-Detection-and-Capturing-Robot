@@ -142,10 +142,10 @@ Copy [`config/config.example.h`](config/config.example.h) to `config/config.h` (
 ## 14. Testing & Validation
 Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 - **Firmware Builds (`pio run`, `2026-12-28`):**
-  - `esp32cam`: `PASS` (RAM `16.2%`, `52,940 B`; Flash `34.0%`, `1,069,397 B`)
-  - `esp32dev` (V1): `PASS` (RAM `6.6%`, `21,680 B`; Flash `21.3%`, `278,541 B`)
-  - `nanoatmega328` (Optional V2): `PASS` (RAM `30.9%`, `633 B`; Flash `28.6%`, `8,772 B`)
-- **Automated Tests (`unittest`):** `33` tests (`33 PASS` in `3.879 s`, `2026-12-28`; covers V1 `esp32dev` & V2 `nano` pin/wiring checks, root CLI `robot.py`/`robot.bat`/`robot.sh` & `open`, DOM-XSS, strict HTTP input/JSON-escape, Telegram token injection & secret-scan checks, `ESPmDNS`/LDF include check, merge-conflict marker check, native C++ tests for both V1 & V2, CA certificate validation, config wizard, `platformio.ini` parse check, generated-file sync, docs link check).
+  - `esp32cam`: `PASS` (RAM `16.2%`, `52,940 B`; Flash `34.0%`, `1,070,161 B`)
+  - `esp32dev` (V1): `PASS` (RAM `6.6%`, `21,680 B`; Flash `21.3%`, `278,889 B`)
+  - `nanoatmega328` (Optional V2): `PASS` (RAM `31.0%`, `635 B`; Flash `31.7%`, `9,734 B`)
+- **Automated Tests (`unittest`):** `34` tests (`34 PASS` in `8.487 s`, `2026-12-28`; covers V1 `esp32dev` & V2 `nano` pin/wiring checks, drive-watchdog isolation check, root CLI `robot.py`/`robot.bat`/`robot.sh` & `open`, DOM-XSS, strict HTTP input/JSON-escape, Telegram token injection & secret-scan checks, `ESPmDNS`/LDF include check, merge-conflict marker check, native C++ tests for both V1 & V2 including wraparound & parser checks, CA certificate validation, config wizard, `platformio.ini` parse check, generated-file sync, docs link check).
 - **Physical Hardware Tests:** **`PASS`** — real-time hardware tested and verified across all subsystems (see Demo Video and [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)).
 
 ---
@@ -181,4 +181,5 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 
 | Date | Files Changed | Summary of Change | Reason | Build / Test Impact | Docs Updated |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-28 | `firmware/shared/include/{uart_protocol.h,robot_logic.h}`, `firmware/esp32dev/*`, `firmware/nano/*`, `firmware/esp32cam/*`, `software/web_dashboard/index.html`, `tests/*`, `docs/TEST_REPORT.md`, `README.md`, `PROJECT_MASTER.md` | Hardened firmware across V1 (`esp32dev`), optional V2 (`nano`), and `esp32cam`: fixed `CMD,PING` resetting motor watchdog (so Wi-Fi browser drops still trigger `1200 ms` stop), added strict `parseStrictInt`/`parseCommandPayload`, guarded `PirCooldown` wraparound, tracked `ledcAttached_` & zero-ms beep in `BuzzerController`, capped non-PSRAM `CaptureStore` to 2 slots, added Telegram write checks + bounded status-line read + 30 s offline drop, added mDNS in AP mode + 30 s AP STA-retry backoff, and added `nosniff` JSON helper | Eliminate subtle runtime, safety, memory, and wraparound hazards across V1, V2, and ESP32-CAM | `pio run` 3/3 (`esp32cam`, `esp32dev`, `nanoatmega328`) PASS; `unittest` 34/34 PASS | `README.md`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` |
 | 2026-12-28 | `firmware/esp32dev/*`, `firmware/esp32cam/*`, `platformio.ini`, `robot.py`, `scripts/*`, `software/web_dashboard/index.html`, `hardware/*`, `docs/*`, `tests/*`, `README.md`, `CHANGELOG.md`, `PROJECT_MASTER.md` | Established V1 (`ESP32-CAM` + `ESP32 Dev Board`) as primary architecture with direct `3.3V` UART and minimal safety hardware (`1k/2k` ECHO divider, buck `5V`, caps, `3A` fuse); moved `Arduino Nano` (`74AHCT125` + UART divider) to optional V2 (`docs/V2_ARDUINO_NANO.md`); updated dashboard, CLI (`flash-dev`), CI, and native/Python tests | Align repository, setup, and images with V1 (`ESP32-CAM` + `ESP32 Dev Board`) and keep V2 (`Arduino Nano`) optional | `pio run` 3/3 (`esp32cam`, `esp32dev`, `nanoatmega328`) PASS; `unittest` 33/33 PASS | `README.md`, `CHANGELOG.md`, `PROJECT_MASTER.md`, `docs/*`, `hardware/*`, `tests/*` |

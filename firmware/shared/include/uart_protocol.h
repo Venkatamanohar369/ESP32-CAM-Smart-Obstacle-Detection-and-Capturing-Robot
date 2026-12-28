@@ -11,7 +11,7 @@ namespace robot_proto {
 
 static const uint8_t MAX_FRAME_LEN = 64;
 
-// ESP32-CAM <-> Nano link speed. Both firmwares must use the same value.
+// ESP32-CAM <-> Controller link speed. Both firmwares must use the same value.
 static const uint32_t LINK_BAUD = 38400UL;
 
 enum class MotorDir : uint8_t {
@@ -42,6 +42,24 @@ inline MotorDir charToDir(char c) {
         case 'S': case 's':
         default:            return MotorDir::STOP;
     }
+}
+
+inline bool isValidDirChar(char c) {
+    return c == 'F' || c == 'f' ||
+           c == 'B' || c == 'b' ||
+           c == 'L' || c == 'l' ||
+           c == 'R' || c == 'r' ||
+           c == 'S' || c == 's';
+}
+
+inline bool parseStrictInt(const char* s, long& out) {
+    if (!s) return false;
+    if (!(s[0] == '-' || (s[0] >= '0' && s[0] <= '9'))) return false;
+    char* endPtr = nullptr;
+    long val = strtol(s, &endPtr, 10);
+    if (endPtr == s || *endPtr != '\0') return false;
+    out = val;
+    return true;
 }
 
 inline uint8_t computeXorChecksum(const char* payload, size_t len) {
@@ -117,15 +135,112 @@ inline bool parseTelemetryPayload(const char* payload, TelemetryPacket& out) {
     char* p4 = strchr(p3, ','); if (!p4) return false; *p4++ = '\0';
     char* p5 = strchr(p4, ','); if (!p5) return false; *p5++ = '\0';
 
-    out.distanceMm = atol(p1);
-    out.pirTriggered = (atoi(p2) != 0);
-    out.obstacleActive = (atoi(p3) != 0);
-    out.motorDir = charToDir(p4[0]);
-    int pwmVal = atoi(p5);
+    long distVal = 0;
+    long pirVal = 0;
+    long obsVal = 0;
+    long pwmVal = 0;
+    if (!parseStrictInt(p1, distVal) ||
+        !parseStrictInt(p2, pirVal) ||
+        !parseStrictInt(p3, obsVal) ||
+        !parseStrictInt(p5, pwmVal)) {
+        return false;
+    }
+    if (p4[0] == '\0' || p4[1] != '\0' || !isValidDirChar(p4[0])) {
+        return false;
+    }
+
     if (pwmVal < 0) pwmVal = 0;
     if (pwmVal > 255) pwmVal = 255;
+
+    out.distanceMm = static_cast<int32_t>(distVal);
+    out.pirTriggered = (pirVal != 0);
+    out.obstacleActive = (obsVal != 0);
+    out.motorDir = charToDir(p4[0]);
     out.currentPwm = static_cast<uint8_t>(pwmVal);
     return true;
+}
+
+enum class CmdType : uint8_t {
+    INVALID = 0,
+    MOVE,
+    BUZZER,
+    CONFIG,
+    PING
+};
+
+struct CommandPacket {
+    CmdType type;
+    MotorDir motorDir;
+    uint8_t speed;
+    uint8_t buzzerMode;
+    int32_t obstacleCm;
+    bool passiveBuzzer;
+};
+
+inline bool parseCommandPayload(const char* payload, CommandPacket& out) {
+    out.type = CmdType::INVALID;
+    out.motorDir = MotorDir::STOP;
+    out.speed = 0;
+    out.buzzerMode = 0;
+    out.obstacleCm = 20;
+    out.passiveBuzzer = false;
+
+    if (!payload) return false;
+    if (strcmp(payload, "CMD,PING") == 0) {
+        out.type = CmdType::PING;
+        return true;
+    }
+
+    if (strncmp(payload, "CMD,M,", 6) == 0) {
+        char buf[MAX_FRAME_LEN];
+        strncpy(buf, payload + 6, sizeof(buf) - 1);
+        buf[sizeof(buf) - 1] = '\0';
+
+        char* pDir = buf;
+        char* pSpd = strchr(pDir, ',');
+        if (!pSpd) return false;
+        *pSpd++ = '\0';
+
+        if (pDir[0] == '\0' || pDir[1] != '\0' || !isValidDirChar(pDir[0])) return false;
+        long speedVal = 0;
+        if (!parseStrictInt(pSpd, speedVal) || speedVal < 0 || speedVal > 255) return false;
+
+        out.type = CmdType::MOVE;
+        out.motorDir = charToDir(pDir[0]);
+        out.speed = static_cast<uint8_t>(speedVal);
+        return true;
+    }
+
+    if (strncmp(payload, "CMD,Z,", 6) == 0) {
+        long modeVal = 0;
+        if (!parseStrictInt(payload + 6, modeVal) || modeVal < 0 || modeVal > 2) return false;
+        out.type = CmdType::BUZZER;
+        out.buzzerMode = static_cast<uint8_t>(modeVal);
+        return true;
+    }
+
+    if (strncmp(payload, "CMD,CFG,", 8) == 0) {
+        char buf[MAX_FRAME_LEN];
+        strncpy(buf, payload + 8, sizeof(buf) - 1);
+        buf[sizeof(buf) - 1] = '\0';
+
+        char* pObs = buf;
+        char* pBuz = strchr(pObs, ',');
+        if (!pBuz) return false;
+        *pBuz++ = '\0';
+
+        long obsCm = 0;
+        long buzPassive = 0;
+        if (!parseStrictInt(pObs, obsCm) || obsCm < 5 || obsCm > 200) return false;
+        if (!parseStrictInt(pBuz, buzPassive) || (buzPassive != 0 && buzPassive != 1)) return false;
+
+        out.type = CmdType::CONFIG;
+        out.obstacleCm = static_cast<int32_t>(obsCm);
+        out.passiveBuzzer = (buzPassive != 0);
+        return true;
+    }
+
+    return false;
 }
 
 } // namespace robot_proto

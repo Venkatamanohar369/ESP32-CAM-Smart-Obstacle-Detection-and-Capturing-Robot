@@ -21,11 +21,13 @@ public:
     void setPassiveMode(bool passive) {
         if (passiveMode_ != passive) {
             silence();
+            beeping_ = false;
             passiveMode_ = passive;
         }
     }
 
     void triggerBeep(uint32_t durationMs = 200) {
+        if (durationMs == 0) return;
         beeping_ = true;
         beepEndMs_ = millis() + durationMs;
         driveOn();

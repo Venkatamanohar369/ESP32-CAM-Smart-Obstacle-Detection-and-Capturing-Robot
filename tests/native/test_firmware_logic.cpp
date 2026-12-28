@@ -45,10 +45,30 @@ static void test_protocol() {
     CHECK(t.distanceMm == -1 && t.obstacleActive && t.motorDir == MotorDir::STOP);
     CHECK(parseTelemetryPayload("TEL,100,0,0,L,999", t) && t.currentPwm == 255); // clamped
     CHECK(!parseTelemetryPayload("TEL,1,2,3", t));
+    CHECK(!parseTelemetryPayload("TEL,,0,0,S,0", t));      // empty distance must NOT become 0 mm
+    CHECK(!parseTelemetryPayload("TEL,10x,0,0,S,0", t));   // trailing garbage rejected
+    CHECK(!parseTelemetryPayload("TEL,100,0,0,FX,0", t));  // multi-char dir rejected
+    CHECK(!parseTelemetryPayload("TEL,100,0,0,?,0", t));   // invalid dir rejected
     CHECK(!parseTelemetryPayload("CMD,PING", t));
     CHECK(LINK_BAUD == 38400UL);
     CHECK(dirToChar(charToDir('f')) == 'F');
     CHECK(charToDir('?') == MotorDir::STOP);
+
+    // Command payload parser (shared by V1 esp32dev and V2 nano)
+    CommandPacket cmd{};
+    CHECK(parseCommandPayload("CMD,M,F,180", cmd) && cmd.type == CmdType::MOVE && cmd.motorDir == MotorDir::FORWARD && cmd.speed == 180);
+    CHECK(parseCommandPayload("CMD,Z,2", cmd) && cmd.type == CmdType::BUZZER && cmd.buzzerMode == 2);
+    CHECK(parseCommandPayload("CMD,CFG,25,1", cmd) && cmd.type == CmdType::CONFIG && cmd.obstacleCm == 25 && cmd.passiveBuzzer);
+    CHECK(parseCommandPayload("CMD,PING", cmd) && cmd.type == CmdType::PING);
+    CHECK(!parseCommandPayload("CMD,M,F,256", cmd));
+    CHECK(!parseCommandPayload("CMD,M,F,", cmd));
+    CHECK(!parseCommandPayload("CMD,M,?,100", cmd));
+    CHECK(!parseCommandPayload("CMD,M,FX,100", cmd));
+    CHECK(!parseCommandPayload("CMD,Z,3", cmd));
+    CHECK(!parseCommandPayload("CMD,CFG,2,0", cmd));
+    CHECK(!parseCommandPayload("CMD,CFG,20,2", cmd));
+    CHECK(!parseCommandPayload("CMD,CFG,20,abc", cmd));
+    CHECK(!parseCommandPayload(nullptr, cmd));
 }
 
 static void test_echo_conversion() {
@@ -113,6 +133,15 @@ static void test_motor_state() {
     // explicit STOP is immediate
     o.setCommand(MotorDir::STOP, 0, 5020);
     CHECK(o.activeDir() == MotorDir::STOP && o.currentPwm() == 0);
+
+    // millis() 32-bit wraparound safety
+    MotorSafetyState w(1200);
+    uint32_t wt = 0xFFFFFF00UL;
+    w.setCommand(MotorDir::FORWARD, 180, wt);
+    w.update(wt + 300U, false);         // crosses 0xFFFFFFFF -> ~0x12C
+    CHECK(w.activeDir() == MotorDir::FORWARD);
+    w.update(wt + 1200U, false);        // watchdog expires across wraparound
+    CHECK(w.activeDir() == MotorDir::STOP && w.currentPwm() == 0);
 }
 
 static void test_pir_cooldown() {
@@ -124,6 +153,15 @@ static void test_pir_cooldown() {
     CHECK(!p.update(true, 400));        // inside cooldown
     CHECK(!p.update(false, 500));
     CHECK(p.update(true, 9000));        // after cooldown
+
+    // 32-bit millis() wraparound safety
+    PirCooldown pw(8000);
+    uint32_t pt = 0xFFFFFF00UL;
+    CHECK(pw.update(true, pt));
+    CHECK(!pw.update(false, pt + 100U));
+    CHECK(!pw.update(true, pt + 500U));
+    CHECK(!pw.update(false, pt + 600U));
+    CHECK(pw.update(true, pt + 9000U)); // across wraparound after cooldown
 }
 
 static void test_buzzer() {
@@ -142,11 +180,18 @@ static void test_buzzer() {
     b.setAlarm(false);                   CHECK(digitalRead(PIN_BUZZER) == LOW);
     stub::now() = 750; b.update(750);    CHECK(digitalRead(PIN_BUZZER) == LOW);
 
-    // passive mode uses tone()
+    // zero-duration beep is a no-op
+    b.triggerBeep(0);
+    CHECK(digitalRead(PIN_BUZZER) == LOW);
+
+    // passive mode uses tone() / ledcWriteTone() and mode switching silences cleanly
     BuzzerController p; p.begin(true);
     stub::now() = 1000; p.triggerBeep(50);
     CHECK(stub::toneHz() == 2000);
     stub::now() = 1100; p.update(1100);
+    CHECK(stub::toneHz() == 0 && digitalRead(PIN_BUZZER) == LOW);
+    p.triggerBeep(200);
+    p.setPassiveMode(false);
     CHECK(stub::toneHz() == 0 && digitalRead(PIN_BUZZER) == LOW);
 }
 

@@ -5,28 +5,28 @@
       "status": "PASS",
       "ram_bytes": 52940,
       "ram_percent": 16.2,
-      "flash_bytes": 1069397,
+      "flash_bytes": 1070161,
       "flash_percent": 34.0
     },
     "esp32dev_v1": {
       "status": "PASS",
       "ram_bytes": 21680,
       "ram_percent": 6.6,
-      "flash_bytes": 278541,
+      "flash_bytes": 278889,
       "flash_percent": 21.3
     },
     "nanoatmega328_v2_optional": {
       "status": "PASS",
-      "ram_bytes": 633,
-      "ram_percent": 30.9,
-      "flash_bytes": 8772,
-      "flash_percent": 28.6
+      "ram_bytes": 635,
+      "ram_percent": 31.0,
+      "flash_bytes": 9734,
+      "flash_percent": 31.7
     }
   },
   "software_tests": {
     "runner": "python -B -m unittest discover -s tests -p test_*.py",
     "status": "PASS",
-    "note": "33 tests discovered (33 PASS); includes V1 esp32dev + optional V2 nano pin/wiring checks, CLI launcher tests, security tests (DOM XSS, HTTP input validation, token injection, secret scan), and native C++ tests for both V1 and V2 compiled with g++ -Wall -Wextra -Werror"
+    "note": "34 tests discovered (34 PASS); includes V1 esp32dev + optional V2 nano pin/wiring checks, drive-watchdog isolation check, CLI launcher tests, security tests (DOM XSS, HTTP input validation, token injection, secret scan), and native C++ tests for both V1 and V2 compiled with g++ -Wall -Wextra -Werror"
   },
   "physical_hardware_tests": {
     "status": "PASS",

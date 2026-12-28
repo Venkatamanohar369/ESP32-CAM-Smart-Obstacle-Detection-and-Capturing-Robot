@@ -42,7 +42,8 @@ public:
         }
         wasConnected_ = false;
 
-        if (nowMs - lastReconnectMs_ >= WIFI_RECONNECT_MS) {
+        const uint32_t retryInterval = apActive_ ? 30000UL : WIFI_RECONNECT_MS;
+        if (nowMs - lastReconnectMs_ >= retryInterval) {
             lastReconnectMs_ = nowMs;
             Serial.println(F("[WIFI] Reconnecting..."));
             WiFi.disconnect();
@@ -103,6 +104,10 @@ private:
         WiFi.setSleep(false);
         if (WiFi.softAP(WIFI_AP_SSID, WIFI_AP_PASSWORD)) {
             apActive_ = true;
+            if (!mdnsStarted_ && MDNS.begin(ROBOT_HOSTNAME)) {
+                MDNS.addService("http", "tcp", 80);
+                mdnsStarted_ = true;
+            }
             Serial.printf("[WIFI] Fallback hotspot '%s' started (password: %s).\n", WIFI_AP_SSID, WIFI_AP_PASSWORD);
             Serial.printf("[WIFI]  Join it, then open http://%s/\n", WiFi.softAPIP().toString().c_str());
         } else {

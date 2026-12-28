@@ -176,7 +176,9 @@ class TestConfigAndDocs(unittest.TestCase):
     def test_new_options_have_backward_compatible_defaults(self):
         app = read("firmware", "esp32cam", "include", "app_config.h")
         for n in ["ROBOT_HOSTNAME", "WIFI_FALLBACK_AP", "WIFI_AP_SSID", "WIFI_AP_PASSWORD",
-                  "UART_BAUD_RATE", "TELEGRAM_ALLOW_INSECURE_TLS", "DEFAULT_MOTOR_SPEED"]:
+                  "UART_BAUD_RATE", "TELEGRAM_ALLOW_INSECURE_TLS", "DEFAULT_MOTOR_SPEED",
+                  "OBSTACLE_STOP_CM", "PIR_CAPTURE_COOLDOWN_MS", "BUZZER_PASSIVE_MODE",
+                  "CAMERA_VFLIP", "CAMERA_HMIRROR", "TELEGRAM_COOLDOWN_MS", "TELEGRAM_TIMEOUT_MS"]:
             self.assertRegex(app, rf"#ifndef {n}\b")
 
     def test_uart_baud_matches_on_both_sides(self):

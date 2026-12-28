@@ -331,16 +331,22 @@ document.addEventListener('keyup', (e) => {
 if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)) stopHold();
 });
 async function triggerCapture() {
+try {
 await fetch('/api/capture', { method: 'POST' });
 pollStatus();
+} catch (e) {}
 }
 async function beepBuzzer() {
+try {
 await fetch('/api/buzzer?mode=1', { method: 'POST' });
+} catch (e) {}
 }
 async function toggleFlash() {
 flashOn = !flashOn;
 document.getElementById('flashBtn').textContent = `Flash: ${flashOn ? 'ON' : 'OFF'}`;
+try {
 await fetch(`/api/flash?on=${flashOn ? 1 : 0}`, { method: 'POST' });
+} catch (e) {}
 }
 function formatUptime(ms) {
 const s = Math.floor(ms / 1000);
@@ -418,6 +424,9 @@ renderGallery(st.captures);
 const bConn = document.getElementById('bConn');
 bConn.textContent = 'Disconnected';
 bConn.className = 'badge err';
+const bCtrl = document.getElementById('bCtrl');
+bCtrl.textContent = 'Controller: --';
+bCtrl.className = 'badge';
 }
 }
 setInterval(pollStatus, 800);

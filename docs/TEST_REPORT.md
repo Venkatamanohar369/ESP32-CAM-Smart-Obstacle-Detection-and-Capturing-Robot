@@ -9,15 +9,15 @@
 
 | Test Name | Expected Result | Actual Result | Status |
 | :--- | :--- | :--- | :---: |
-| **`esp32cam` Build** (`espressif32 @ 6.9.0`, `framework-arduinoespressif32 @ 3.20017.241212`, `huge_app.csv`) | Compiles & links `.pio/build/esp32cam/firmware.bin` | Compiled & linked in `10.70 s` (`2026-12-28`); RAM `16.2%` (`52,940 / 327,680 B`), Flash `34.0%` (`1,069,397 / 3,145,728 B`) | **PASS** |
-| **`esp32dev` Build (V1 Primary)** (`espressif32 @ 6.9.0`, `framework-arduinoespressif32 @ 3.20017.241212`) | Compiles & links `.pio/build/esp32dev/firmware.bin` | Compiled & linked in `3.70 s` (`2026-12-28`); RAM `6.6%` (`21,680 / 327,680 B`), Flash `21.3%` (`278,541 / 1,310,720 B`) | **PASS** |
-| **`nanoatmega328` Build (Optional V2)** (`atmelavr @ 5.1.0`, `framework-arduino-avr @ 5.2.0`, `AltSoftSerial @ 1.4.0`) | Compiles & links `.pio/build/nanoatmega328/firmware.hex` | Compiled & linked in `1.99 s` (`2026-12-28`); RAM `30.9%` (`633 / 2,048 B`), Flash `28.6%` (`8,772 / 30,720 B`) | **PASS** |
+| **`esp32cam` Build** (`espressif32 @ 6.9.0`, `framework-arduinoespressif32 @ 3.20017.241212`, `huge_app.csv`) | Compiles & links `.pio/build/esp32cam/firmware.bin` | Compiled & linked in `11.55 s` (`2026-12-28`); RAM `16.2%` (`52,940 / 327,680 B`), Flash `34.0%` (`1,070,161 / 3,145,728 B`) | **PASS** |
+| **`esp32dev` Build (V1 Primary)** (`espressif32 @ 6.9.0`, `framework-arduinoespressif32 @ 3.20017.241212`) | Compiles & links `.pio/build/esp32dev/firmware.bin` | Compiled & linked in `5.57 s` (`2026-12-28`); RAM `6.6%` (`21,680 / 327,680 B`), Flash `21.3%` (`278,889 / 1,310,720 B`) | **PASS** |
+| **`nanoatmega328` Build (Optional V2)** (`atmelavr @ 5.1.0`, `framework-arduino-avr @ 5.2.0`, `AltSoftSerial @ 1.4.0`) | Compiles & links `.pio/build/nanoatmega328/firmware.hex` | Compiled & linked in `1.88 s` (`2026-12-28`); RAM `31.0%` (`635 / 2,048 B`), Flash `31.7%` (`9,734 / 30,720 B`) | **PASS** |
 
 ---
 
 ## 2. Software, Static Analysis & Protocol Tests Executed (`unittest`)
 
-Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **33 tests discovered (`33 PASS` in `3.879 s`)** (`2026-12-28`).
+Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` -> **34 tests discovered (`34 PASS` in `8.487 s`)** (`2026-12-28`).
 
 | Area | What is verified | Status |
 | :--- | :--- | :---: |

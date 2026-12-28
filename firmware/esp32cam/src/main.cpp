@@ -70,7 +70,7 @@ void setup() {
     webServer.begin(&camera, &captureStore, &uartBridge, &telegram, performCaptureAndNotify);
 
     // Push initial safety thresholds to the motor/sensor controller (ESP32 Dev V1 or Nano V2)
-    uartBridge.sendConfig(static_cast<int>(OBSTACLE_STOP_CM), BUZZER_PASSIVE_MODE);
+    uartBridge.sendConfig(static_cast<int>(OBSTACLE_STOP_CM + 0.5f), BUZZER_PASSIVE_MODE);
 }
 
 void loop() {
@@ -91,7 +91,7 @@ void loop() {
     // Periodically sync config & keepalive ping to controller
     if (nowMs - lastConfigSyncMs >= 5000UL) {
         lastConfigSyncMs = nowMs;
-        uartBridge.sendConfig(static_cast<int>(OBSTACLE_STOP_CM), BUZZER_PASSIVE_MODE);
+        uartBridge.sendConfig(static_cast<int>(OBSTACLE_STOP_CM + 0.5f), BUZZER_PASSIVE_MODE);
     }
     if (nowMs - lastPingMs >= 500UL) {
         lastPingMs = nowMs;

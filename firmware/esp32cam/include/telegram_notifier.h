@@ -143,36 +143,53 @@ private:
 
     void workerLoop() {
         for (;;) {
-            if (hasQueued_ && WiFi.status() == WL_CONNECTED) {
-                // Strict TLS needs a valid clock. Wait (bounded by the queue being
-                // overwritten/dropped) instead of failing with a confusing TLS error.
-                if (!TELEGRAM_ALLOW_INSECURE_TLS && !clockIsSet()) {
-                    snprintf(lastStatus_, sizeof(lastStatus_), "Waiting for NTP time");
-                    vTaskDelay(pdMS_TO_TICKS(500));
+            if (hasQueued_) {
+                // Drop stale queued photos if offline/unsynced for >30 s so PSRAM and
+                // future notifications do not wedge indefinitely.
+                if (static_cast<uint32_t>(millis() - lastAttemptMs_) >= 30000UL) {
+                    if (xSemaphoreTake(mutex_, pdMS_TO_TICKS(100)) == pdTRUE) {
+                        free(pendingBuf_);
+                        pendingBuf_ = nullptr;
+                        pendingLen_ = 0;
+                        hasQueued_ = false;
+                        xSemaphoreGive(mutex_);
+                    }
+                    snprintf(lastStatus_, sizeof(lastStatus_), "Timed out offline");
+                    vTaskDelay(pdMS_TO_TICKS(150));
                     continue;
                 }
 
-                uint8_t* buf = nullptr;
-                size_t len = 0;
-                int32_t distMm = -1;
-                char reason[12] = {0};
+                if (WiFi.status() == WL_CONNECTED) {
+                    // Strict TLS needs a valid clock. Wait (bounded by the 30 s drop
+                    // timeout above) instead of failing with a confusing TLS error.
+                    if (!TELEGRAM_ALLOW_INSECURE_TLS && !clockIsSet()) {
+                        snprintf(lastStatus_, sizeof(lastStatus_), "Waiting for NTP time");
+                        vTaskDelay(pdMS_TO_TICKS(500));
+                        continue;
+                    }
 
-                if (xSemaphoreTake(mutex_, pdMS_TO_TICKS(100)) == pdTRUE) {
-                    buf = pendingBuf_;
-                    len = pendingLen_;
-                    distMm = pendingDistMm_;
-                    strncpy(reason, pendingReason_, sizeof(reason) - 1);
-                    pendingBuf_ = nullptr;
-                    pendingLen_ = 0;
-                    hasQueued_ = false;
-                    xSemaphoreGive(mutex_);
-                }
+                    uint8_t* buf = nullptr;
+                    size_t len = 0;
+                    int32_t distMm = -1;
+                    char reason[12] = {0};
 
-                if (buf && len > 0) {
-                    snprintf(lastStatus_, sizeof(lastStatus_), "Sending...");
-                    bool ok = sendPhotoHttps(buf, len, distMm, reason);
-                    lastOk_ = ok;
-                    free(buf);
+                    if (xSemaphoreTake(mutex_, pdMS_TO_TICKS(100)) == pdTRUE) {
+                        buf = pendingBuf_;
+                        len = pendingLen_;
+                        distMm = pendingDistMm_;
+                        strncpy(reason, pendingReason_, sizeof(reason) - 1);
+                        pendingBuf_ = nullptr;
+                        pendingLen_ = 0;
+                        hasQueued_ = false;
+                        xSemaphoreGive(mutex_);
+                    }
+
+                    if (buf && len > 0) {
+                        snprintf(lastStatus_, sizeof(lastStatus_), "Sending...");
+                        bool ok = sendPhotoHttps(buf, len, distMm, reason);
+                        lastOk_ = ok;
+                        free(buf);
+                    }
                 }
             }
             vTaskDelay(pdMS_TO_TICKS(150));
@@ -223,20 +240,39 @@ private:
         client.printf("Content-Type: multipart/form-data; boundary=%s\r\n", boundary);
         client.println(F("Connection: close\r\n"));
 
-        client.print(head);
+        if (client.print(head) != head.length()) {
+            client.stop();
+            snprintf(lastStatus_, sizeof(lastStatus_), "TLS write failed");
+            return false;
+        }
         const size_t CHUNK = 1024;
         for (size_t offset = 0; offset < jpgLen; offset += CHUNK) {
             size_t n = (jpgLen - offset < CHUNK) ? (jpgLen - offset) : CHUNK;
-            client.write(jpg + offset, n);
+            if (client.write(jpg + offset, n) != n) {
+                client.stop();
+                snprintf(lastStatus_, sizeof(lastStatus_), "TLS write failed");
+                return false;
+            }
         }
-        client.print(tail);
+        if (client.print(tail) != tail.length()) {
+            client.stop();
+            snprintf(lastStatus_, sizeof(lastStatus_), "TLS write failed");
+            return false;
+        }
 
         uint32_t waitStart = millis();
-        while (client.connected() && !client.available() && (millis() - waitStart) < TELEGRAM_TIMEOUT_MS) {
-            vTaskDelay(pdMS_TO_TICKS(20));
+        String statusLine = "";
+        while ((millis() - waitStart) < TELEGRAM_TIMEOUT_MS) {
+            if (client.available()) {
+                char c = static_cast<char>(client.read());
+                if (c == '\n') break;
+                if (c != '\r' && statusLine.length() < 96) statusLine += c;
+            } else if (!client.connected()) {
+                break;
+            } else {
+                vTaskDelay(pdMS_TO_TICKS(20));
+            }
         }
-
-        String statusLine = client.readStringUntil('\n');
         client.stop();
 
         // Status line looks like "HTTP/1.1 200 OK". Parse the numeric code

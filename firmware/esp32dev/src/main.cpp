@@ -29,43 +29,37 @@ const uint32_t SENSOR_INTERVAL_MS = 60;
 const uint32_t TELEMETRY_INTERVAL_MS = 100;
 
 void handleCommandPayload(const char* payload, uint32_t nowMs) {
-    if (strncmp(payload, "CMD,M,", 6) == 0) {
-        char dirChar = payload[6];
-        int speed = 0;
-        const char* comma = strchr(payload + 6, ',');
-        if (comma) {
-            speed = atoi(comma + 1);
-            if (speed < 0) speed = 0;
-            if (speed > 255) speed = 255;
-        }
-        robot_proto::MotorDir dir = robot_proto::charToDir(dirChar);
-        if (obstacleDetector.isObstacleActive() && dir == robot_proto::MotorDir::FORWARD) {
-            motors.emergencyStop();
-            buzzer.triggerBeep(150);
-        } else {
-            motors.setCommand(dir, static_cast<uint8_t>(speed), nowMs);
-        }
-    } else if (strncmp(payload, "CMD,Z,", 6) == 0) {
-        int mode = atoi(payload + 6);
-        if (mode == 0) {
-            buzzer.setAlarm(false);
-        } else if (mode == 1) {
-            buzzer.triggerBeep(200);
-        } else if (mode == 2) {
-            buzzer.setAlarm(true);
-        }
-    } else if (strncmp(payload, "CMD,CFG,", 8) == 0) {
-        // CMD,CFG,<obs_cm>,<passive_buz>
-        int obsCm = atoi(payload + 8);
-        const char* comma = strchr(payload + 8, ',');
-        if (obsCm >= 5 && obsCm <= 200) {
-            obstacleDetector.setThresholdMm(static_cast<int32_t>(obsCm) * 10);
-        }
-        if (comma) {
-            buzzer.setPassiveMode(atoi(comma + 1) != 0);
-        }
-    } else if (strcmp(payload, "CMD,PING") == 0) {
-        motors.refreshWatchdog(nowMs);
+    robot_proto::CommandPacket cmd;
+    if (!robot_proto::parseCommandPayload(payload, cmd)) return;
+
+    switch (cmd.type) {
+        case robot_proto::CmdType::MOVE:
+            if (obstacleDetector.isObstacleActive() && cmd.motorDir == robot_proto::MotorDir::FORWARD) {
+                motors.emergencyStop();
+                buzzer.triggerBeep(150);
+            } else {
+                motors.setCommand(cmd.motorDir, cmd.speed, nowMs);
+            }
+            break;
+        case robot_proto::CmdType::BUZZER:
+            if (cmd.buzzerMode == 0) {
+                buzzer.setAlarm(false);
+            } else if (cmd.buzzerMode == 1) {
+                buzzer.triggerBeep(200);
+            } else if (cmd.buzzerMode == 2) {
+                buzzer.setAlarm(true);
+            }
+            break;
+        case robot_proto::CmdType::CONFIG:
+            obstacleDetector.setThresholdMm(cmd.obstacleCm * 10);
+            buzzer.setPassiveMode(cmd.passiveBuzzer);
+            break;
+        case robot_proto::CmdType::PING:
+            // Link heartbeat only: do NOT refresh the motor drive watchdog so
+            // browser Wi-Fi drops still stop driving within 1200 ms.
+            break;
+        default:
+            break;
     }
 }
 

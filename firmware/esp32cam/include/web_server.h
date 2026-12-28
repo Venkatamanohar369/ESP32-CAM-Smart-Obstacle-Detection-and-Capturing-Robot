@@ -101,6 +101,13 @@ private:
         }
     }
 
+    static esp_err_t sendJsonOk(httpd_req_t* req, const char* body) {
+        httpd_resp_set_type(req, "application/json");
+        httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+        httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
+        return httpd_resp_sendstr(req, body);
+    }
+
     static esp_err_t handleIndex(httpd_req_t* req) {
         httpd_resp_set_type(req, "text/html");
         httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
@@ -125,6 +132,7 @@ private:
         size_t capCount = self->store_->listMetadata(meta, CaptureStore::MAX_CAPTURES);
 
         String json = "{";
+        json.reserve(768);
         json += "\"camOk\":" + String(self->cam_->isInitialized() ? "true" : "false") + ",";
         json += "\"psram\":" + String(self->cam_->hasPsram() ? "true" : "false") + ",";
         json += "\"wifiRssi\":" + String(WiFi.RSSI()) + ",";
@@ -182,16 +190,14 @@ private:
             }
         }
         instance_->uart_->sendMove(robot_proto::charToDir(d), static_cast<uint8_t>(speed));
-        httpd_resp_set_type(req, "application/json");
-        return httpd_resp_sendstr(req, "{\"ok\":true}");
+        return sendJsonOk(req, "{\"ok\":true}");
     }
 
     static esp_err_t handleCapture(httpd_req_t* req) {
         if (instance_->capCb_) {
             instance_->capCb_("MANUAL");
         }
-        httpd_resp_set_type(req, "application/json");
-        return httpd_resp_sendstr(req, "{\"ok\":true}");
+        return sendJsonOk(req, "{\"ok\":true}");
     }
 
     static esp_err_t handleBuzzer(httpd_req_t* req) {
@@ -201,8 +207,7 @@ private:
             return ESP_FAIL;
         }
         instance_->uart_->sendBuzzer(static_cast<uint8_t>(mode));
-        httpd_resp_set_type(req, "application/json");
-        return httpd_resp_sendstr(req, "{\"ok\":true}");
+        return sendJsonOk(req, "{\"ok\":true}");
     }
 
     static esp_err_t handleFlash(httpd_req_t* req) {
@@ -212,8 +217,7 @@ private:
             return ESP_FAIL;
         }
         digitalWrite(PIN_FLASH_LED, (on != 0) ? HIGH : LOW);
-        httpd_resp_set_type(req, "application/json");
-        return httpd_resp_sendstr(req, "{\"ok\":true}");
+        return sendJsonOk(req, "{\"ok\":true}");
     }
 
     static esp_err_t handlePhoto(httpd_req_t* req) {

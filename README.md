@@ -66,9 +66,9 @@ Every metric below is backed by the repository source, PlatformIO build outputs,
 | :--- | :--- |
 | **V1 Primary Architecture** | `AI-Thinker ESP32-CAM` (`OV3660` + PSRAM) + **`ESP32 Dev Board`** (`esp32dev`, `3.3V` direct UART2) |
 | **Optional V2 Architecture** | `AI-Thinker ESP32-CAM` + `Arduino Nano` (`ATmega328P`, `5V / 16 MHz`, `74AHCT125` + divider) |
-| **ESP32-CAM Footprint** | RAM: `16.2%` (`52,940 B`) · Flash: `34.0%` (`1,069,397 B`) — `pio run` |
-| **V1 ESP32 Dev Footprint** | RAM: `6.6%` (`21,680 B`) · Flash: `21.3%` (`278,541 B`) — `pio run` |
-| **V2 Nano Footprint (Optional)** | RAM: `30.9%` (`633 B`) · Flash: `28.6%` (`8,772 B`) — `pio run -e nanoatmega328` |
+| **ESP32-CAM Footprint** | RAM: `16.2%` (`52,940 B`) · Flash: `34.0%` (`1,070,161 B`) — `pio run` |
+| **V1 ESP32 Dev Footprint** | RAM: `6.6%` (`21,680 B`) · Flash: `21.3%` (`278,889 B`) — `pio run` |
+| **V2 Nano Footprint (Optional)** | RAM: `31.0%` (`635 B`) · Flash: `31.7%` (`9,734 B`) — `pio run -e nanoatmega328` |
 | **Inter-MCU UART Link** | `38400 bps`, 8-bit XOR-checksummed `$CMD` / `$TEL` (V1 direct `3.3V` `GPIO 13/14 ↔ GPIO 17/16`) |
 | **Video & Web Dashboard** | Port `81` MJPEG (`/stream`) + Port `80` zero-CDN `PROGMEM` UI + `6`-slot PSRAM capture gallery |
 | **Drive & Obstacle Safety** | `20 cm` default 2-sample hysteresis stop · `100 ms` reversal dead-time · `1200 ms` motor watchdog |

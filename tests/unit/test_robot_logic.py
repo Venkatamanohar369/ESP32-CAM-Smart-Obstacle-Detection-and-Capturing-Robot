@@ -122,6 +122,14 @@ class TestProtocolAndLogic(unittest.TestCase):
         self.assertIn("obstacleActive && (activeDir_ == MotorDir::FORWARD || targetDir_ == MotorDir::FORWARD)", src)
         self.assertIn("nowMs - lastCmdMs_ >= cmdTimeoutMs_", src)
 
+    def test_ping_does_not_refresh_motor_watchdog_in_v1_and_v2(self):
+        for target in ("esp32dev", "nano"):
+            path = os.path.join(REPO_ROOT, "firmware", target, "src", "main.cpp")
+            with open(path, "r", encoding="utf-8") as f:
+                src = f.read()
+            self.assertIn("parseCommandPayload", src, f"{target} must use shared parseCommandPayload")
+            self.assertNotIn("refreshWatchdog", src, f"{target} must not let CMD,PING reset the drive watchdog")
+
 
 if __name__ == "__main__":
     unittest.main()

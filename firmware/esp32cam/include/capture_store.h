@@ -33,7 +33,8 @@ public:
         }
         memcpy(copyBuf, jpgData, jpgLen);
 
-        size_t slot = nextSlot_;
+        size_t limit = effectiveCapLimit();
+        size_t slot = nextSlot_ % limit;
         if (slots_[slot].data) {
             free(slots_[slot].data);
             slots_[slot].data = nullptr;
@@ -47,8 +48,8 @@ public:
         slots_[slot].data = copyBuf;
         slots_[slot].len = jpgLen;
 
-        nextSlot_ = (nextSlot_ + 1) % MAX_CAPTURES;
-        if (count_ < MAX_CAPTURES) ++count_;
+        nextSlot_ = (slot + 1) % limit;
+        if (count_ < limit) ++count_;
 
         uint32_t savedId = slots_[slot].id;
         xSemaphoreGive(mutex_);
@@ -60,9 +61,10 @@ public:
         if (!outMeta || maxOut == 0 || !mutex_) return 0;
         if (xSemaphoreTake(mutex_, pdMS_TO_TICKS(100)) != pdTRUE) return 0;
 
+        size_t limit = effectiveCapLimit();
         size_t n = 0;
         for (size_t i = 0; i < count_ && n < maxOut; ++i) {
-            size_t idx = (nextSlot_ + MAX_CAPTURES - 1 - i) % MAX_CAPTURES;
+            size_t idx = (nextSlot_ + limit - 1 - i) % limit;
             if (slots_[idx].id > 0 && slots_[idx].data) {
                 outMeta[n] = slots_[idx];
                 outMeta[n].data = nullptr; // Do not expose raw pointer outside lock
@@ -102,6 +104,10 @@ public:
     uint32_t latestId() const { return nextId_; }
 
 private:
+    static size_t effectiveCapLimit() {
+        return psramFound() ? MAX_CAPTURES : 2;
+    }
+
     SemaphoreHandle_t mutex_ = nullptr;
     CapturedImage slots_[MAX_CAPTURES];
     size_t nextSlot_ = 0;

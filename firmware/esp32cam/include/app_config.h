@@ -45,6 +45,34 @@
 #define DEFAULT_MOTOR_SPEED 180
 #endif
 
+#ifndef OBSTACLE_STOP_CM
+#define OBSTACLE_STOP_CM 20.0f
+#endif
+
+#ifndef PIR_CAPTURE_COOLDOWN_MS
+#define PIR_CAPTURE_COOLDOWN_MS 8000UL
+#endif
+
+#ifndef BUZZER_PASSIVE_MODE
+#define BUZZER_PASSIVE_MODE false
+#endif
+
+#ifndef CAMERA_VFLIP
+#define CAMERA_VFLIP 1
+#endif
+
+#ifndef CAMERA_HMIRROR
+#define CAMERA_HMIRROR 0
+#endif
+
+#ifndef TELEGRAM_COOLDOWN_MS
+#define TELEGRAM_COOLDOWN_MS 15000UL
+#endif
+
+#ifndef TELEGRAM_TIMEOUT_MS
+#define TELEGRAM_TIMEOUT_MS 10000UL
+#endif
+
 // ============================================================================
 // AI-Thinker ESP32-CAM Camera Pin Map (OV3660 / OV2640 24-pin FPC)
 // Source: AI-Thinker ESP32-CAM Schematic & Espressif esp32-camera

@@ -338,18 +338,24 @@
     });
 
     async function triggerCapture() {
-      await fetch('/api/capture', { method: 'POST' });
-      pollStatus();
+      try {
+        await fetch('/api/capture', { method: 'POST' });
+        pollStatus();
+      } catch (e) {}
     }
 
     async function beepBuzzer() {
-      await fetch('/api/buzzer?mode=1', { method: 'POST' });
+      try {
+        await fetch('/api/buzzer?mode=1', { method: 'POST' });
+      } catch (e) {}
     }
 
     async function toggleFlash() {
       flashOn = !flashOn;
       document.getElementById('flashBtn').textContent = `Flash: ${flashOn ? 'ON' : 'OFF'}`;
-      await fetch(`/api/flash?on=${flashOn ? 1 : 0}`, { method: 'POST' });
+      try {
+        await fetch(`/api/flash?on=${flashOn ? 1 : 0}`, { method: 'POST' });
+      } catch (e) {}
     }
 
     function formatUptime(ms) {
@@ -441,6 +447,9 @@
         const bConn = document.getElementById('bConn');
         bConn.textContent = 'Disconnected';
         bConn.className = 'badge err';
+        const bCtrl = document.getElementById('bCtrl');
+        bCtrl.textContent = 'Controller: --';
+        bCtrl.className = 'badge';
       }
     }
 

@@ -197,9 +197,12 @@ public:
 
     // Returns true only on a valid rising edge outside cooldown.
     bool update(bool pirHigh, uint32_t nowMs) {
+        if (hasTriggered_ && (nowMs - lastTriggerMs_ >= cooldownMs_)) {
+            hasTriggered_ = false;
+        }
         bool fire = false;
         if (pirHigh && !prevState_) {
-            if (!hasTriggered_ || (nowMs - lastTriggerMs_ >= cooldownMs_)) {
+            if (!hasTriggered_) {
                 fire = true;
                 lastTriggerMs_ = nowMs;
                 hasTriggered_ = true;
