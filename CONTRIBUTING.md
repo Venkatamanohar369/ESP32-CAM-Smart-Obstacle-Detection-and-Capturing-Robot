@@ -29,7 +29,7 @@ python3 robot.py build     # compiles both firmware targets
 
 ## Style
 
-C++ with 4-space indentation, no dynamic allocation in the Nano firmware, non-blocking loops (no long `delay()` in anything that drives motors). Markdown links must be relative and valid (a test checks them).
+C++ with 4-space indentation, no dynamic allocation in the motor/sensor controller firmware (`esp32dev` / `nano`), non-blocking loops (no long `delay()` in anything that drives motors). Markdown links must be relative and valid (a test checks them).
 
 ## Reporting bugs
 
