@@ -31,6 +31,7 @@ class TestDashboardAndHttpIntegration(unittest.TestCase):
         self.assertIn("dirBuf[1] != '\\0'", srv)
         self.assertIn("appendJsonEscaped", srv)
         self.assertIn("X-Content-Type-Options", srv)
+        self.assertIn("sendJsonOk", srv)
         self.assertIn('\\"ctrlOnline\\"', srv)
 
     def test_dashboard_has_no_dom_xss_sinks(self):
