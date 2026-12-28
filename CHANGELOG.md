@@ -10,4 +10,4 @@
 - **Tooling & tests:** Unified CLI (`robot.py`, `robot.bat`, `robot.sh`) with `flash-dev` (V1), `flash-cam`, `flash-nano` (optional V2), `open`/`find`, `config`, `doctor`, Python `unittest` suite, and native C++ host tests.
 
 ### Optional V2 Variant (`Arduino Nano`)
-- Optional `Arduino Nano` (`ATmega328P`, `5V`) co-processor target (`nanoatmega328` / `nanoatmega328new`) using the shared `38400 bps` `$CMD`/`$TEL` UART protocol (`docs/V2_ARDUINO_NANO.md`).
+- Optional `Arduino Nano` (`ATmega328P`, `5V`) co-processor target (`nanoatmega328` / `nanoatmega328new`) using the shared `38400 bps` `$CMD`/`$TEL` UART protocol ([`V2/README.md`](V2/README.md)).

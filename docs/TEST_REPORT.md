@@ -21,7 +21,7 @@ Command: `python -B -m unittest discover -s tests -p "test_*.py" -v` (executed 3
 
 | Area | What is verified | Status |
 | :--- | :--- | :---: |
-| Static / Pin / Wiring Consistency | `app_config.h`, `dev_pins.h` (V1), and `nano_pins.h` (V2) match docs; V1 `WIRING_DIAGRAM.md` uses direct 3.3V UART + `HC-SR04` `1k/2k` ECHO divider (no `74AHCT125`); optional `V2_ARDUINO_NANO.md` documents `74AHCT125` | **PASS** |
+| Static / Pin / Wiring Consistency | `app_config.h`, `dev_pins.h` (V1), and `nano_pins.h` (V2) match docs; V1 `WIRING_DIAGRAM.md` uses direct 3.3V UART + `HC-SR04` `1k/2k` ECHO divider (no `74AHCT125`); optional [`V2/README.md`](../V2/README.md) documents `74AHCT125` | **PASS** |
 | Native C++ (`tests/native/`, g++ `-Wall -Wextra -Werror -pedantic`) | Both V1 (`esp32dev` LEDC motor/buzzer drivers) and V2 (`nano` drivers) compiled and tested natively (128 checks each): framing boundary/lowercase/CRLF checks, strict `parseCommandPayload` & `parseTelemetryPayload`, `echoUsToMm` bounds, obstacle hysteresis, dead-time cancellation/reversal, `millis()` 32-bit wraparound, watchdog, forward block, PIR cooldown, motor pin mapping, buzzer alarm/zero-ms/mode-switch checks | **PASS** |
 | Security & Input Validation | DOM `textContent` (zero `innerHTML`/`eval` sinks), strict HTTP `parseIntParam`/`dirBuf` checks, JSON escaping, `X-Content-Type-Options: nosniff`, Telegram token injection guard, secret scan, clean docs check | **PASS** |
 | Telegram CA | Both embedded PEMs parse and match the published SHA-256 fingerprints | **PASS** |

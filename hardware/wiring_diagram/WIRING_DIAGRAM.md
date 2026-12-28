@@ -3,7 +3,7 @@
 > **SAFETY:** Verify polarity and `5.0V` buck converter output before powering on.  
 > **NEVER** connect `12V` to ESP32-CAM, ESP32 Dev Board, PIR, HC-SR04, or the buzzer.  
 > **NEVER** power the ESP32 Dev Board or ESP32-CAM from the `5.0V` Buck rail and USB cable simultaneously.  
-> **Optional V2 (Arduino Nano):** See [`docs/V2_ARDUINO_NANO.md`](../../docs/V2_ARDUINO_NANO.md) for the Arduino Nano level-shifted wiring.
+> **Optional V2 (Arduino Nano):** See [`V2/README.md`](../../V2/README.md) for the Arduino Nano level-shifted wiring.
 
 ---
 

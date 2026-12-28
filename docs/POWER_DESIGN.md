@@ -1,7 +1,7 @@
 # Power & Electrical Safety Design — ESP32-CAM Autonomous Surveillance Robot
 
 > **Primary Build (V1):** `12V 3A` Motor Bus + Regulated `5.0V` Buck Rail (`ESP32-CAM` + `ESP32 Dev Board`).  
-> **Optional V2:** Same `12V` and `5.0V` architecture powering an `Arduino Nano` + `74AHCT125` ([`docs/V2_ARDUINO_NANO.md`](V2_ARDUINO_NANO.md)).  
+> **Optional V2:** Same `12V` and `5.0V` architecture powering an `Arduino Nano` + `74AHCT125` ([`V2/README.md`](../V2/README.md)).  
 > **CRITICAL SAFETY WARNING:**  
 > 1. **NEVER connect the 12V adapter directly to any ESP32-CAM or ESP32 Dev Board pin (`5V`/`VIN`, `3V3`, or GPIO).**  
 > 2. **Verify Buck Converter output (`5.00V ± 0.10V`)** with a multimeter before connecting any logic boards.

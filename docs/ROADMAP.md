@@ -19,7 +19,7 @@ This roadmap tracks what is currently implemented in the **ESP32-CAM Autonomous 
 - [x] Automated Python + native C++ unit tests (`tests/native/`) and GitHub Actions CI
 
 ### V2 (Optional) — Arduino Nano Co-Processor Variant
-- [x] Optional `Arduino Nano` (`ATmega328P`, `5V`) target (`nanoatmega328` / `nanoatmega328new`) sharing the same ESP32-CAM firmware and UART protocol (`docs/V2_ARDUINO_NANO.md`)
+- [x] Optional `Arduino Nano` (`ATmega328P`, `5V`) target (`nanoatmega328` / `nanoatmega328new`) sharing the same ESP32-CAM firmware and UART protocol ([`V2/README.md`](../V2/README.md))
 
 ---
 

@@ -16,4 +16,4 @@ flowchart TB
     L298N --> M["2x BO Motors (6-12V)"]
 ```
 
-> **Optional V2 Variant:** Replaces `ESP32 Dev Board` with an `Arduino Nano (5V)` using a `74AHCT125` buffer + `1kΩ/2kΩ` UART divider — see [`docs/V2_ARDUINO_NANO.md`](../../docs/V2_ARDUINO_NANO.md).
+> **Optional V2 Variant:** Replaces `ESP32 Dev Board` with an `Arduino Nano (5V)` using a `74AHCT125` buffer + `1kΩ/2kΩ` UART divider — see [`V2/README.md`](../../V2/README.md).

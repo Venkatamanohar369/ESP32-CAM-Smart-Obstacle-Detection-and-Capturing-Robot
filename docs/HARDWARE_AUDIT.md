@@ -1,7 +1,7 @@
 # Hardware Architecture & Design — ESP32-CAM Autonomous Surveillance Robot
 
 > **Primary Build (V1):** **`AI-Thinker ESP32-CAM` + `ESP32 Dev Board`** (`3.3V` direct UART, minimal parts).  
-> **Optional Variant (V2):** `AI-Thinker ESP32-CAM` + `Arduino Nano` ([`docs/V2_ARDUINO_NANO.md`](V2_ARDUINO_NANO.md)).  
+> **Optional Variant (V2):** `AI-Thinker ESP32-CAM` + `Arduino Nano` ([`V2/README.md`](../V2/README.md)).  
 > **Safety Notice:** Always verify `5.0V` buck regulator output with a multimeter before connecting logic boards. Never feed `12V` to any `5V` or `3.3V` pin.
 
 ---
@@ -66,4 +66,4 @@
 | **UART Link** | **Direct `3.3V` wires** (`GPIO 13/14 ↔ GPIO 17/16`) | `74AHCT125` buffer + `1kΩ/2kΩ` divider (`GPIO 13/14 ↔ D9/D8`) |
 | **HC-SR04 ECHO** | `1kΩ + 2kΩ` divider (`5V → 3.33V`) to `GPIO 23` | Direct `5V` to `Nano D11` |
 | **PlatformIO Build** | `python3 robot.py build` (`esp32cam` + `esp32dev`) | `python3 robot.py build v2` (`esp32cam` + `nanoatmega328`) |
-| **Documentation** | Main README, `hardware/`, `docs/` | [`docs/V2_ARDUINO_NANO.md`](V2_ARDUINO_NANO.md) |
+| **Documentation** | Main README, `hardware/`, `docs/` | [`V2/README.md`](../V2/README.md) |

@@ -1,7 +1,7 @@
 # GPIO Feasibility & Final Pin Mapping — V1 (Primary) & V2 (Optional)
 
 > **Primary Build (V1):** `AI-Thinker ESP32-CAM` + **`ESP32 Dev Board`** (`esp32dev`).  
-> **Optional Variant (V2):** `AI-Thinker ESP32-CAM` + `Arduino Nano` ([`docs/V2_ARDUINO_NANO.md`](V2_ARDUINO_NANO.md)).  
+> **Optional Variant (V2):** `AI-Thinker ESP32-CAM` + `Arduino Nano` ([`V2/README.md`](../V2/README.md)).  
 > Quick-reference table: [`hardware/GPIO_MAPPING.md`](../hardware/GPIO_MAPPING.md).
 
 ---
@@ -54,4 +54,4 @@ All 12 pins used on the ESP32 Dev Board are available on both **30-pin** and **3
 
 ## 3. Optional V2 Pin Mapping: Arduino Nano (`ATmega328P`)
 
-See [`docs/V2_ARDUINO_NANO.md`](V2_ARDUINO_NANO.md) for the full V2 wiring table (`D8`/`D9` with `74AHCT125` + `1kΩ/2kΩ` UART divider, `D5`/`D6` PWM, `D4`/`D7`/`D2`/`D3` dir, `D10`/`D11` HC-SR04, `D12` PIR, `A0` buzzer).
+See [`V2/README.md`](../V2/README.md) for the full V2 wiring table (`D8`/`D9` with `74AHCT125` + `1kΩ/2kΩ` UART divider, `D5`/`D6` PWM, `D4`/`D7`/`D2`/`D3` dir, `D10`/`D11` HC-SR04, `D12` PIR, `A0` buzzer).

@@ -67,7 +67,7 @@ The dashboard header (`web_dashboard.h`) is generated from `software/web_dashboa
 4. Unplug USB, then reconnect the robot's `5V` rail.
 
 ### Optional V2: Arduino Nano
-If you are building the optional V2 variant instead of the ESP32 Dev Board, run `python3 robot.py flash-nano` (`--new-bootloader` if needed) — see [`docs/V2_ARDUINO_NANO.md`](V2_ARDUINO_NANO.md).
+If you are building the optional V2 variant instead of the ESP32 Dev Board, run `python3 robot.py flash-nano` (`--new-bootloader` if needed) — see [`V2/README.md`](../V2/README.md).
 
 ## 5. First power-up checklist
 

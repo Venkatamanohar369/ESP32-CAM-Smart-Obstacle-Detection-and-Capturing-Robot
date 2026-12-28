@@ -10,7 +10,7 @@ This is a hobby robot with mains-powered supply, motors, and a camera. Following
 4. **USB *or* robot power, never both** on the ESP32 Dev Board / Nano / ESP32-CAM-MB. Unplug the 5 V wire when flashing.
 5. **Common ground** between all boards, but keep the high-current motor return path separate (star ground) as described in [`POWER_DESIGN.md`](POWER_DESIGN.md).
 6. **Fuse the `12V` line** (use a `3 A` fast-blow fuse matched to your motors' stall current and wire gauge) and use a switch you can reach quickly.
-7. **Protect 3.3 V inputs from 5 V sensors.** In **V1**, `HC-SR04 ECHO` (`5V`) must go through the `1 kΩ + 2 kΩ` voltage divider (`3.33V`) into `ESP32 Dev GPIO 23` (while the `3.3V` UART between ESP32-CAM and ESP32 Dev connects directly). In **optional V2** (`Arduino Nano`), use the `74AHCT125` + `1kΩ/2kΩ` UART divider as documented in [`V2_ARDUINO_NANO.md`](V2_ARDUINO_NANO.md).
+7. **Protect 3.3 V inputs from 5 V sensors.** In **V1**, `HC-SR04 ECHO` (`5V`) must go through the `1 kΩ + 2 kΩ` voltage divider (`3.33V`) into `ESP32 Dev GPIO 23` (while the `3.3V` UART between ESP32-CAM and ESP32 Dev connects directly). In **optional V2** (`Arduino Nano`), use the `74AHCT125` + `1kΩ/2kΩ` UART divider as documented in [`V2/README.md`](../V2/README.md).
 8. **Lithium batteries (future upgrade):** use a 3S pack *with* a BMS, never charge unattended, never puncture, keep away from the camera board's heat.
 9. **Heat:** the ESP32-CAM, OV3660 and L298N get hot. Don't enclose them without ventilation; let them cool if the stream degrades.
 

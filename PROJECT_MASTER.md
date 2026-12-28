@@ -12,7 +12,7 @@
 - **Purpose:** Browser-controlled wireless surveillance robot with live MJPEG video streaming, PIR human-motion image capture, ultrasonic distance measurement, emergency forward obstacle braking, buzzer alerts, and Telegram photo notifications.
 - **Architectures:**
   - **V1 (Primary Build):** `AI-Thinker ESP32-CAM` + **`ESP32 Dev Board`** (`esp32dev`, direct `3.3V` UART2, minimal external parts).
-  - **V2 (Optional Variant):** `AI-Thinker ESP32-CAM` + **`Arduino Nano`** (`ATmega328P`, `5V`, using `74AHCT125` + `1kΩ/2kΩ` UART conditioning; see [`docs/V2_ARDUINO_NANO.md`](docs/V2_ARDUINO_NANO.md)).
+  - **V2 (Optional Variant):** `AI-Thinker ESP32-CAM` + **`Arduino Nano`** (`ATmega328P`, `5V`, using `74AHCT125` + `1kΩ/2kΩ` UART conditioning; see [`V2/README.md`](V2/README.md)).
 - **Current Stage:** **Complete — V1 Primary + Optional V2 Firmware Built, Automated Tests Passed, Hardware Tested & Verified.**
 - **Repository Structure:** See Section 16.
 
@@ -46,7 +46,7 @@
 | **Buck Converter** | 1 | Step-down DC-DC (`≥ 2.0 A` continuous) | Regulated `5.00V ± 0.10V` logic rail |
 | **Minimal Safety Passives** | Set | `1kΩ/2kΩ` (`ECHO` divider), `1kΩ` + NPN + `1N4148` (buzzer), `470–1000µF 25V`, `470µF 16V`, `100nF`, `3A` fuse, switch | See [`hardware/BOM.md`](hardware/BOM.md) |
 
-*(Optional V2 replaces the ESP32 Dev Board with an Arduino Nano + `74AHCT125` + UART divider; see [`docs/V2_ARDUINO_NANO.md`](docs/V2_ARDUINO_NANO.md).)*
+*(Optional V2 replaces the ESP32 Dev Board with an Arduino Nano + `74AHCT125` + UART divider; see [`V2/README.md`](V2/README.md).)*
 
 ---
 
@@ -161,7 +161,8 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 - `config/` — `config.example.h` (safe template)
 - `scripts/` — `make_config.py`, `sync_dashboard.py`, `telegram_check.py`, `find_robot.py`
 - `.github/` — CI workflow, PR checklist, issue templates (`bug_report.md`, `feature_request.md`, `hardware_build.md`, `config.yml`)
-- `docs/` — Architecture, hardware design, GPIO feasibility, power design, build guide, `V2_ARDUINO_NANO.md`, `SAFETY.md`, `TROUBLESHOOTING.md`, `ROADMAP.md`, test report, `images/`
+- `V2/` — Dedicated `V2/README.md` with full Arduino Nano variant details, pinout, and wiring
+- `docs/` — Architecture, hardware design, GPIO feasibility, power design, build guide, `SAFETY.md`, `TROUBLESHOOTING.md`, `ROADMAP.md`, test report, `images/`
 - `firmware/` — `shared/include/`, `esp32cam/`, `esp32dev/` (V1), `nano/` (optional V2)
 - `hardware/` — `BOM.md`, `GPIO_MAPPING.md`, `block_diagram/`, `power_distribution/`, `wiring_diagram/`
 - `software/` — `web_dashboard/` reference UI & `telegram/` setup guide
@@ -181,6 +182,7 @@ Full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md):
 
 | Date | Files Changed | Summary of Change | Reason | Build / Test Impact | Docs Updated |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-28 | `V2/README.md`, removed `docs/V2_ARDUINO_NANO.md`, `README.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `docs/*`, `hardware/*`, `tests/unit/test_robot_logic.py`, `PROJECT_MASTER.md` | Moved full V2 (`Arduino Nano`) documentation into dedicated `V2/README.md`; simplified main `README.md` to focus on V1 with a concise V2 summary/link while preserving badges; updated `LICENSE` and `CODE_OF_CONDUCT.md` to credit only Venkata Manohar Goplar | Keep main repo clean and simple, isolate V2 docs in `V2/`, and ensure sole author credit | `unittest` 37/37 PASS; `pio run` 4/4 PASS | `README.md`, `V2/README.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `docs/*`, `hardware/*`, `PROJECT_MASTER.md` |
 | 2026-12-28 | `robot.py`, `scripts/find_robot.py`, `firmware/esp32cam/include/web_server.h`, `tests/unit/test_repo_tooling.py`, `PROJECT_MASTER.md` | Normalized URL host arguments in `find_robot.py`, added `--port` flag parsing/validation in `robot.py`, and added `Cache-Control: no-store` + `X-Content-Type-Options: nosniff` headers on `/stream` | Minor CLI and HTTP header polish | `pio run` 4/4 PASS; `unittest` 37/37 PASS | `PROJECT_MASTER.md` |
 | 2026-12-28 | `README.md`, `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/bug_report.md`, `tests/native/test_firmware_logic.cpp`, `tests/unit/test_repo_tooling.py`, `tests/integration/test_dashboard_and_protocol.py`, `docs/TEST_REPORT.md`, `tests/test_results/latest_results.json`, `PROJECT_MASTER.md` | Preserved original README badges alongside V1 ESP32 Dev Board badge; aligned contributor/issue template text; expanded adversarial native C++ tests (`128` checks each for V1 and V2 under `-pedantic`) and Python CLI/config/badge tests; verified `37/37` tests × 3 consecutive runs and `4/4` PlatformIO targets | Complete strict adversarial verification across V1 and V2 and finalize repo state | `pio run` 4/4 (`esp32cam`, `esp32dev`, `nanoatmega328`, `nanoatmega328new`) PASS; `unittest` 37/37 × 3 PASS | `README.md`, `CONTRIBUTING.md`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` |
 | 2026-12-28 | `firmware/shared/include/{uart_protocol.h,robot_logic.h}`, `firmware/esp32dev/*`, `firmware/nano/*`, `firmware/esp32cam/*`, `software/web_dashboard/index.html`, `tests/*`, `docs/TEST_REPORT.md`, `README.md`, `PROJECT_MASTER.md` | Hardened firmware across V1 (`esp32dev`), optional V2 (`nano`), and `esp32cam`: fixed `CMD,PING` resetting motor watchdog (so Wi-Fi browser drops still trigger `1200 ms` stop), added strict `parseStrictInt`/`parseCommandPayload`, guarded `PirCooldown` wraparound, tracked `ledcAttached_` & zero-ms beep in `BuzzerController`, capped non-PSRAM `CaptureStore` to 2 slots, added Telegram write checks + bounded status-line read + 30 s offline drop, added mDNS in AP mode + 30 s AP STA-retry backoff, and added `nosniff` JSON helper | Eliminate subtle runtime, safety, memory, and wraparound hazards across V1, V2, and ESP32-CAM | `pio run` 3/3 (`esp32cam`, `esp32dev`, `nanoatmega328`) PASS; `unittest` 34/34 PASS | `README.md`, `docs/TEST_REPORT.md`, `PROJECT_MASTER.md` |

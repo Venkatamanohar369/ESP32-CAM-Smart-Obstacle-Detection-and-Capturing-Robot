@@ -3,7 +3,7 @@
 
 // ============================================================================
 // Arduino Nano (ATmega328P, 5V/16MHz) Pin Assignments (Optional V2)
-// Source: docs/V2_ARDUINO_NANO.md & hardware/GPIO_MAPPING.md
+// Source: V2/README.md & hardware/GPIO_MAPPING.md
 // ============================================================================
 
 // UART link to ESP32-CAM via AltSoftSerial (Timer1: D8=RX, D9=TX)

@@ -95,7 +95,7 @@ class TestStaticAndSecurity(unittest.TestCase):
         self.assertNotIn("74AHCT125", wd)
         self.assertNotIn("BSS138", wd)
 
-        with open(os.path.join(REPO_ROOT, "docs", "V2_ARDUINO_NANO.md"), "r", encoding="utf-8") as f:
+        with open(os.path.join(REPO_ROOT, "V2", "README.md"), "r", encoding="utf-8") as f:
             v2 = f.read()
         self.assertIn("74AHCT125", v2)
 

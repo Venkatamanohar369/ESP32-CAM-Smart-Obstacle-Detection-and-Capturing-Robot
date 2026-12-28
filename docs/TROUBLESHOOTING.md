@@ -35,7 +35,7 @@ Start with `python3 robot.py doctor` (Windows: `robot doctor`), then find your s
 | Check | Detail |
 | :--- | :--- |
 | V1 Wiring (`ESP32 Dev Board`) | ESP32-CAM `GPIO 14` -> ESP32 Dev `GPIO 16` (`RX2`); ESP32 Dev `GPIO 17` (`TX2`) -> ESP32-CAM `GPIO 13` (`RX`). Common GND required. |
-| Optional V2 Wiring (`Arduino Nano`) | ESP32-CAM `GPIO 14` -> `74AHCT125` -> Nano `D8`; Nano `D9` -> `1k` + `2k` divider -> ESP32-CAM `GPIO 13`. See [`V2_ARDUINO_NANO.md`](V2_ARDUINO_NANO.md). |
+| Optional V2 Wiring (`Arduino Nano`) | ESP32-CAM `GPIO 14` -> `74AHCT125` -> Nano `D8`; Nano `D9` -> `1k` + `2k` divider -> ESP32-CAM `GPIO 13`. See [`V2/README.md`](../V2/README.md). |
 | Both boards flashed with matching versions | Flash **both** after every update (shared protocol). |
 | Baud | Both sides use `38400`. Do not change one side only. |
 | Controller serial log | USB serial monitor at 115200 should show `[DEV] Safe startup complete` (V1) or `[NANO] Safe startup complete` (V2). |

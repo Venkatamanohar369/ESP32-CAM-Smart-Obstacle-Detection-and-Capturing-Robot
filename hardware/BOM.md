@@ -1,7 +1,7 @@
 # Bill of Materials (BOM) — ESP32-CAM Autonomous Surveillance Robot
 
 > **Primary Build (V1):** `AI-Thinker ESP32-CAM` + `ESP32 Dev Board` (`3.3V` direct UART — no UART level-shifter IC required).  
-> **Optional V2 Variant:** Uses an `Arduino Nano` (`5V`) instead of the `ESP32 Dev Board` (see [`docs/V2_ARDUINO_NANO.md`](../docs/V2_ARDUINO_NANO.md) for the extra `74AHCT125` + UART divider).
+> **Optional V2 Variant:** Uses an `Arduino Nano` (`5V`) instead of the `ESP32 Dev Board` (see [`V2/README.md`](../V2/README.md) for the extra `74AHCT125` + UART divider).
 
 ---
 
@@ -48,4 +48,4 @@ If you choose to build the optional **V2** variant using an **Arduino Nano (`ATm
 - Replace **#4 (ESP32 Dev Board)** with **Arduino Nano (`5V / 16 MHz`)**.
 - Add **`74AHCT125` / `74HCT125`** level buffer (`ESP32-CAM GPIO 14 → Nano D8`) and a **`1 kΩ + 2 kΩ` UART divider** (`Nano D9 → ESP32-CAM GPIO 13`).
 - Move the `1 kΩ + 2 kΩ` divider from HC-SR04 `ECHO` (Nano `D11` accepts `5V` directly).
-- See [`docs/V2_ARDUINO_NANO.md`](../docs/V2_ARDUINO_NANO.md) for the complete V2 pinout and wiring.
+- See [`V2/README.md`](../V2/README.md) for the complete V2 pinout and wiring.

@@ -1,7 +1,7 @@
 # GPIO Mapping Reference — V1 (Primary) & V2 (Optional)
 
 > **Primary Build (V1):** `AI-Thinker ESP32-CAM` + **`ESP32 Dev Board`** (`3.3V` direct UART2 at `38400 bps`).  
-> **Optional Build (V2):** `AI-Thinker ESP32-CAM` + `Arduino Nano` (see Section 3 & [`docs/V2_ARDUINO_NANO.md`](../docs/V2_ARDUINO_NANO.md)).
+> **Optional Build (V2):** `AI-Thinker ESP32-CAM` + `Arduino Nano` (see Section 3 & [`V2/README.md`](../V2/README.md)).
 
 ---
 
@@ -43,4 +43,4 @@ All selected pins work on both **30-pin** and **38-pin** `ESP32-WROOM-32` DevKit
 
 ## 3. Optional V2: Arduino Nano Pin Mapping (`firmware/nano/include/nano_pins.h`)
 
-If building the optional V2 `Arduino Nano` (`ATmega328P`, `5V`) variant: `D8` (`RX` via `74AHCT125`), `D9` (`TX` via `1kΩ/2kΩ` divider), `D5`/`D6` (`ENA`/`ENB`), `D4`/`D7`/`D2`/`D3` (`IN1–IN4`), `D10`/`D11` (`HC-SR04`), `D12` (`PIR`), `A0` (`Buzzer`). Full details: [`docs/V2_ARDUINO_NANO.md`](../docs/V2_ARDUINO_NANO.md).
+If building the optional V2 `Arduino Nano` (`ATmega328P`, `5V`) variant: `D8` (`RX` via `74AHCT125`), `D9` (`TX` via `1kΩ/2kΩ` divider), `D5`/`D6` (`ENA`/`ENB`), `D4`/`D7`/`D2`/`D3` (`IN1–IN4`), `D10`/`D11` (`HC-SR04`), `D12` (`PIR`), `A0` (`Buzzer`). Full details: [`V2/README.md`](../V2/README.md).
