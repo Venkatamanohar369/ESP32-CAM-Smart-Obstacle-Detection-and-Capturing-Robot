@@ -13,10 +13,10 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/PlatformIO-V1_%2B_Optional_V2-orange?logo=platformio&amp;logoColor=white" alt="PlatformIO V1 and Optional V2" />
+  <img src="https://img.shields.io/badge/PlatformIO-Dual_Target-orange?logo=platformio&amp;logoColor=white" alt="PlatformIO Dual Target" />
   <img src="https://img.shields.io/badge/ESP32--CAM-OV3660_PSRAM-red?logo=espressif&amp;logoColor=white" alt="ESP32-CAM OV3660" />
   <img src="https://img.shields.io/badge/V1_Primary-ESP32_Dev_Board-0ea5e9?logo=espressif&amp;logoColor=white" alt="V1 ESP32 Dev Board" />
-  <img src="https://img.shields.io/badge/V2_Optional-Arduino_Nano-00979D?logo=arduino&amp;logoColor=white" alt="Optional V2 Arduino Nano" />
+  <img src="https://img.shields.io/badge/Arduino_Nano-ATmega328P-00979D?logo=arduino&amp;logoColor=white" alt="Arduino Nano ATmega328P" />
   <img src="https://img.shields.io/badge/Telegram-Bot_API_TLS-26A5E4?logo=telegram&amp;logoColor=white" alt="Telegram Bot API" />
   <img src="https://img.shields.io/badge/Web_UI-Zero_CDN_PROGMEM-16A34A" alt="Zero-CDN Web UI" />
 </p>
@@ -73,7 +73,7 @@ Every metric below is backed by the repository source, PlatformIO build outputs,
 | **Video & Web Dashboard** | Port `81` MJPEG (`/stream`) + Port `80` zero-CDN `PROGMEM` UI + `6`-slot PSRAM capture gallery |
 | **Drive & Obstacle Safety** | `20 cm` default 2-sample hysteresis stop · `100 ms` reversal dead-time · `1200 ms` motor watchdog |
 | **Motion & Alerts** | `PIR` (`GPIO 33`) rising-edge capture · `8000 ms` cooldown · active/passive buzzer · async Core-0 HTTPS Telegram |
-| **Automated Verification** | All `unittest` + native C++ checks (`-Wall -Wextra -Werror`) PASS; all 3 PlatformIO targets compile |
+| **Automated Verification** | `37/37` `unittest` checks PASS (3x runs) + `128` native C++ checks each for V1 & V2 (`-pedantic -Werror`); `4/4` PlatformIO envs compile |
 | **Onboarding & License** | Single-command CLI (`robot.py` / `robot.bat` / `robot.sh`) · Fallback AP + mDNS · **MIT License** |
 
 ---
