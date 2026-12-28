@@ -1,0 +1,57 @@
+# Project Roadmap
+
+This roadmap tracks what is currently implemented in the **ESP32-CAM Autonomous Surveillance Robot** (V1 primary + optional V2) and future enhancements open for contributors.
+
+---
+
+## Released & Current Status
+
+### V1 — Core ESP32-CAM + ESP32 Dev Board Robot
+- [x] Dual-ESP32 architecture (`AI-Thinker ESP32-CAM` + `ESP32 Dev Board`, direct `3.3V` UART2)
+- [x] Minimal safety wiring (`1kΩ + 2kΩ` divider on `HC-SR04 ECHO`, `5.0V` buck rail, decoupling caps, `3A` fuse)
+- [x] XOR-checksummed `38400 bps` UART protocol (`$CMD` / `$TEL`)
+- [x] Live OV3660 MJPEG video streaming (`:81/stream`) and zero-CDN mobile dashboard (`:80/`)
+- [x] HC-SR04 ultrasonic ranging with 2-sample hysteresis emergency forward braking (`≤ 20 cm`)
+- [x] PIR motion-triggered image capture with `8000 ms` cooldown and 6-slot PSRAM gallery
+- [x] Non-blocking active/passive 5V buzzer alerts and async Core-0 Telegram photo notifications
+- [x] Embedded Telegram root CA certificates + NTP time sync, fallback hotspot (`ESP32CAM-Robot`), and mDNS (`esp32cam-robot.local`)
+- [x] Unified root CLI launcher (`robot.py` / `robot.bat` / `robot.sh`) with interactive menu & `open` command
+- [x] Automated Python + native C++ unit tests (`tests/native/`) and GitHub Actions CI
+
+### V2 (Optional) — Arduino Nano Co-Processor Variant
+- [x] Optional `Arduino Nano` (`ATmega328P`, `5V`) target (`nanoatmega328` / `nanoatmega328new`) sharing the same ESP32-CAM firmware and UART protocol (`docs/V2_ARDUINO_NANO.md`)
+
+---
+
+## Welcome Contributions (Great Places to Start)
+
+### Good First Issues (No Hardware Required)
+- [ ] **Add dashboard screenshots:** Capture clean mobile and desktop screenshots of the live dashboard and link them in `README.md` and `software/web_dashboard/README.md`.
+- [ ] **Translations / beginner guides:** Add concise wiring walkthroughs for common kit variants (e.g., `HC-SR501` vs `AM312` PIR, `L298N` mini clones, active vs passive buzzers).
+- [ ] **Static GitHub Pages demo:** Build a standalone, read-only HTML simulation/demo page showcasing the dashboard controls with sample telemetry.
+- [ ] **More unit tests:** Expand `tests/native/test_firmware_logic.cpp` edge cases (wraparound `millis()`, extreme PWM values, partial/corrupted UART frames).
+
+### Intermediate Enhancements (Firmware & Software)
+- [ ] **Optional dashboard authentication:** Add an optional local PIN / bearer token for `/api/*` and `/stream` while keeping zero-CDN LAN operation.
+- [ ] **Configurable thresholds via NVS:** Store `OBSTACLE_STOP_CM`, `PIR_CAPTURE_COOLDOWN_MS`, and camera orientation in ESP32 `Preferences` (NVS) so builders can tune them from the browser without reflashing.
+- [ ] **Captive-portal Wi-Fi provisioning:** Let first-time builders enter their 2.4 GHz Wi-Fi credentials from the fallback hotspot (`192.168.4.1`).
+- [ ] **Home Assistant / MQTT integration (optional):** Publish distance, PIR state, and obstacle alarms to an optional local MQTT broker (behind an `#ifdef` config flag).
+
+### Hardware & Mechanical Upgrades
+- [ ] **Untethered 3S LiPo + BMS power pack:** Document a verified battery + charging + low-voltage cutoff design (marked `PROPOSED` until bench-tested) to replace the tethered `12V 3A` adapter.
+- [ ] **MOSFET motor driver variant (`TB6612FNG`):** Provide an alternate wiring diagram and BOM option eliminating the L298N's `~1.8–3.2 V` voltage drop.
+- [ ] **3D-printable chassis / enclosure:** Publish STEP/STL mounts for the ESP32-CAM, OV3660, HC-SR04, and PIR sensor with wire strain relief.
+
+---
+
+## Out of Scope / Not Planned in Core
+- Connecting `12V` directly to any 5V or 3.3V logic board (strict safety boundary in [`SAFETY.md`](SAFETY.md)).
+- Cloud-dependent telemetry or mandatory external servers — the robot stays **local-first** by design.
+
+---
+
+## How to Pick an Item
+1. Comment on an existing issue or open a [Feature Request](https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/issues/new?template=feature_request.md) to align on scope.
+2. Read [`../CONTRIBUTING.md`](../CONTRIBUTING.md) and [`../AGENTS.md`](../AGENTS.md) before making changes.
+3. Run `python3 robot.py test` (Windows: `robot test`) and `python3 robot.py build` where available.
+4. Open a focused pull request — mark any unverified hardware wiring as `PROPOSED`.
