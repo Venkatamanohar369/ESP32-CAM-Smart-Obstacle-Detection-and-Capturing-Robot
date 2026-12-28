@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Troubleshooting Guide
+    url: https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/blob/main/docs/TROUBLESHOOTING.md
+    about: Check common wiring, upload, Wi-Fi, camera, and Telegram fixes first.
+  - name: Safety & Power Checklist
+    url: https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/blob/main/docs/SAFETY.md
+    about: Review mandatory 12V/5V isolation and multimeter checks before powering up.
+  - name: Demo Video (YouTube)
+    url: https://www.youtube.com/watch?v=9W-vfZcfwpw
+    about: Watch the completed dual-controller robot running in real time.
