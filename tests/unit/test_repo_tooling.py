@@ -84,6 +84,21 @@ class TestGeneratedAndTooling(unittest.TestCase):
                 c = subprocess.run(["g++", "-fsyntax-only", "-x", "c++", out], capture_output=True, text=True)
                 self.assertEqual(c.returncode, 0, c.stderr)
 
+    def test_make_config_escapes_trigraphs_and_supports_flag_variants(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "config.h")
+            r = run(sys.executable, "-I", "scripts/make_config.py", "--yes", "--out", out,
+                    "--ssid", "What??!", "--password", "pass??word",
+                    "--active-buzzer", "--no-vflip", "--hmirror", "--obstacle-cm", "5")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            with open(out, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn('What\\?\\?!', text)
+            self.assertIn("BUZZER_PASSIVE_MODE     false", text)
+            self.assertIn("CAMERA_VFLIP            0", text)
+            self.assertIn("CAMERA_HMIRROR          1", text)
+            self.assertIn("OBSTACLE_STOP_CM        5.0f", text)
+
     def test_make_config_rejects_bad_input(self):
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "c.h")
@@ -91,6 +106,8 @@ class TestGeneratedAndTooling(unittest.TestCase):
                          ["--hostname", "Bad_Name"],
                          ["--telegram-token", "nope", "--telegram-chat", "1"],
                          ["--telegram-token", self.DUMMY_TELEGRAM_TOKEN],
+                         ["--obstacle-cm", "4.9"],
+                         ["--obstacle-cm", "200.1"],
                          ["--obstacle-cm", "500"]):
                 r = run(sys.executable, "-I", "scripts/make_config.py", "--yes", "--out", out, *args)
                 self.assertNotEqual(r.returncode, 0, args)
@@ -120,9 +137,36 @@ class TestGeneratedAndTooling(unittest.TestCase):
         self.assertIn("robot.py", read("robot.bat"))
         r = run(sys.executable, "-B", "robot.py", "--help")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("open", r.stdout)
+        for token in ("open", "flash-dev", "flash-nano", "flash-cam"):
+            self.assertIn(token, r.stdout)
         bad = run(sys.executable, "-B", "robot.py", "nonexistent-command")
         self.assertNotEqual(bad.returncode, 0)
+        bad_build = run(sys.executable, "-B", "robot.py", "build", "invalid-target")
+        self.assertNotEqual(bad_build.returncode, 0)
+
+    def test_robot_build_targets_dispatch_expected_pio_envs(self):
+        from unittest import mock
+        sys.path.insert(0, ROOT)
+        try:
+            import robot
+            expected = {
+                "v1": [],
+                "cam": ["-e", "esp32cam"],
+                "dev": ["-e", "esp32dev"],
+                "nano": ["-e", "nanoatmega328"],
+                "v2": ["-e", "esp32cam", "-e", "nanoatmega328"],
+                "all": ["-e", "esp32cam", "-e", "esp32dev", "-e", "nanoatmega328"],
+            }
+            for target, flags in expected.items():
+                with mock.patch.object(robot, "find_pio", return_value="pio"), \
+                     mock.patch.object(robot, "sync_dashboard", return_value=0), \
+                     mock.patch.object(robot.subprocess, "run", return_value=mock.Mock(returncode=0)) as sp:
+                    rc = robot.cmd_build([target], yes=True)
+                self.assertEqual(rc, 0, target)
+                sp.assert_called_once_with(["pio", "run"] + flags, cwd=ROOT)
+        finally:
+            if sys.path and sys.path[0] == ROOT:
+                sys.path.pop(0)
 
     def test_robot_open_uses_discovered_host(self):
         from unittest import mock
@@ -144,21 +188,23 @@ class TestGeneratedAndTooling(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             # V1 (ESP32 Dev Board)
             exe_v1 = os.path.join(d, "native_v1")
-            c1 = run("g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+            c1 = run("g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
                      "-Itests/native/stubs", "-Ifirmware/shared/include", "-Ifirmware/esp32dev/include",
                      "tests/native/test_firmware_logic.cpp", "-o", exe_v1)
             self.assertEqual(c1.returncode, 0, c1.stderr)
             r1 = subprocess.run([exe_v1], capture_output=True, text=True)
             self.assertEqual(r1.returncode, 0, r1.stdout)
+            self.assertIn("0 failed", r1.stdout)
 
             # Optional V2 (Arduino Nano)
             exe_v2 = os.path.join(d, "native_v2")
-            c2 = run("g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-DUSE_V2_NANO",
+            c2 = run("g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-DUSE_V2_NANO",
                      "-Itests/native/stubs", "-Ifirmware/shared/include", "-Ifirmware/nano/include",
                      "tests/native/test_firmware_logic.cpp", "-o", exe_v2)
             self.assertEqual(c2.returncode, 0, c2.stderr)
             r2 = subprocess.run([exe_v2], capture_output=True, text=True)
             self.assertEqual(r2.returncode, 0, r2.stdout)
+            self.assertIn("0 failed", r2.stdout)
 
 
 class TestConfigAndDocs(unittest.TestCase):
@@ -220,9 +266,17 @@ class TestConfigAndDocs(unittest.TestCase):
         cfg.read_string(read("platformio.ini"))
         self.assertIn("esp32cam", cfg["platformio"]["default_envs"])
         self.assertIn("esp32dev", cfg["platformio"]["default_envs"])
-        self.assertIn("env:esp32cam", cfg.sections())
-        self.assertIn("env:esp32dev", cfg.sections())
-        self.assertIn("env:nanoatmega328", cfg.sections())
+        for env in ("env:esp32cam", "env:esp32dev", "env:nanoatmega328", "env:nanoatmega328new"):
+            self.assertIn(env, cfg.sections())
+
+    def test_readme_preserves_required_badges(self):
+        readme = read("README.md")
+        for alt in (
+            "CI Status", "MIT License", "GitHub Stars", "GitHub Forks", "Open Issues",
+            "PlatformIO Dual Target", "ESP32-CAM OV3660", "V1 ESP32 Dev Board",
+            "Arduino Nano ATmega328P", "Telegram Bot API", "Zero-CDN Web UI",
+        ):
+            self.assertIn(f'alt="{alt}"', readme)
 
     def test_docs_have_no_ai_or_provenance_problem_claims(self):
         forbidden = re.compile(r"(clean-room|original firmware unavailable|lost/rebuilt|^\s*>\s*\*\*Problem:\*\*)", re.I | re.M)
