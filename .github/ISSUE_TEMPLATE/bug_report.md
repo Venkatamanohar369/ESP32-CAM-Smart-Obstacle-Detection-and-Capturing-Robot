@@ -21,6 +21,6 @@ labels: bug
 paste here - REMOVE your Wi-Fi password / Telegram token first
 ```
 
-**Hardware differences from the BOM** (different Nano clone, buzzer type, motors, PIR/ultrasonic model...)
+**Hardware differences from the BOM** (ESP32 Dev Board / optional V2 Nano clone, buzzer type, motors, PIR/ultrasonic model...)
 
 **Firmware version** (shown at the bottom of the dashboard / `[BOOT]` line):
