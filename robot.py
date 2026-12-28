@@ -154,10 +154,35 @@ def cmd_build(rest, yes: bool = False) -> int:
     return subprocess.run([pio, "run"] + env_map[target], cwd=ROOT).returncode
 
 
+def parse_port_arg(rest, allow_bootloader_flags: bool = False):
+    env = "nanoatmega328"
+    port = None
+    i = 0
+    while i < len(rest):
+        arg = rest[i]
+        if allow_bootloader_flags and arg == "--new-bootloader":
+            env = "nanoatmega328new"
+        elif allow_bootloader_flags and arg == "--old-bootloader":
+            env = "nanoatmega328"
+        elif arg == "--port" and i + 1 < len(rest):
+            port = rest[i + 1]
+            i += 1
+        elif arg.startswith("-"):
+            raise ValueError(f"Unknown option: {arg}")
+        else:
+            port = arg
+        i += 1
+    return env, port
+
+
 def cmd_flash_cam(rest, yes: bool = False) -> int:
     pio = find_pio()
     if not pio:
         return die("PlatformIO not installed. Run: setup")
+    try:
+        _, port = parse_port_arg(rest)
+    except ValueError as e:
+        return die(str(e))
     print("Flashing the ESP32-CAM. Before you continue:")
     print("  * Dock the ESP32-CAM on the ESP32-CAM-MB board and connect via USB")
     print("  * Disconnect the robot's 12V supply and the 5V buck rail from the ESP32-CAM")
@@ -168,8 +193,8 @@ def cmd_flash_cam(rest, yes: bool = False) -> int:
     if sync_dashboard() != 0:
         return 1
     cmd = [pio, "run", "-e", "esp32cam", "-t", "upload"]
-    if rest and rest[0]:
-        cmd += ["--upload-port", rest[0]]
+    if port:
+        cmd += ["--upload-port", port]
     rc = subprocess.run(cmd, cwd=ROOT).returncode
     if rc != 0:
         warn('If upload hangs at "Connecting...": hold IO0 (BOOT), tap RST, release IO0. Check CH340 driver.')
@@ -182,14 +207,18 @@ def cmd_flash_dev(rest, yes: bool = False) -> int:
     pio = find_pio()
     if not pio:
         return die("PlatformIO not installed. Run: setup")
+    try:
+        _, port = parse_port_arg(rest)
+    except ValueError as e:
+        return die(str(e))
     print("Flashing the ESP32 Dev Board (V1 controller). Before you continue:")
     print("  * Unplug the 5V buck-converter wire from the ESP32 Dev Board 5V/VIN pin")
     print("  * Disconnect the robot's 12V supply")
     if not confirm("ESP32 Dev Board is powered ONLY from USB now?", yes=yes):
         return die("Aborted.")
     cmd = [pio, "run", "-e", "esp32dev", "-t", "upload"]
-    if rest and rest[0]:
-        cmd += ["--upload-port", rest[0]]
+    if port:
+        cmd += ["--upload-port", port]
     rc = subprocess.run(cmd, cwd=ROOT).returncode
     if rc != 0:
         warn('If upload hangs at "Connecting...": hold BOOT, tap EN/RST, release BOOT. Check USB driver (CP2102/CH340).')
@@ -202,15 +231,10 @@ def cmd_flash_nano(rest, yes: bool = False) -> int:
     pio = find_pio()
     if not pio:
         return die("PlatformIO not installed. Run: setup")
-    env = "nanoatmega328"
-    port = None
-    for arg in rest:
-        if arg == "--new-bootloader":
-            env = "nanoatmega328new"
-        elif arg == "--old-bootloader":
-            env = "nanoatmega328"
-        else:
-            port = arg
+    try:
+        env, port = parse_port_arg(rest, allow_bootloader_flags=True)
+    except ValueError as e:
+        return die(str(e))
     print(f"Flashing the Arduino Nano ({env}, optional V2). Before you continue:")
     print("  * Unplug the 5V buck-converter wire from the Nano 5V pin (never USB + buck together!)")
     print("  * Disconnect the 12V supply")

@@ -179,6 +179,8 @@ class TestGeneratedAndTooling(unittest.TestCase):
                 rc = robot.main(["open"])
             self.assertEqual(rc, 0)
             wb.assert_called_once_with("http://192.168.4.1/")
+            self.assertEqual(find_robot.normalize_host("http://192.168.1.50/"), "192.168.1.50")
+            self.assertEqual(robot.parse_port_arg(["--port", "COM5"])[1], "COM5")
         finally:
             if sys.path and sys.path[0] == ROOT:
                 sys.path.pop(0)

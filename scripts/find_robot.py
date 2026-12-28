@@ -61,9 +61,19 @@ def report(host, st):
     print(f"  live stream:  http://{host.split(':')[0]}:81/stream")
 
 
+def normalize_host(host: str) -> str:
+    h = host.strip()
+    for prefix in ("http://", "https://"):
+        if h.lower().startswith(prefix):
+            h = h[len(prefix):]
+            break
+    return h.rstrip("/")
+
+
 def discover(host_arg: str = None):
     """Return (host, status_dict) for the first reachable robot, or (None, None)."""
-    candidates = [host_arg] if host_arg else [f"{default_hostname()}.local", "192.168.4.1"]
+    clean_host = normalize_host(host_arg) if host_arg else None
+    candidates = [clean_host] if clean_host else [f"{default_hostname()}.local", "192.168.4.1"]
     for h in candidates:
         st = probe(h, 2.0)
         if st:

@@ -253,6 +253,8 @@ private:
 
         esp_err_t res = httpd_resp_set_type(req, STREAM_CONTENT_TYPE);
         if (res != ESP_OK) return res;
+        httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+        httpd_resp_set_hdr(req, "X-Content-Type-Options", "nosniff");
 
         char partBuf[64];
         uint8_t missedFrames = 0;
