@@ -7,18 +7,6 @@
 <p>
   <a href="https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/actions/workflows/ci.yml"><img src="https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot?color=blue" alt="MIT License" /></a>
-  <a href="https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/stargazers"><img src="https://img.shields.io/github/stars/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot?style=flat&amp;color=gold" alt="GitHub Stars" /></a>
-  <a href="https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/network/members"><img src="https://img.shields.io/github/forks/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot?style=flat" alt="GitHub Forks" /></a>
-  <a href="https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot/issues"><img src="https://img.shields.io/github/issues/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot" alt="Open Issues" /></a>
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/PlatformIO-Dual_Target-orange?logo=platformio&amp;logoColor=white" alt="PlatformIO Dual Target" />
-  <img src="https://img.shields.io/badge/ESP32--CAM-OV3660_PSRAM-red?logo=espressif&amp;logoColor=white" alt="ESP32-CAM OV3660" />
-  <img src="https://img.shields.io/badge/V1_Primary-ESP32_Dev_Board-0ea5e9?logo=espressif&amp;logoColor=white" alt="V1 ESP32 Dev Board" />
-  <img src="https://img.shields.io/badge/Arduino_Nano-ATmega328P-00979D?logo=arduino&amp;logoColor=white" alt="Arduino Nano ATmega328P" />
-  <img src="https://img.shields.io/badge/Telegram-Bot_API_TLS-26A5E4?logo=telegram&amp;logoColor=white" alt="Telegram Bot API" />
-  <img src="https://img.shields.io/badge/Web_UI-Zero_CDN_PROGMEM-16A34A" alt="Zero-CDN Web UI" />
 </p>
 
 <p>
@@ -87,14 +75,7 @@ python3 robot.py open             # Find robot on Wi-Fi/hotspot and open dashboa
 
 ## Architecture & Key Features
 
-```mermaid
-flowchart TB
-    Browser["Browser (Phone / PC)"] <-->|":80 UI/API & :81 MJPEG"| ESP["AI-Thinker ESP32-CAM<br/>OV3660 + PSRAM + Wi-Fi + Telegram"]
-    ESP <-->|"Direct 3.3V UART2 (38400 bps)<br/>GPIO 13/14 <-> GPIO 17/16"| DEV["ESP32 Dev Board (V1)<br/>Real-Time Safety & Sensors"]
-    DEV --> Motors["L298N + 2x BO Motors"]
-    DEV <--> Sensors["HC-SR04 (1k/2k Echo Div) + PIR + 5V Buzzer"]
-    ESP -->|"HTTPS :443"| TG["Telegram Bot API"]
-```
+![ESP32-CAM Autonomous Surveillance Robot System Overview](docs/diagrams/system-overview.svg)
 
 - **Live MJPEG + Mobile UI:** Smooth `640×480` streaming on port `81`, responsive hold-to-move controls (`W/A/S/D`, arrows, `Space` stop) on port `80`, and automatic stop on release/blur/disconnect.
 - **Obstacle Emergency Stop:** `HC-SR04` (`GPIO 22/23` via `1kΩ+2kΩ` divider) blocks forward drive at `≤ 20 cm` with `3 cm` hysteresis and sounds a pulsed buzzer alarm while allowing reverse/turns.

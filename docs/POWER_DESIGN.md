@@ -51,26 +51,7 @@
 
 ## 4. Power Distribution Diagram (V1)
 
-```mermaid
-flowchart TB
-    PSU["12V 3A DC Adapter<br/>(+12V / GND)"] --> FUSE["3A Fast-Blow Fuse + SPST Power Switch"]
-    FUSE --> STAR_12V["12V Star Bus<br/>C1: 470uF-1000uF 25V Electrolytic<br/>C2: 100nF Ceramic"]
-
-    STAR_12V -->|"+12V & GND"| L298N["L298N Motor Driver<br/>(5V-EN Jumper REMOVED)"]
-    STAR_12V -->|"+12V & GND"| BUCK["DC-DC Buck Converter (>= 2.0A Continuous)<br/>LM2596S/MP1584EN Tuned = 5.00V +/- 0.10V"]
-
-    L298N -->|"OUT1/OUT2 (~8.8-10.2V)<br/>+ 100nF EMI Cap"| M1["Left BO Motor (6-12V)"]
-    L298N -->|"OUT3/OUT4 (~8.8-10.2V)<br/>+ 100nF EMI Cap"| M2["Right BO Motor (6-12V)"]
-
-    BUCK -->|"5.00V Star Rail"| STAR_5V["5V Logic Rail<br/>C3: 470uF 16V Electrolytic<br/>C4: 100nF Ceramic"]
-
-    STAR_5V -->|"5V + GND<br/>+ Local 470uF + 100nF"| ESP["AI-Thinker ESP32-CAM<br/>(5V Pin ONLY - NEVER 12V!)"]
-    STAR_5V -->|"5V/VIN Pin (Unplug 5V during USB)"| DEV["ESP32 Dev Board (V1 Primary)<br/>(Direct 3.3V UART2 to ESP32-CAM)"]
-    STAR_5V -->|"5V Logic Input (+5V Terminal)"| L298N
-    STAR_5V -->|"5V VCC"| US["HC-SR04 Ultrasonic<br/>(ECHO -> 1k/2k Div -> GPIO 23)"]
-    STAR_5V -->|"5V VCC"| PIR["PIR Motion Sensor<br/>(OUT -> GPIO 33)"]
-    STAR_5V -->|"5V via NPN + 1N4148 (GPIO 32)"| BUZ["5V Buzzer"]
-```
+![V1 Power Distribution & Protection Architecture](diagrams/power-distribution.svg)
 
 ---
 

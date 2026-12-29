@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 742" width="960" height="742" role="img" aria-label="Runtime Control, Telemetry &amp; Motion Alert Sequence">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="740.5" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="1" y="1" width="958" height="740" rx="12" fill="url(#grid)" opacity="0.65" />
+  <rect x="24" y="20" width="5" height="36" rx="2.5" fill="#2563EB" />
+  <text x="38" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Runtime Control, Telemetry &amp; Motion Alert Sequence</text>
+  <text x="38" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">UML 2.x sequence of HTTP commands, checksummed UART frames, and asynchronous Core-0 Telegram alerts</text>
+  <line x1="24" y1="68" x2="936" y2="68" stroke="#E2E8F0" stroke-width="1" />
+  <rect x="28" y="428" width="904" height="222" rx="6" fill="#F8FAFC" fill-opacity="0.7" stroke="#94A3B8" stroke-width="1.3" />
+  <polygon points="28,428 82,428 82,444 74,450 28,450" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2" />
+  <text x="38" y="443" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">opt</text>
+  <text x="92" y="443" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#1E3A8A">[PIR Rising Edge Detected &amp; Cooldown Elapsed]</text>
+  <line x1="116.0" y1="132" x2="116.0" y2="678" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 4" />
+  <rect x="28.0" y="90" width="176" height="42" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="116.0" y="108.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">Web Dashboard</text>
+  <text x="116.0" y="122.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">(Browser)</text>
+  <rect x="28.0" y="678" width="176" height="42" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="116.0" y="696.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">Web Dashboard</text>
+  <text x="116.0" y="710.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">(Browser)</text>
+  <line x1="358.66666666666663" y1="132" x2="358.66666666666663" y2="678" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 4" />
+  <rect x="270.7" y="90" width="176" height="42" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+  <text x="358.66666666666663" y="108.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#115E59">ESP32-CAM</text>
+  <text x="358.66666666666663" y="122.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#115E59">(Coordinator)</text>
+  <rect x="270.7" y="678" width="176" height="42" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+  <text x="358.66666666666663" y="696.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#115E59">ESP32-CAM</text>
+  <text x="358.66666666666663" y="710.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#115E59">(Coordinator)</text>
+  <line x1="601.3333333333333" y1="132" x2="601.3333333333333" y2="678" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 4" />
+  <rect x="513.3" y="90" width="176" height="42" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
+  <text x="601.3333333333333" y="108.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Motor Controller</text>
+  <text x="601.3333333333333" y="122.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">(V1 Dev / V2 Nano)</text>
+  <rect x="513.3" y="678" width="176" height="42" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
+  <text x="601.3333333333333" y="696.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Motor Controller</text>
+  <text x="601.3333333333333" y="710.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">(V1 Dev / V2 Nano)</text>
+  <line x1="844.0" y1="132" x2="844.0" y2="678" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 4" />
+  <rect x="756.0" y="90" width="176" height="42" rx="7" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
+  <text x="844.0" y="108.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4C1D95">Telegram Bot API</text>
+  <text x="844.0" y="122.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4C1D95">(HTTPS :443)</text>
+  <rect x="756.0" y="678" width="176" height="42" rx="7" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
+  <text x="844.0" y="696.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4C1D95">Telegram Bot API</text>
+  <text x="844.0" y="710.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4C1D95">(HTTPS :443)</text>
+  <line x1="116.0" y1="196" x2="358.66666666666663" y2="196" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <rect x="130.8" y="175" width="213.0" height="16" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="237.33333333333331" y="186.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#2563EB">POST /api/move?dir=F&amp;speed=180</text>
+  <line x1="358.66666666666663" y1="240" x2="601.3333333333333" y2="240" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrow-teal)" />
+  <rect x="422.2" y="219" width="115.5" height="16" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="479.99999999999994" y="230.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#0D9488">$CMD,M,F,180*XX</text>
+  <polygon points="397.58333333333326,270.0 795.0833333333333,270.0 805.0833333333333,280.0 805.0833333333333,298.0 397.58333333333326,298.0" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.2" />
+  <polyline points="795.0833333333333,270.0 795.0833333333333,280.0 805.0833333333333,280.0" fill="none" stroke="#CA8A04" stroke-width="1.2" />
+  <text x="407.58333333333326" y="286.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#713F12">Checks ObstacleDetector; applies 100ms dead-time &amp; PWM ramp</text>
+  <line x1="601.3333333333333" y1="332" x2="358.66666666666663" y2="332" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-muted)" />
+  <rect x="360.5" y="311" width="239.0" height="16" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="479.99999999999994" y="322.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#475569">$TEL,450,0,0,F,180*XX (100ms tick)</text>
+  <line x1="116.0" y1="376" x2="358.66666666666663" y2="376" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <rect x="179.6" y="355" width="115.5" height="16" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="237.33333333333331" y="366.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#2563EB">GET /api/status</text>
+  <line x1="358.66666666666663" y1="420" x2="116.0" y2="420" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-teal)" />
+  <rect x="101.6" y="399" width="271.5" height="16" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="237.33333333333331" y="410.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#0D9488">JSON {distMm:450, pir:false, obs:false}</text>
+  <line x1="601.3333333333333" y1="494" x2="358.66666666666663" y2="494" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-red)" />
+  <rect x="409.2" y="473" width="141.5" height="16" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="479.99999999999994" y="484.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#DC2626">$TEL,420,1,0,S,0*XX</text>
+  <line x1="358.66666666666663" y1="538" x2="601.3333333333333" y2="538" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrow-teal)" />
+  <rect x="393.0" y="517" width="174.0" height="16" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="479.99999999999994" y="528.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#0D9488">$CMD,Z,1*XX (Audio Beep)</text>
+  <path d="M 358.66666666666663 572 L 392.66666666666663 572 L 392.66666666666663 594 L 360.66666666666663 594" fill="none" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+  <rect x="400.66666666666663" y="573" width="218.4" height="19" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+  <text x="408.66666666666663" y="586" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1E3A8A">Capture OV3660 JPEG + tag 420mm</text>
+  <line x1="358.66666666666663" y1="632" x2="844.0" y2="632" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="501.3" y="611" width="200.0" height="16" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="601.3333333333333" y="622.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600" fill="#7C3AED">Core-0 HTTPS POST /sendPhoto</text>
+</svg>

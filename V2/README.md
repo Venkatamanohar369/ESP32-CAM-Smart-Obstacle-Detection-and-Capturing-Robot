@@ -47,24 +47,7 @@ Starting from the V1 [`hardware/BOM.md`](../hardware/BOM.md):
 
 ## 4. V2 Wiring & Level-Shifting Diagram
 
-```mermaid
-flowchart LR
-    ESP14["ESP32-CAM GPIO 14 (TX)"] -->|"3.3V"| BUF["74AHCT125 (VCC=5.0V)"] -->|"5.0V"| N8["Nano D8 (RX)"]
-    N9["Nano D9 (TX)"] -->|"5.0V"| DIV["1k + 2k Divider"] -->|"3.33V"| ESP13["ESP32-CAM GPIO 13 (RX)"]
-    N56["Nano D5/D6 (ENA/ENB)<br/>D4/D7/D2/D3 (IN1-4)"] --> L298N["L298N (5V-EN Removed)"]
-    N1011["Nano D10 (TRIG) / D11 (ECHO)"] <--> US["HC-SR04 (5V)"]
-    PIR["PIR (5V)"] --> N12["Nano D12"]
-    NA0["Nano A0"] -->|"1k + NPN + 1N4148"| BUZ["5V Buzzer"]
-```
-
-### `74AHCT125` Connections
-```text
-  5.0V Buck ────┬──── Pin 14 (VCC)
-  ESP32 GPIO14 ─┼──── Pin 2  (1A Input)
-  Nano D8 ──────┼──── Pin 3  (1Y Output, 5.0V)
-  Star GND ─────┼──── Pin 1  (/1OE Enable) & Pin 7 (GND)
-                └──── Unused inputs (Pin 5, 9, 12) + unused /OE tied to GND
-```
+![V2 Wiring & 74AHCT125 Level Shifting](../docs/diagrams/v2-nano-wiring.svg)
 
 ---
 
