@@ -14,5 +14,5 @@
 ## 2. Discrete Circuit Reference Summary (V1)
 
 - **A. Direct 3.3V UART Link:** `ESP32-CAM GPIO 14 (TX)` → `ESP32 Dev GPIO 16 (RX2)`, `ESP32 Dev GPIO 17 (TX2)` → `ESP32-CAM GPIO 13 (RX)`, with a shared `Star GND` (no level shifter required).
-- **B. HC-SR04 `ECHO` Voltage Divider (`5.0V → 3.33V`):** `HC-SR04 ECHO` → `1 kΩ` series resistor → tap to `ESP32 Dev GPIO 23` → `2 kΩ` (or `1.8 kΩ` for `3.21V`) to `Star GND`.
+- **B. HC-SR04 `ECHO` Voltage Divider (`5.0V → 3.33V`, `1k/2k Div`):** `HC-SR04 ECHO` → `1 kΩ` series resistor → tap to `ESP32 Dev GPIO 23` → `2 kΩ` (or `1.8 kΩ` for `3.21V`) to `Star GND`.
 - **C. 5V Buzzer Low-Side NPN Driver (`GPIO 32`):** `5.0V Buck` → `Buzzer (+)` and `1N4148` cathode; `Buzzer (-)` and `1N4148` anode → NPN (`2N2222`/`BC547`/`S8050`) Collector; `GPIO 32` → `1 kΩ` → NPN Base; NPN Emitter → `Star GND`.
