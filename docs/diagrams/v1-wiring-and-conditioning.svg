@@ -1,159 +1,259 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" width="980" height="660" role="img" aria-label="V1 Wiring &amp; Signal Conditioning Schematics (ESP32-CAM + ESP32 Dev Board)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 680" width="1060" height="680" role="img" aria-label="V1 Pin-to-Pin Wiring &amp; Discrete Conditioning Circuits">
+<defs>
+<linearGradient id="hdr-grad" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#0F172A"/>
+  <stop offset="58%" stop-color="#1E3A8A"/>
+  <stop offset="100%" stop-color="#0D9488"/>
+</linearGradient>
+<linearGradient id="canvas-bg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#F8FAFC"/>
+  <stop offset="100%" stop-color="#F1F5F9"/>
+</linearGradient>
+<filter id="shadow" x="-12%" y="-12%" width="124%" height="132%">
+  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.09"/>
+</filter>
+<filter id="shadow-sm" x="-10%" y="-10%" width="120%" height="130%">
+  <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.08"/>
+</filter>
+<filter id="glow-hdr" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur stdDeviation="24"/>
+</filter>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+  <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.6"/>
+</pattern>
+<clipPath id="card-clip">
+  <rect x="0" y="0" width="1060" height="680" rx="16"/>
+</clipPath>
+<linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+<linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+<linearGradient id="g-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>
+<linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+<linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0891B2"/><stop offset="100%" stop-color="#0E7490"/></linearGradient>
+<linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+<linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+<linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+<linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+<linearGradient id="g-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DC2626"/><stop offset="100%" stop-color="#B91C1C"/></linearGradient>
+<linearGradient id="g-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
+<linearGradient id="g-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+<linearGradient id="g-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
+<linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB2777"/><stop offset="100%" stop-color="#BE185D"/></linearGradient>
 
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155" />
-    </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB" />
-    </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488" />
-    </marker>
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626" />
-    </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
-    </marker>
-    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
-    </marker>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect x="0.75" y="0.75" width="978.5" height="658.5" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-  <rect x="1" y="1" width="978" height="658" rx="12" fill="url(#grid)" opacity="0.65" />
-  <rect x="24" y="20" width="5" height="36" rx="2.5" fill="#2563EB" />
-  <text x="38" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">V1 Wiring &amp; Signal Conditioning Schematics (ESP32-CAM + ESP32 Dev Board)</text>
-  <text x="38" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Pin-level interconnects plus discrete circuits for 3.3V UART, 5V-&gt;3.33V HC-SR04 divider, and NPN buzzer stage</text>
-  <line x1="24" y1="68" x2="956" y2="68" stroke="#E2E8F0" stroke-width="1" />
-  <rect x="28" y="84" width="250" height="160" rx="10" fill="#F0FDFA" fill-opacity="0.55" stroke="#0D9488" stroke-width="1.25" stroke-dasharray="5 4" />
-  <text x="40" y="103" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.4" fill="#115E59">AI-THINKER ESP32-CAM (3.3V)</text>
-  <rect x="44" y="114" width="218" height="44" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
-  <rect x="44" y="120" width="4" height="32" rx="2" fill="#0D9488" />
-  <text x="155.0" y="140.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#115E59">GPIO 14 (UART2_TX)</text>
-  <rect x="44" y="174" width="218" height="44" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
-  <rect x="44" y="180" width="4" height="32" rx="2" fill="#0D9488" />
-  <text x="155.0" y="200.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#115E59">GPIO 13 (UART2_RX)</text>
-  <rect x="336" y="84" width="286" height="270" rx="10" fill="#EFF6FF" fill-opacity="0.55" stroke="#2563EB" stroke-width="1.25" stroke-dasharray="5 4" />
-  <text x="348" y="103" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.4" fill="#1E3A8A">ESP32 DEV BOARD (3.3V LOGIC)</text>
-  <rect x="352" y="112" width="254" height="38" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-  <rect x="352" y="118" width="4" height="26" rx="2" fill="#2563EB" />
-  <text x="481.0" y="135.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">GPIO 16 (RX2) / GPIO 17 (TX2)</text>
-  <rect x="352" y="160" width="254" height="46" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
-  <rect x="352" y="166" width="4" height="34" rx="2" fill="#D97706" />
-  <text x="481.0" y="179.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">GPIO 25/26 (ENA/ENB)</text>
-  <text x="481.0" y="194.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">GPIO 27, 18, 19, 21 (IN1-4)</text>
-  <rect x="352" y="216" width="254" height="42" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5" />
-  <rect x="352" y="222" width="4" height="30" rx="2" fill="#DC2626" />
-  <text x="481.0" y="241.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">GPIO 22 (TRIG) · GPIO 23 (ECHO)</text>
-  <rect x="352" y="268" width="254" height="34" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
-  <rect x="352" y="274" width="4" height="22" rx="2" fill="#475569" />
-  <text x="481.0" y="289.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">GPIO 33 (PIR Motion IN)</text>
-  <rect x="352" y="310" width="254" height="34" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
-  <rect x="352" y="316" width="4" height="22" rx="2" fill="#475569" />
-  <text x="481.0" y="331.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">GPIO 32 (Buzzer Ctrl OUT)</text>
-  <rect x="688" y="146" width="260" height="62" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
-  <rect x="688" y="152" width="4" height="50" rx="2" fill="#D97706" />
-  <text x="820.0" y="166.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">L298N + 2x BO Motors</text>
-  <text x="820.0" y="181.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">5V-EN, ENA, ENB Jumpers Removed</text>
-  <text x="820.0" y="196.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">100nF EMI Caps on Motor Leads</text>
-  <rect x="688" y="220" width="260" height="48" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5" />
-  <rect x="688" y="226" width="4" height="36" rx="2" fill="#DC2626" />
-  <text x="820.0" y="240.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">HC-SR04 (5V VCC)</text>
-  <text x="820.0" y="255.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">ECHO -&gt; 1k/2k Div -&gt; 3.33V</text>
-  <rect x="688" y="276" width="260" height="36" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
-  <rect x="688" y="282" width="4" height="24" rx="2" fill="#475569" />
-  <text x="820.0" y="298.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">PIR HC-SR501 (3.3V OUT)</text>
-  <rect x="688" y="320" width="260" height="40" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
-  <rect x="688" y="326" width="4" height="28" rx="2" fill="#475569" />
-  <text x="820.0" y="344.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">5V Buzzer (NPN + 1N4148)</text>
-  <path d="M 262.0 136.0 L 352.0 126.0" fill="none" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrow-teal)" />
-  <rect x="267.0" y="110.0" width="80.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="307.0" y="121.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#0D9488">Direct 3.3V</text>
-  <path d="M 352.0 142.0 L 262.0 196.0" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
-  <rect x="267.0" y="178.0" width="80.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="307.0" y="189.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">Direct 3.3V</text>
-  <path d="M 606.0 180.0 L 688.0 180.0" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-amber)" />
-  <rect x="619.0" y="160.0" width="56.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="647.0" y="171.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#D97706">PWM+Dir</text>
-  <path d="M 606.0 232.0 L 688.0 232.0" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)" />
-  <rect x="613.0" y="212.0" width="68.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="647.0" y="223.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#DC2626">3.3V TRIG</text>
-  <path d="M 688.0 252.0 L 606.0 252.0" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)" />
-  <rect x="613.0" y="258.0" width="68.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="647.0" y="269.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#DC2626">1k/2k Div</text>
-  <path d="M 688.0 294.0 L 606.0 290.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-muted)" />
-  <path d="M 606.0 330.0 L 688.0 336.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)" />
-  <rect x="616.0" y="346.0" width="62.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="647.0" y="357.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1E293B">1k + NPN</text>
-  <rect x="28" y="384" width="290" height="250" rx="10" fill="#F0FDFA" fill-opacity="0.55" stroke="#0D9488" stroke-width="1.25" />
-  <text x="40" y="403" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.4" fill="#115E59">A. DIRECT 3.3V UART2 LINK</text>
-  <text x="42" y="430" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#0F172A">ESP32-CAM GPIO14 (TX)</text>
-  <line x1="42" y1="438" x2="296" y2="438" stroke="#0D9488" stroke-width="2" />
-  <circle cx="42" cy="438" r="3.5" fill="#0D9488" />
-  <circle cx="296" cy="438" r="3.5" fill="#2563EB" />
-  <text x="296" y="452" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A">Dev GPIO16 (RX2)</text>
-  <text x="42" y="486" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#0F172A">ESP32-CAM GPIO13 (RX)</text>
-  <line x1="42" y1="494" x2="296" y2="494" stroke="#0D9488" stroke-width="2" />
-  <circle cx="42" cy="494" r="3.5" fill="#0D9488" />
-  <circle cx="296" cy="494" r="3.5" fill="#2563EB" />
-  <text x="296" y="508" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A">Dev GPIO17 (TX2)</text>
-  <text x="42" y="542" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#0F172A">Common Star GND</text>
-  <line x1="42" y1="550" x2="296" y2="550" stroke="#0D9488" stroke-width="2" />
-  <circle cx="42" cy="550" r="3.5" fill="#0D9488" />
-  <circle cx="296" cy="550" r="3.5" fill="#2563EB" />
-  <text x="296" y="564" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A">Dev GND</text>
-  <rect x="338" y="384" width="298" height="250" rx="10" fill="#FEF2F2" fill-opacity="0.55" stroke="#DC2626" stroke-width="1.25" />
-  <text x="350" y="403" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.4" fill="#991B1B">B. HC-SR04 ECHO DIVIDER (5V -&gt; 3.33V)</text>
-  <text x="352" y="486" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#991B1B">HC-SR04 ECHO</text>
-  <text x="352" y="499" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" fill="#991B1B">(5.0V Input)</text>
-  <line x1="354" y1="458" x2="416" y2="458" stroke="#DC2626" stroke-width="2" />
-  <circle cx="354" cy="458" r="3.5" fill="#DC2626" />
-  <rect x="416" y="450" width="64" height="16" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
-  <text x="448.0" y="445" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E293B">R1 = 1 kOhm</text>
-  <line x1="480" y1="458" x2="544" y2="458" stroke="#0F172A" stroke-width="2" />
-  <circle cx="514" cy="458" r="4" fill="#0F172A" />
-  <line x1="544" y1="458" x2="612" y2="458" stroke="#2563EB" stroke-width="2" />
-  <circle cx="612" cy="458" r="3.5" fill="#2563EB" />
-  <text x="618" y="444" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A">GPIO 23 (3.33V)</text>
-  <line x1="514" y1="458" x2="514" y2="492" stroke="#0F172A" stroke-width="1.8" />
-  <rect x="506" y="492" width="16" height="52" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
-  <text x="528" y="522.0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E293B">R2 = 2 kOhm</text>
-  <line x1="514" y1="544" x2="514" y2="554" stroke="#0F172A" stroke-width="1.6" />
-  <line x1="502" y1="554" x2="526" y2="554" stroke="#0F172A" stroke-width="1.8" />
-  <line x1="507" y1="559" x2="521" y2="559" stroke="#0F172A" stroke-width="1.6" />
-  <line x1="511" y1="564" x2="517" y2="564" stroke="#0F172A" stroke-width="1.4" />
-  <text x="514" y="577" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" fill="#475569">Star GND</text>
-  <rect x="656" y="384" width="294" height="250" rx="10" fill="#FFFBEB" fill-opacity="0.55" stroke="#D97706" stroke-width="1.25" />
-  <text x="668" y="403" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.4" fill="#92400E">C. 5V BUZZER NPN DRIVER (GPIO 32)</text>
-  <text x="802" y="422" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A">+5.00V Buck Rail</text>
-  <line x1="802" y1="428" x2="802" y2="446" stroke="#2563EB" stroke-width="2" />
-  <rect x="768" y="446" width="68" height="32" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
-  <text x="802" y="466" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">5V Buzzer</text>
-  <line x1="836" y1="438" x2="884" y2="438" stroke="#0F172A" stroke-width="1.3" />
-  <line x1="884" y1="438" x2="884" y2="486" stroke="#0F172A" stroke-width="1.3" />
-  <line x1="836" y1="486" x2="884" y2="486" stroke="#0F172A" stroke-width="1.3" />
-  <polygon points="876,468 892,468 884,454" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4" />
-  <line x1="876" y1="454" x2="892" y2="454" stroke="#0F172A" stroke-width="1.8" />
-  <text x="898" y="466" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" fill="#0F172A">1N4148</text>
-  <line x1="802" y1="478" x2="802" y2="518" stroke="#0F172A" stroke-width="1.8" />
-  <circle cx="802" cy="534" r="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
-  <line x1="794" y1="523" x2="794" y2="545" stroke="#0F172A" stroke-width="2.2" />
-  <line x1="794" y1="529" x2="802" y2="518" stroke="#0F172A" stroke-width="1.6" />
-  <line x1="794" y1="539" x2="802" y2="550" stroke="#0F172A" stroke-width="1.6" />
-  <text x="826" y="538" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" fill="#0F172A">NPN (2N2222)</text>
-  <line x1="670" y1="534" x2="712" y2="534" stroke="#0F172A" stroke-width="1.8" />
-  <rect x="712" y="526" width="50" height="16" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
-  <text x="737.0" y="521" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E293B">1 kOhm</text>
-  <line x1="762" y1="534" x2="794" y2="534" stroke="#0F172A" stroke-width="1.8" />
-  <text x="670" y="554" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700" fill="#1E3A8A">GPIO 32</text>
-  <line x1="802" y1="550" x2="802" y2="584" stroke="#0F172A" stroke-width="1.8" />
-  <line x1="802" y1="584" x2="802" y2="594" stroke="#0F172A" stroke-width="1.6" />
-  <line x1="790" y1="594" x2="814" y2="594" stroke="#0F172A" stroke-width="1.8" />
-  <line x1="795" y1="599" x2="809" y2="599" stroke="#0F172A" stroke-width="1.6" />
-  <line x1="799" y1="604" x2="805" y2="604" stroke="#0F172A" stroke-width="1.4" />
-  <text x="802" y="617" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" fill="#475569">Star GND</text>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#334155"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#2563EB"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0D9488"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#DC2626"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#D97706"/></marker>
+<marker id="arr-violet" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#7C3AED"/></marker>
+<marker id="arr-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#059669"/></marker>
+<marker id="arr-indigo" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#4F46E5"/></marker>
+<marker id="arr-rose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#E11D48"/></marker>
+<marker id="arr-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#EA580C"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0891B2"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#64748B"/></marker>
+<marker id="arr-sky" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0284C7"/></marker>
+
+
+</defs>
+<rect x="1" y="1" width="1058" height="678" rx="16" fill="url(#canvas-bg)" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="1" y="88" width="1058" height="591" fill="url(#dots)" opacity="0.85"/>
+<g clip-path="url(#card-clip)">
+  <rect x="0" y="0" width="1060" height="88" fill="url(#hdr-grad)"/>
+  <circle cx="990" cy="12" r="78" fill="#FFFFFF" fill-opacity="0.07"/>
+  <circle cx="1042" cy="76" r="54" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="910" cy="84" r="32" fill="#FFFFFF" fill-opacity="0.05"/>
+  <rect x="28" y="16" width="229.2" height="19" rx="9.5" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="142.6" y="29" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.9">WIRING + CIRCUIT SCHEMATICS</text>
+  <rect x="961.6" y="22" width="70.4" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1"/><text x="996.8" y="38" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">FIG 4.0</text>
+  <text x="28" y="55" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">V1 Pin-to-Pin Wiring &amp; Discrete Conditioning Circuits</text>
+  <text x="28" y="75" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#E2E8F0">Complete interconnect between ESP32-CAM, ESP32 DevKit, L298N, HC-SR04, PIR &amp; Buzzer + 3 exact component schematics</text>
+  <rect x="0" y="85" width="1060" height="3" fill="#FFFFFF" fill-opacity="0.22"/>
+</g>
+<rect x="34" y="114" width="224" height="198" rx="10" fill="#0F766E" stroke="#115E59" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="44" cy="124" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="248" cy="124" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="44" cy="302" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="248" cy="302" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<rect x="42" y="134" width="208" height="168" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="130.0" y="136" width="32" height="28" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="1.4"/>
+<circle cx="146.0" cy="150" r="9.5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
+<circle cx="146.0" cy="150" r="4.5" fill="#0284C7" fill-opacity="0.55"/>
+<circle cx="143.5" cy="147.5" r="1.8" fill="#FFFFFF" fill-opacity="0.8"/>
+<text x="146.0" y="221.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">ESP32-CAM</text>
+<text x="146.0" y="235.0" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.6" font-weight="600" fill="#E2E8F0">AI-Thinker · 3.3V Logic</text>
+<circle cx="258" cy="204" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="249" y="207.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">TX 14</text>
+<circle cx="258" cy="246" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="249" y="249.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">RX 13</text>
+<circle cx="258" cy="286" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="249" y="289.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">GND</text>
+<rect x="352" y="110" width="272" height="232" rx="10" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="362" cy="120" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="614" cy="120" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="362" cy="332" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="614" cy="332" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<rect x="360" y="130" width="256" height="202" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="472.0" y="106" width="32" height="14" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.3"/>
+<text x="488.0" y="220.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">ESP32 DEVKIT (V1)</text>
+<text x="488.0" y="234.0" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.6" font-weight="600" fill="#E2E8F0">3.3V Real-Time Controller</text>
+<circle cx="352" cy="204" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="361" y="207.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">RX2 16</text>
+<circle cx="352" cy="246" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="361" y="249.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">TX2 17</text>
+<circle cx="352" cy="286" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="361" y="289.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">GND</text>
+<circle cx="624" cy="152" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="615" y="155.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">25,26,27</text>
+<circle cx="624" cy="180" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="615" y="183.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">18,19,21</text>
+<circle cx="624" cy="224" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="615" y="227.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">TRIG 22</text>
+<circle cx="624" cy="250" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="615" y="253.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">ECHO 23</text>
+<circle cx="624" cy="284" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="615" y="287.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">PIR 33</text>
+<circle cx="624" cy="316" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="615" y="319.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">BUZ 32</text>
+<rect x="722" y="112" width="306" height="76" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 722.5 121 Q 722.5 112.5 731 112.5 L 1019 112.5 Q 1027.5 112.5 1027.5 121 L 1027.5 136 L 722.5 136 Z" fill="url(#g-amber)"/>
+<g transform="translate(731.0,116.0) scale(1.000)"><circle cx="8" cy="8" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="8" cy="8" r="1.1" fill="#FFFFFF"/><path d="M8 1.8v2.1M8 12.1v2.1M1.8 8h2.1M12.1 8h2.1M3.6 3.6l1.5 1.5M10.9 10.9l1.5 1.5M12.4 3.6l-1.5 1.5M5.1 10.9l-1.5 1.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></g>
+<text x="752" y="128.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">L298N + 2× BO Motors</text>
+<rect x="723" y="136" width="304" height="51" rx="9" fill="#FFFBEB" fill-opacity="0.42"/>
+<text x="875.0" y="157.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#92400E">ENA/ENB = 25/26 · IN1–4 = 27,18,19,21</text>
+<text x="875.0" y="173.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">5V-EN &amp; Jumpers Removed · 100nF EMI Caps</text>
+<rect x="722" y="200" width="306" height="62" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 722.5 209 Q 722.5 200.5 731 200.5 L 1019 200.5 Q 1027.5 200.5 1027.5 209 L 1027.5 223 L 722.5 223 Z" fill="url(#g-red)"/>
+<g transform="translate(731.0,203.5) scale(1.000)"><path d="M1.5 8c1.3-3.5 2.7-3.5 4 0s2.7 3.5 4 0 2.7-3.5 4 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/></g>
+<text x="752" y="215.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">HC-SR04 Ultrasonic (5V VCC)</text>
+<rect x="723" y="223" width="304" height="38" rx="9" fill="#FEF2F2" fill-opacity="0.42"/>
+<text x="875.0" y="246.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">TRIG direct 3.3V · ECHO via 1kΩ/2kΩ → 3.33V</text>
+<rect x="722" y="270" width="148" height="56" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 722.5 279 Q 722.5 270.5 731 270.5 L 861 270.5 Q 869.5 270.5 869.5 279 L 869.5 292 L 722.5 292 Z" fill="url(#g-violet)"/>
+<g transform="translate(731.0,273.0) scale(1.000)"><path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="#FFFFFF"/></g>
+<text x="752" y="285.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">PIR HC-SR501</text>
+<rect x="723" y="292" width="146" height="33" rx="9" fill="#F5F3FF" fill-opacity="0.42"/>
+<text x="796.0" y="312.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">3.3V OUT → GPIO 33</text>
+<rect x="880" y="270" width="148" height="56" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 880.5 279 Q 880.5 270.5 889 270.5 L 1019 270.5 Q 1027.5 270.5 1027.5 279 L 1027.5 292 L 880.5 292 Z" fill="url(#g-slate)"/>
+<g transform="translate(889.0,273.0) scale(1.000)"><path d="M8 2a3.5 3.5 0 0 0-3.5 3.5v3L3 10.5v1h10v-1l-1.5-2v-3A3.5 3.5 0 0 0 8 2z" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.6 12.8a1.4 1.4 0 0 0 2.8 0" fill="none" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<text x="910" y="285.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">5V Active Buzzer</text>
+<rect x="881" y="292" width="146" height="33" rx="9" fill="#F8FAFC" fill-opacity="0.42"/>
+<text x="954.0" y="312.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Via 2N2222 + 1N4148</text>
+<path d="M 258 204 L 352 204" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-teal)"/>
+<rect x="285.6" y="182.1" width="38.9" height="15.9" rx="8.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="305.0" y="192.8" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.9" font-weight="700" fill="#0F766E">TX→RX</text>
+<path d="M 352 246 L 258 246" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-blue)"/>
+<rect x="285.6" y="224.1" width="38.9" height="15.9" rx="8.0" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="305.0" y="234.8" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.9" font-weight="700" fill="#1D4ED8">TX→RX</text>
+<path d="M 258 286 L 352 286" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="6 4"/>
+<rect x="278.3" y="292.1" width="53.3" height="15.8" rx="7.9" fill="#FFFFFF" stroke="#64748B" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="305.0" y="302.7" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.8" font-weight="700" fill="#334155">Star GND</text>
+<path d="M 624 166 L 722 150" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-amber)"/>
+<rect x="649.8" y="136.1" width="48.4" height="15.8" rx="7.9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="674.0" y="146.7" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#92400E">PWM+Dir</text>
+<path d="M 624 224 L 722 224" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-red)"/>
+<rect x="644.7" y="204.2" width="56.5" height="15.5" rx="7.8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="673.0" y="214.6" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#991B1B">3.3V TRIG</text>
+<path d="M 722 246 L 624 246" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-red)"/>
+<rect x="644.7" y="250.2" width="56.5" height="15.5" rx="7.8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="673.0" y="260.6" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#991B1B">1k/2k Div</text>
+<path d="M 624 284 L 722 298" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-start="url(#arr-violet)"/>
+<path d="M 624 316 L 690 316 L 690 336 L 954 336 L 954 326" fill="none" stroke="#475569" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-slate)"/>
+<rect x="28" y="374" width="316" height="252" rx="12" fill="#F0FDFA" fill-opacity="0.42" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="42" y="364" width="203.4" height="20" rx="10" fill="url(#g-teal)" filter="url(#shadow-sm)"/>
+<text x="143.7" y="377.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">A · DIRECT 3.3V UART2 LINK</text>
+<text x="44" y="410" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="700" fill="#0F172A">CAM GPIO 14 (TX)</text>
+<text x="328" y="434" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="700" fill="#0D9488">Dev GPIO 16 (RX2)</text>
+<path d="M 46 418 L 326 418" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-teal)"/>
+<circle cx="46" cy="418" r="4.2" fill="#0D9488"/>
+<circle cx="326" cy="418" r="4.2" fill="#0D9488"/>
+<text x="44" y="468" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="700" fill="#0F172A">CAM GPIO 13 (RX)</text>
+<text x="328" y="492" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="700" fill="#2563EB">Dev GPIO 17 (TX2)</text>
+<path d="M 46 476 L 326 476" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-blue)"/>
+<circle cx="46" cy="476" r="4.2" fill="#2563EB"/>
+<circle cx="326" cy="476" r="4.2" fill="#2563EB"/>
+<text x="44" y="526" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="700" fill="#0F172A">Common Star GND</text>
+<text x="328" y="550" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="700" fill="#334155">Dev GND</text>
+<path d="M 46 534 L 326 534" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="6 4"/>
+<circle cx="46" cy="534" r="4.2" fill="#334155"/>
+<circle cx="326" cy="534" r="4.2" fill="#334155"/>
+<rect x="44" y="576" width="284" height="34" rx="7" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
+<text x="186" y="597" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#115E59">No divider needed — both MCUs are native 3.3V!</text>
+<rect x="366" y="374" width="326" height="252" rx="12" fill="#FEF2F2" fill-opacity="0.4" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="380" y="364" width="265.5" height="20" rx="10" fill="url(#g-red)" filter="url(#shadow-sm)"/>
+<text x="512.75" y="377.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">B · HC-SR04 ECHO DIVIDER (5V→3.33V)</text>
+<text x="380" y="421" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.6" font-weight="800" fill="#991B1B">ECHO (5.0V)</text>
+<circle cx="390" cy="442" r="4.5" fill="#DC2626"/>
+<path d="M 390 442 L 428 442" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<line x1="428" y1="442" x2="447.0" y2="442" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="495.0" y1="442" x2="514" y2="442" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="447.0" y="434.0" width="48" height="16" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.5" filter="url(#shadow-sm)"/>
+<rect x="454.4" y="435.0" width="4.4" height="14" fill="#78350F"/>
+<rect x="462.1" y="435.0" width="4.4" height="14" fill="#0F172A"/>
+<rect x="469.8" y="435.0" width="4.4" height="14" fill="#DC2626"/>
+<rect x="482.2" y="435.0" width="4.4" height="14" fill="#EAB308"/>
+<text x="471.0" y="428" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.2" font-weight="700" fill="#0F172A">R1 = 1 kΩ</text>
+<text x="471.0" y="463" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" fill="#64748B">Brn·Blk·Red·Gld</text>
+<path d="M 514 442 L 664 442" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-blue)"/>
+<circle cx="556" cy="442" r="4.8" fill="#0F172A"/>
+<text x="674" y="424" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="800" fill="#1E3A8A">GPIO 23 (3.33V)</text>
+<line x1="556" y1="442" x2="556" y2="460.0" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="556" y1="508.0" x2="556" y2="526" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="548.0" y="460.0" width="16" height="48" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.5" filter="url(#shadow-sm)"/>
+<rect x="549.0" y="467.4" width="14" height="4.4" fill="#DC2626"/>
+<rect x="549.0" y="475.1" width="14" height="4.4" fill="#0F172A"/>
+<rect x="549.0" y="482.8" width="14" height="4.4" fill="#DC2626"/>
+<rect x="549.0" y="495.2" width="14" height="4.4" fill="#EAB308"/>
+<text x="571" y="485.0" text-anchor="start" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.2" font-weight="700" fill="#0F172A">R2 = 2 kΩ</text>
+<text x="571" y="497.0" text-anchor="start" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" fill="#64748B">Red·Blk·Red·Gld</text>
+<line x1="556" y1="526" x2="556" y2="536" stroke="#334155" stroke-width="2"/><line x1="543" y1="536" x2="569" y2="536" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/><line x1="547.5" y1="541" x2="564.5" y2="541" stroke="#334155" stroke-width="2" stroke-linecap="round"/><line x1="552" y1="546" x2="560" y2="546" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/><text x="556" y="559" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#334155">Star GND</text>
+<rect x="382" y="576" width="294" height="34" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+<text x="529" y="597" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="700" fill="#991B1B">Vout = 5.0 × 2k/(1k+2k) = 3.33V Safe</text>
+<rect x="714" y="374" width="318" height="252" rx="12" fill="#FFFBEB" fill-opacity="0.42" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="728" y="364" width="258.6" height="20" rx="10" fill="url(#g-amber)" filter="url(#shadow-sm)"/>
+<text x="857.3" y="377.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">C · 5V BUZZER NPN DRIVER (GPIO 32)</text>
+<text x="850" y="406" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.0" font-weight="800" fill="#1D4ED8">+5.00V Buck Rail</text>
+<path d="M 850 412 L 850 432" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<rect x="814" y="432" width="72" height="34" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="850" y="453" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="800" fill="#92400E">5V Buzzer</text>
+<path d="M 886 424 L 932 424 L 932 476 L 886 476" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<line x1="850" y1="424" x2="886" y2="424" stroke="#DC2626" stroke-width="1.8"/>
+<line x1="850" y1="476" x2="886" y2="476" stroke="#DC2626" stroke-width="1.8"/>
+<circle cx="850" cy="424" r="3" fill="#DC2626"/>
+<circle cx="850" cy="476" r="3" fill="#DC2626"/>
+<polygon points="923,458 941,458 932,442" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" stroke-linejoin="round"/><line x1="923" y1="442" x2="941" y2="442" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/><text x="946" y="453" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#DC2626">1N4148</text>
+<path d="M 850 466 L 850 500" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<circle cx="842" cy="526" r="22" fill="#FEF3C7" fill-opacity="0.6" stroke="#B45309" stroke-width="1.8"/><line x1="820" y1="526" x2="835" y2="526" stroke="#1E293B" stroke-width="2"/><line x1="835" y1="514" x2="835" y2="538" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/><line x1="835" y1="520" x2="850" y2="510" stroke="#1E293B" stroke-width="2"/><line x1="850" y1="510" x2="850" y2="500" stroke="#1E293B" stroke-width="2"/><line x1="835" y1="532" x2="850" y2="542" stroke="#1E293B" stroke-width="2"/><line x1="850" y1="542" x2="850" y2="552" stroke="#1E293B" stroke-width="2"/><polygon points="850,542 843.5,540.8 847.2,535.8" fill="#1E293B"/><text x="828" y="521" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.5" font-weight="700" fill="#64748B">B</text><text x="855" y="511" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.5" font-weight="700" fill="#64748B">C</text><text x="855" y="546" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.5" font-weight="700" fill="#64748B">E</text><text x="870" y="524" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" fill="#92400E">2N2222</text><text x="870" y="536" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#64748B">NPN BJT</text>
+<circle cx="728" cy="526" r="4" fill="#1D4ED8"/>
+<text x="728" y="546" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.6" font-weight="800" fill="#1E3A8A">GPIO 32</text>
+<line x1="728" y1="526" x2="743.0" y2="526" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="791.0" y1="526" x2="806" y2="526" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="743.0" y="518.0" width="48" height="16" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.5" filter="url(#shadow-sm)"/>
+<rect x="750.4" y="519.0" width="4.4" height="14" fill="#78350F"/>
+<rect x="758.1" y="519.0" width="4.4" height="14" fill="#0F172A"/>
+<rect x="765.8" y="519.0" width="4.4" height="14" fill="#DC2626"/>
+<rect x="778.2" y="519.0" width="4.4" height="14" fill="#EAB308"/>
+<text x="767.0" y="512" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.2" font-weight="700" fill="#0F172A">1 kΩ</text>
+<path d="M 806 526 L 820 526" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<path d="M 850 552 L 850 572" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<line x1="850" y1="572" x2="850" y2="582" stroke="#334155" stroke-width="2"/><line x1="837" y1="582" x2="863" y2="582" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/><line x1="841.5" y1="587" x2="858.5" y2="587" stroke="#334155" stroke-width="2" stroke-linecap="round"/><line x1="846" y1="592" x2="854" y2="592" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/><text x="850" y="605" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#334155">Star GND</text>
+<rect x="22" y="638" width="1016" height="28" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<line x1="38" y1="652.0" x2="60" y2="652.0" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="60" cy="652.0" r="2.8" fill="#0D9488"/>
+<text x="67" y="655.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">3.3V Direct UART</text>
+<line x1="185.8" y1="652.0" x2="207.8" y2="652.0" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="207.8" cy="652.0" r="2.8" fill="#2563EB"/>
+<text x="214.8" y="655.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">5V / Return Path</text>
+<line x1="333.6" y1="652.0" x2="355.6" y2="652.0" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="355.6" cy="652.0" r="2.8" fill="#DC2626"/>
+<text x="362.6" y="655.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">5V Ultrasonic / Flyback</text>
+<line x1="523.75" y1="652.0" x2="545.75" y2="652.0" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="545.75" cy="652.0" r="2.8" fill="#D97706"/>
+<text x="552.75" y="655.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Motor PWM + Dir</text>
+<line x1="665.5" y1="652.0" x2="687.5" y2="652.0" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="687.5" cy="652.0" r="2.8" fill="#7C3AED"/>
+<text x="694.5" y="655.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">PIR Motion</text>
+<line x1="777.0" y1="652.0" x2="799.0" y2="652.0" stroke="#334155" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text x="805.0" y="655.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Common Star GND</text>
+<text x="1024" y="655.5" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="600" fill="#64748B">V1 Primary · Verified</text>
 </svg>

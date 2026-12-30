@@ -1,90 +1,167 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" role="img" aria-label="Hardware &amp; Network System Block Diagram (V1 Primary)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 495" width="1060" height="495" role="img" aria-label="Hardware &amp; Network System Block Diagram (V1 Primary)">
+<defs>
+<linearGradient id="hdr-grad" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#0F172A"/>
+  <stop offset="58%" stop-color="#1E3A8A"/>
+  <stop offset="100%" stop-color="#0D9488"/>
+</linearGradient>
+<linearGradient id="canvas-bg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#F8FAFC"/>
+  <stop offset="100%" stop-color="#F1F5F9"/>
+</linearGradient>
+<filter id="shadow" x="-12%" y="-12%" width="124%" height="132%">
+  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.09"/>
+</filter>
+<filter id="shadow-sm" x="-10%" y="-10%" width="120%" height="130%">
+  <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.08"/>
+</filter>
+<filter id="glow-hdr" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur stdDeviation="24"/>
+</filter>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+  <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.6"/>
+</pattern>
+<clipPath id="card-clip">
+  <rect x="0" y="0" width="1060" height="495" rx="16"/>
+</clipPath>
+<linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+<linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+<linearGradient id="g-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>
+<linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+<linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0891B2"/><stop offset="100%" stop-color="#0E7490"/></linearGradient>
+<linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+<linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+<linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+<linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+<linearGradient id="g-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DC2626"/><stop offset="100%" stop-color="#B91C1C"/></linearGradient>
+<linearGradient id="g-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
+<linearGradient id="g-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+<linearGradient id="g-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
+<linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB2777"/><stop offset="100%" stop-color="#BE185D"/></linearGradient>
 
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155" />
-    </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB" />
-    </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488" />
-    </marker>
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626" />
-    </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
-    </marker>
-    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
-    </marker>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect x="0.75" y="0.75" width="978.5" height="458.5" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-  <rect x="1" y="1" width="978" height="458" rx="12" fill="url(#grid)" opacity="0.65" />
-  <rect x="24" y="20" width="5" height="36" rx="2.5" fill="#2563EB" />
-  <text x="38" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Hardware &amp; Network System Block Diagram (V1 Primary)</text>
-  <text x="38" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Complete subsystem interfaces across Wi-Fi/TLS, DVP camera bus, 3.3V UART2 link, motor H-bridge, and sensors</text>
-  <line x1="24" y1="68" x2="956" y2="68" stroke="#E2E8F0" stroke-width="1" />
-  <rect x="36" y="102" width="210" height="74" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-  <rect x="36" y="108" width="4" height="62" rx="2" fill="#2563EB" />
-  <text x="143.0" y="128.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">User Browser / Mobile</text>
-  <text x="143.0" y="143.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Wi-Fi 2.4 GHz Client</text>
-  <text x="143.0" y="158.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Dashboard &amp; Live Video</text>
-  <rect x="36" y="224" width="210" height="74" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
-  <rect x="36" y="230" width="4" height="62" rx="2" fill="#475569" />
-  <text x="143.0" y="257.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">OV3660 3MP Camera</text>
-  <text x="143.0" y="272.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">24-Pin FPC + PSRAM</text>
-  <rect x="36" y="344" width="210" height="74" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
-  <rect x="36" y="350" width="4" height="62" rx="2" fill="#7C3AED" />
-  <text x="143.0" y="370.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Telegram Bot API</text>
-  <text x="143.0" y="385.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">api.telegram.org:443</text>
-  <text x="143.0" y="400.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">WiFiClientSecure</text>
-  <rect x="344" y="198" width="250" height="126" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
-  <rect x="344" y="204" width="4" height="114" rx="2" fill="#0D9488" />
-  <rect x="548" y="205" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1" />
-  <text x="567.0" y="216.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#115E59">3.3V</text>
-  <text x="471.0" y="242.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#115E59">AI-Thinker ESP32-CAM</text>
-  <text x="471.0" y="257.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Master Coordinator</text>
-  <text x="471.0" y="272.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Port 80 Web + Port 81 MJPEG</text>
-  <text x="471.0" y="287.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">TX: GPIO 14 · RX: GPIO 13</text>
-  <rect x="696" y="186" width="250" height="148" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-  <rect x="696" y="192" width="4" height="136" rx="2" fill="#2563EB" />
-  <rect x="900" y="193" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
-  <text x="919.0" y="204.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#1E3A8A">3.3V</text>
-  <text x="823.0" y="234.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">ESP32 Dev Board (V1)</text>
-  <text x="823.0" y="249.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Real-Time Motor &amp; Safety Node</text>
-  <text x="823.0" y="264.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">RX2: GPIO 16 · TX2: GPIO 17</text>
-  <text x="823.0" y="279.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">PWM: GPIO 25/26 · Dir: 27,18,19,21</text>
-  <text x="823.0" y="294.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">TRIG/ECHO: 22/23 · PIR: 33 · BUZ: 32</text>
-  <rect x="696" y="92" width="250" height="66" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5" />
-  <rect x="696" y="98" width="4" height="54" rx="2" fill="#DC2626" />
-  <text x="823.0" y="121.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">PIR + HC-SR04 + Buzzer</text>
-  <text x="823.0" y="136.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">ECHO via 1k/2k Div · Buzzer NPN</text>
-  <rect x="696" y="368" width="250" height="66" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
-  <rect x="696" y="374" width="4" height="54" rx="2" fill="#D97706" />
-  <text x="823.0" y="397.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">L298N + 2x BO Motors</text>
-  <text x="823.0" y="412.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">5V-EN Removed · 6-12V Drive</text>
-  <path d="M 246.0 139.0 L 300.0 139.0 L 300.0 226.0 L 344.0 226.0" fill="none" stroke="#2563EB" stroke-width="1.6" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)" />
-  <rect x="197.0" y="166.0" width="134.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="264.0" y="177.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">HTTP :80 / MJPEG :81</text>
-  <path d="M 246.0 261.0 L 344.0 261.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-muted)" />
-  <rect x="258.0" y="238.0" width="74.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="295.0" y="249.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#475569">DVP + SCCB</text>
-  <path d="M 344.0 296.0 L 300.0 296.0 L 300.0 381.0 L 246.0 381.0" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow)" />
-  <rect x="209.0" y="336.0" width="110.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="264.0" y="347.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#7C3AED">HTTPS /sendPhoto</text>
-  <path d="M 594.0 261.0 L 696.0 261.0" fill="none" stroke="#0D9488" stroke-width="1.6" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)" />
-  <rect x="608.0" y="218.0" width="74.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="645.0" y="229.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#0D9488">3.3V UART2</text>
-  <text x="645.0" y="241.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#0D9488">38400 bps</text>
-  <path d="M 821.0 158.0 L 821.0 186.0" fill="none" stroke="#DC2626" stroke-width="1.6" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)" />
-  <rect x="825.0" y="164.0" width="110.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="880.0" y="175.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#DC2626">GPIO 22/23/33/32</text>
-  <path d="M 821.0 334.0 L 821.0 368.0" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-amber)" />
-  <rect x="830.0" y="343.0" width="104.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="882.0" y="354.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#D97706">ENA/ENB + IN1-4</text>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#334155"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#2563EB"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0D9488"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#DC2626"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#D97706"/></marker>
+<marker id="arr-violet" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#7C3AED"/></marker>
+<marker id="arr-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#059669"/></marker>
+<marker id="arr-indigo" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#4F46E5"/></marker>
+<marker id="arr-rose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#E11D48"/></marker>
+<marker id="arr-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#EA580C"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0891B2"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#64748B"/></marker>
+<marker id="arr-sky" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0284C7"/></marker>
+
+
+</defs>
+<rect x="1" y="1" width="1058" height="493" rx="16" fill="url(#canvas-bg)" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="1" y="88" width="1058" height="406" fill="url(#dots)" opacity="0.85"/>
+<g clip-path="url(#card-clip)">
+  <rect x="0" y="0" width="1060" height="88" fill="url(#hdr-grad)"/>
+  <circle cx="990" cy="12" r="78" fill="#FFFFFF" fill-opacity="0.07"/>
+  <circle cx="1042" cy="76" r="54" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="910" cy="84" r="32" fill="#FFFFFF" fill-opacity="0.05"/>
+  <rect x="28" y="16" width="176.0" height="19" rx="9.5" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="116.0" y="29" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.9">SYSTEM BLOCK DIAGRAM</text>
+  <rect x="961.6" y="22" width="70.4" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1"/><text x="996.8" y="38" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">FIG 2.0</text>
+  <text x="28" y="55" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Hardware &amp; Network System Block Diagram (V1 Primary)</text>
+  <text x="28" y="75" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#E2E8F0">Subsystem interfaces spanning Wi-Fi/TLS, 24-pin DVP camera bus, 3.3V UART2 bridge, H-bridge motors &amp; safety sensors</text>
+  <rect x="0" y="85" width="1060" height="3" fill="#FFFFFF" fill-opacity="0.22"/>
+</g>
+<rect x="26" y="118" width="224" height="82" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 26.5 127 Q 26.5 118.5 35 118.5 L 241 118.5 Q 249.5 118.5 249.5 127 L 249.5 144 L 26.5 144 Z" fill="url(#g-blue)"/>
+<g transform="translate(35.0,123.0) scale(1.000)"><rect x="2" y="2.8" width="12" height="8.4" rx="1.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><path d="M5.5 13.5h5M8 11.2v2.3" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></g>
+<text x="56" y="135.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">User Browser / Mobile</text>
+<rect x="27" y="144" width="222" height="55" rx="9" fill="#EFF6FF" fill-opacity="0.42"/>
+<text x="138.0" y="167.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#1E3A8A">Wi-Fi 2.4 GHz Client</text>
+<text x="138.0" y="183.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Dashboard &amp; Live Video</text>
+<rect x="26" y="232" width="224" height="82" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 26.5 241 Q 26.5 232.5 35 232.5 L 241 232.5 Q 249.5 232.5 249.5 241 L 249.5 258 L 26.5 258 Z" fill="url(#g-slate)"/>
+<g transform="translate(35.0,237.0) scale(1.000)"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h1.6l1-1.5h3.8l1 1.5h1.6A1.5 1.5 0 0 1 14 5.5v6A1.5 1.5 0 0 1 12.5 13h-9A1.5 1.5 0 0 1 2 11.5z" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="8" cy="8.5" r="2.4" fill="none" stroke="#FFFFFF" stroke-width="1.4"/></g>
+<text x="56" y="249.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">OV3660 3MP Camera</text>
+<rect x="27" y="258" width="222" height="55" rx="9" fill="#F8FAFC" fill-opacity="0.42"/>
+<text x="138.0" y="281.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0F172A">24-Pin FPC + PSRAM</text>
+<text x="138.0" y="297.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">8-Bit DVP + SCCB (I2C)</text>
+<rect x="26" y="346" width="224" height="82" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 26.5 355 Q 26.5 346.5 35 346.5 L 241 346.5 Q 249.5 346.5 249.5 355 L 249.5 372 L 26.5 372 Z" fill="url(#g-violet)"/>
+<g transform="translate(35.0,351.0) scale(1.000)"><path d="M14 2L7.2 8.8M14 2l-4.4 12-2.4-5.2L2 6.4z" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/></g>
+<text x="56" y="363.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">Telegram Bot API</text>
+<rect x="27" y="372" width="222" height="55" rx="9" fill="#F5F3FF" fill-opacity="0.42"/>
+<text x="138.0" y="395.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#4C1D95">api.telegram.org:443</text>
+<text x="138.0" y="411.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">WiFiClientSecure TLS</text>
+<rect x="348" y="200" width="250" height="146" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 348.5 209 Q 348.5 200.5 357 200.5 L 589 200.5 Q 597.5 200.5 597.5 209 L 597.5 229 L 348.5 229 Z" fill="url(#g-teal)"/>
+<g transform="translate(357.0,206.5) scale(1.000)"><rect x="4" y="4" width="8" height="8" rx="1.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><rect x="6" y="6" width="4" height="4" fill="#FFFFFF"/><path d="M6 1.5V4M10 1.5V4M6 12V14.5M10 12V14.5M1.5 6H4M1.5 10H4M12 6H14.5M12 10H14.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/></g>
+<rect x="541.2" y="206.5" width="49.8" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="566.1" y="217.7" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">MASTER</text>
+<text x="378" y="218.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">AI-Thinker ESP32-CAM</text>
+<rect x="349" y="229" width="248" height="116" rx="9" fill="#F0FDFA" fill-opacity="0.42"/>
+<text x="473.0" y="267.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#115E59">Master Coordinator (3.3V Logic)</text>
+<text x="473.0" y="283.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Web Server :80  ·  MJPEG :81</text>
+<text x="473.0" y="299.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">TX: GPIO 14  ·  RX: GPIO 13</text>
+<text x="473.0" y="315.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Async Core-0 Alert Queue</text>
+<rect x="704" y="110" width="326" height="74" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 704.5 119 Q 704.5 110.5 713 110.5 L 1021 110.5 Q 1029.5 110.5 1029.5 119 L 1029.5 136 L 704.5 136 Z" fill="url(#g-red)"/>
+<g transform="translate(713.0,115.0) scale(1.000)"><path d="M8 2.2L14 13H2z" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/><line x1="8" y1="6.4" x2="8" y2="9.4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.3" r="0.8" fill="#FFFFFF"/></g>
+<text x="734" y="127.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">PIR + HC-SR04 + 5V Buzzer</text>
+<rect x="705" y="136" width="324" height="47" rx="9" fill="#FEF2F2" fill-opacity="0.42"/>
+<text x="867.0" y="155.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#991B1B">ECHO via 1kΩ/2kΩ Divider → GPIO 23</text>
+<text x="867.0" y="171.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">PIR → GPIO 33  ·  NPN Buzzer → GPIO 32</text>
+<rect x="704" y="212" width="326" height="134" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 704.5 221 Q 704.5 212.5 713 212.5 L 1021 212.5 Q 1029.5 212.5 1029.5 221 L 1029.5 241 L 704.5 241 Z" fill="url(#g-blue)"/>
+<g transform="translate(713.0,218.5) scale(1.000)"><rect x="4" y="4" width="8" height="8" rx="1.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><rect x="6" y="6" width="4" height="4" fill="#FFFFFF"/><path d="M6 1.5V4M10 1.5V4M6 12V14.5M10 12V14.5M1.5 6H4M1.5 10H4M12 6H14.5M12 10H14.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/></g>
+<rect x="979.5" y="218.5" width="43.5" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="1001.25" y="229.7" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">SLAVE</text>
+<text x="734" y="230.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">ESP32 Dev Board (V1)</text>
+<rect x="705" y="241" width="324" height="104" rx="9" fill="#EFF6FF" fill-opacity="0.42"/>
+<text x="867.0" y="273.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#1E3A8A">Real-Time Motor &amp; Safety Node (3.3V)</text>
+<text x="867.0" y="289.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">RX2: GPIO 16  ·  TX2: GPIO 17</text>
+<text x="867.0" y="305.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">PWM: GPIO 25 / 26 (ENA / ENB)</text>
+<text x="867.0" y="321.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Dir: GPIO 27, 18, 19, 21 (IN1–4)</text>
+<rect x="704" y="374" width="326" height="66" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 704.5 383 Q 704.5 374.5 713 374.5 L 1021 374.5 Q 1029.5 374.5 1029.5 383 L 1029.5 399 L 704.5 399 Z" fill="url(#g-amber)"/>
+<g transform="translate(713.0,378.5) scale(1.000)"><circle cx="8" cy="8" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="8" cy="8" r="1.1" fill="#FFFFFF"/><path d="M8 1.8v2.1M8 12.1v2.1M1.8 8h2.1M12.1 8h2.1M3.6 3.6l1.5 1.5M10.9 10.9l1.5 1.5M12.4 3.6l-1.5 1.5M5.1 10.9l-1.5 1.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></g>
+<text x="734" y="390.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">L298N Dual H-Bridge + 2× Motors</text>
+<rect x="705" y="399" width="324" height="40" rx="9" fill="#FFFBEB" fill-opacity="0.42"/>
+<text x="867.0" y="423.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">5V-EN Removed · 6–12V Drive · 100nF EMI</text>
+<path d="M 250 159 L 298 159 L 298 238 L 348 238" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+<rect x="258.6" y="184.1" width="78.7" height="15.9" rx="8.0" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="298.0" y="194.8" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.9" font-weight="700" fill="#1D4ED8">HTTP:80 / :81</text>
+<path d="M 250 273 L 348 273" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-slate)"/>
+<rect x="272.1" y="248.1" width="53.8" height="15.9" rx="8.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="299.0" y="258.8" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.9" font-weight="700" fill="#334155">DVP+SCCB</text>
+<path d="M 348 308 L 298 308 L 298 387 L 250 387" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-violet)"/>
+<rect x="266.1" y="342.1" width="63.8" height="15.9" rx="8.0" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="298.0" y="352.8" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.9" font-weight="700" fill="#5B21B6">/sendPhoto</text>
+<path d="M 598 273 L 704 273" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+<rect x="619.2" y="232.0" width="63.6" height="28.0" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="651.0" y="243.6" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#0F766E">3.3V UART2</text>
+<text x="651.0" y="254.1" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.0" font-weight="700" fill="#0F766E">38400 bps</text>
+<path d="M 867 184 L 867 212" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+<rect x="895.2" y="190.1" width="93.6" height="15.9" rx="8.0" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="942.0" y="200.8" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.9" font-weight="700" fill="#991B1B">GPIO 22/23/33/32</text>
+<path d="M 867 346 L 867 374" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-amber)"/>
+<rect x="891.7" y="352.1" width="88.7" height="15.9" rx="8.0" fill="#FFFFFF" stroke="#D97706" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="936.0" y="362.8" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.9" font-weight="700" fill="#92400E">ENA/ENB + IN1–4</text>
+<rect x="22" y="452" width="1016" height="30" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<line x1="38" y1="467.0" x2="60" y2="467.0" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="60" cy="467.0" r="2.8" fill="#2563EB"/>
+<text x="67" y="470.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">LAN HTTP/MJPEG</text>
+<line x1="173.7" y1="467.0" x2="195.7" y2="467.0" stroke="#475569" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="195.7" cy="467.0" r="2.8" fill="#475569"/>
+<text x="202.7" y="470.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">DVP Camera Bus</text>
+<line x1="309.4" y1="467.0" x2="331.4" y2="467.0" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="331.4" cy="467.0" r="2.8" fill="#7C3AED"/>
+<text x="338.4" y="470.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Telegram HTTPS</text>
+<line x1="445.09999999999997" y1="467.0" x2="467.09999999999997" y2="467.0" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="467.09999999999997" cy="467.0" r="2.8" fill="#0D9488"/>
+<text x="474.09999999999997" y="470.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">UART2 38400 bps</text>
+<line x1="586.8499999999999" y1="467.0" x2="608.8499999999999" y2="467.0" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="608.8499999999999" cy="467.0" r="2.8" fill="#DC2626"/>
+<text x="615.8499999999999" y="470.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Sensor Signals</text>
+<line x1="722.55" y1="467.0" x2="744.55" y2="467.0" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="744.55" cy="467.0" r="2.8" fill="#D97706"/>
+<text x="751.55" y="470.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Motor PWM/Dir</text>
+<text x="1024" y="470.5" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="600" fill="#64748B">ESP32-CAM + ESP32 Dev</text>
 </svg>
